@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
@@ -562,126 +561,122 @@ function renderLog(){
     +'</div>'
     +'<div style="margin-bottom:12px"><div class="lbl" style="margin-bottom:5px">Notes</div>'
     +'<textarea placeholder="Wins, struggles, how the legs felt..." oninput="S.runForm.notes=this.value">'+(S.runForm.notes||"")+'</textarea></div>'
+    +'<button class="btn" onclick="logRun()">+ Log This Run</button>'
+    +'</div>';
 
-```
-+'<button class="btn" onclick="logRun()">+ Log This Run</button>'
-+'</div>';
-```
-
-if(S.runs.length){
-p.innerHTML+=’<div class="lbl" style="margin-bottom:10px">Run History</div>’;
-S.runs.forEach(function(r){
-p.innerHTML+=’<div class="run-row">’
-+’<div style="display:flex;justify-content:space-between;align-items:flex-start">’
-+’<div><div style="font-size:14px;font-weight:900;color:#f5f5f5">’+r.type+’</div><div style="font-size:11px;color:#555;margin-top:2px">’+r.date+’</div></div>’
-+’<div style="text-align:right"><div style="font-size:18px;font-weight:900;color:#22c55e">’+r.dist+’ mi</div>’+(r.pace?’<div style="font-size:11px;color:#555">’+r.pace+’/mi</div>’:’’)+’</div>’
-+’</div>’
-+(r.notes?’<div style="font-size:12px;color:#555;margin-top:6px">’+r.notes+’</div>’:’’)
-+’<div style="font-size:12px;margin-top:5px;color:#555">’+FEEL[(r.feel||3)-1]+’</div>’
-+’</div>’;
-});
-} else {
-p.innerHTML+=’<div style="text-align:center;color:#333;font-size:13px;padding:30px 0">No runs logged yet — crush your first one! 🏃‍♀️</div>’;
-}
+  if(S.runs.length){
+    p.innerHTML+='<div class="lbl" style="margin-bottom:10px">Run History</div>';
+    S.runs.forEach(function(r){
+      p.innerHTML+='<div class="run-row">'
+        +'<div style="display:flex;justify-content:space-between;align-items:flex-start">'
+        +'<div><div style="font-size:14px;font-weight:900;color:#f5f5f5">'+r.type+'</div><div style="font-size:11px;color:#555;margin-top:2px">'+r.date+'</div></div>'
+        +'<div style="text-align:right"><div style="font-size:18px;font-weight:900;color:#22c55e">'+r.dist+' mi</div>'+(r.pace?'<div style="font-size:11px;color:#555">'+r.pace+'/mi</div>':'')+'</div>'
+        +'</div>'
+        +(r.notes?'<div style="font-size:12px;color:#555;margin-top:6px">'+r.notes+'</div>':'')
+        +'<div style="font-size:12px;margin-top:5px;color:#555">'+FEEL[(r.feel||3)-1]+'</div>'
+        +'</div>';
+    });
+  } else {
+    p.innerHTML+='<div style="text-align:center;color:#333;font-size:13px;padding:30px 0">No runs logged yet — crush your first one! 🏃‍♀️</div>';
+  }
 }
 function logRun(){
-if(!S.runForm.dist){ toast(“Add a distance first!”); return; }
-S.runs.unshift({id:Date.now(),date:S.runForm.date||today(),type:S.runForm.type,dist:S.runForm.dist,dur:S.runForm.dur,pace:S.runForm.pace,feel:S.runForm.feel,notes:S.runForm.notes});
-S.runForm={date:today(),type:“Easy Run”,dist:””,dur:””,pace:””,feel:3,notes:””};
-saveS(); toast(“Run logged! 🏃‍♀️”); renderLog();
+  if(!S.runForm.dist){ toast("Add a distance first!"); return; }
+  S.runs.unshift({id:Date.now(),date:S.runForm.date||today(),type:S.runForm.type,dist:S.runForm.dist,dur:S.runForm.dur,pace:S.runForm.pace,feel:S.runForm.feel,notes:S.runForm.notes});
+  S.runForm={date:today(),type:"Easy Run",dist:"",dur:"",pace:"",feel:3,notes:""};
+  saveS(); toast("Run logged! 🏃‍♀️"); renderLog();
 }
 
 // ── FUEL ──────────────────────────────────────────────────────────
 function renderFuel(){
-var p=document.getElementById(“pane-fuel”);
-p.innerHTML=’<div class="lbl g" style="margin-bottom:14px">Race Fuel and Nutrition</div>’;
-NUTR.forEach(function(n,i){
-p.innerHTML+=’<div class="card" style="padding:0;overflow:hidden">’
-+’<button class="expbtn" onclick="S.nutExp=S.nutExp==='+i+'?-1:'+i+';renderFuel()">’
-+’<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">’+n.icon+’</span><span style="font-size:14px;font-weight:800;color:#f5f5f5">’+n.title+’</span></div>’
-+’<span style="color:#22c55e;font-weight:900;font-size:18px">’+(S.nutExp===i?“−”:”+”)+’</span>’
-+’</button>’
-+(S.nutExp===i?’<div style="padding:0 14px 14px">’+n.tips.map(function(tip){ return ‘<div style="display:flex;gap:8px;margin-bottom:8px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:#22c55e;margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:#777;line-height:1.6">’+tip+’</div></div>’; }).join(””)+’</div>’:””)
-+’</div>’;
-});
+  var p=document.getElementById("pane-fuel");
+  p.innerHTML='<div class="lbl g" style="margin-bottom:14px">Race Fuel and Nutrition</div>';
+  NUTR.forEach(function(n,i){
+    p.innerHTML+='<div class="card" style="padding:0;overflow:hidden">'
+      +'<button class="expbtn" onclick="S.nutExp=S.nutExp==='+i+'?-1:'+i+';renderFuel()">'
+      +'<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">'+n.icon+'</span><span style="font-size:14px;font-weight:800;color:#f5f5f5">'+n.title+'</span></div>'
+      +'<span style="color:#22c55e;font-weight:900;font-size:18px">'+(S.nutExp===i?"−":"+")+'</span>'
+      +'</button>'
+      +(S.nutExp===i?'<div style="padding:0 14px 14px">'+n.tips.map(function(tip){ return '<div style="display:flex;gap:8px;margin-bottom:8px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:#22c55e;margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:#777;line-height:1.6">'+tip+'</div></div>'; }).join("")+'</div>':"")
+      +'</div>';
+  });
 
-p.innerHTML+=’<div class="lbl g" style="margin:18px 0 12px">Log Today's Food</div>’
-+’<div class="card">’
-+’<div class="g2" style="margin-bottom:10px">’
-+’<div><div class="lbl" style="margin-bottom:5px">Meal</div><select onchange="S.foodForm.meal=this.value">’
-+MEALS.map(function(m){ return ‘<option’+(S.foodForm.meal===m?” selected”:””)+’>’+m+’</option>’; }).join(””)+’</select></div>’
-+’<div><div class="lbl" style="margin-bottom:5px">Calories (opt.)</div><input type=“number” placeholder=“350” value=”’+(S.foodForm.cal||””)+’” oninput=“S.foodForm.cal=this.value”></div>’
-+’</div>’
-+’<div style="margin-bottom:12px"><div class="lbl" style="margin-bottom:5px">What did you eat?</div>’
-+’<input type=“text” placeholder=“e.g. Oatmeal with banana and honey” value=”’+(S.foodForm.item||””)+’” oninput=“S.foodForm.item=this.value”></div>’
-+’<button class="btn" onclick="logFood()">+ Log Food</button>’
-+’</div>’;
+  p.innerHTML+='<div class="lbl g" style="margin:18px 0 12px">Log Today\'s Food</div>'
+    +'<div class="card">'
+    +'<div class="g2" style="margin-bottom:10px">'
+    +'<div><div class="lbl" style="margin-bottom:5px">Meal</div><select onchange="S.foodForm.meal=this.value">'
+    +MEALS.map(function(m){ return '<option'+(S.foodForm.meal===m?" selected":"")+'>'+m+'</option>'; }).join("")+'</select></div>'
+    +'<div><div class="lbl" style="margin-bottom:5px">Calories (opt.)</div><input type="number" placeholder="350" value="'+(S.foodForm.cal||"")+'" oninput="S.foodForm.cal=this.value"></div>'
+    +'</div>'
+    +'<div style="margin-bottom:12px"><div class="lbl" style="margin-bottom:5px">What did you eat?</div>'
+    +'<input type="text" placeholder="e.g. Oatmeal with banana and honey" value="'+(S.foodForm.item||"")+'" oninput="S.foodForm.item=this.value"></div>'
+    +'<button class="btn" onclick="logFood()">+ Log Food</button>'
+    +'</div>';
 
-if(S.foods.length){
-p.innerHTML+=’<div class="lbl" style="margin-bottom:10px">Today's Log</div>’;
-S.foods.forEach(function(f){
-p.innerHTML+=’<div class="food-row"><div><div style="font-size:11px;color:#22c55e;font-weight:800;text-transform:uppercase;letter-spacing:1px">’+f.meal+’</div><div style="font-size:13px;font-weight:700;color:#f5f5f5;margin-top:2px">’+f.item+’</div></div><div style="text-align:right">’+(f.cal?’<div style="font-size:14px;font-weight:900;color:#f5f5f5">’+f.cal+’ cal</div>’:’’)+’<div style="font-size:11px;color:#555">’+f.time+’</div></div></div>’;
-});
-var total=S.foods.reduce(function(a,f){ return a+(parseInt(f.cal)||0); },0);
-if(total) p.innerHTML+=’<div class="card" style="text-align:center;border-color:#15803d"><div style="font-size:22px;font-weight:900;color:#22c55e">’+total+’ cal</div><div class="lbl" style="margin-top:2px">Total Logged Today</div></div>’;
-}
+  if(S.foods.length){
+    p.innerHTML+='<div class="lbl" style="margin-bottom:10px">Today\'s Log</div>';
+    S.foods.forEach(function(f){
+      p.innerHTML+='<div class="food-row"><div><div style="font-size:11px;color:#22c55e;font-weight:800;text-transform:uppercase;letter-spacing:1px">'+f.meal+'</div><div style="font-size:13px;font-weight:700;color:#f5f5f5;margin-top:2px">'+f.item+'</div></div><div style="text-align:right">'+(f.cal?'<div style="font-size:14px;font-weight:900;color:#f5f5f5">'+f.cal+' cal</div>':'')+'<div style="font-size:11px;color:#555">'+f.time+'</div></div></div>';
+    });
+    var total=S.foods.reduce(function(a,f){ return a+(parseInt(f.cal)||0); },0);
+    if(total) p.innerHTML+='<div class="card" style="text-align:center;border-color:#15803d"><div style="font-size:22px;font-weight:900;color:#22c55e">'+total+' cal</div><div class="lbl" style="margin-top:2px">Total Logged Today</div></div>';
+  }
 }
 function logFood(){
-if(!S.foodForm.item){ toast(“Add what you ate!”); return; }
-S.foods.unshift({id:Date.now(),meal:S.foodForm.meal,item:S.foodForm.item,cal:S.foodForm.cal,time:new Date().toLocaleTimeString([],{hour:“2-digit”,minute:“2-digit”})});
-S.foodForm={meal:“Breakfast”,item:””,cal:””};
-saveS(); toast(“Fueled up! 🥗”); renderFuel();
+  if(!S.foodForm.item){ toast("Add what you ate!"); return; }
+  S.foods.unshift({id:Date.now(),meal:S.foodForm.meal,item:S.foodForm.item,cal:S.foodForm.cal,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});
+  S.foodForm={meal:"Breakfast",item:"",cal:""};
+  saveS(); toast("Fueled up! 🥗"); renderFuel();
 }
 
 // ── RACE DAY ──────────────────────────────────────────────────────
 function renderRace(){
-var p=document.getElementById(“pane-race”);
-var ap=actP(), af=actF();
-p.innerHTML=’<div class="card" style="text-align:center;border-color:#15803d;margin-bottom:16px;box-shadow:0 0 28px rgba(34,197,94,.07)">’
-+’<div style="font-size:28px;margin-bottom:8px">🏁</div>’
-+’<div style="font-size:22px;font-weight:900;color:#f5f5f5">April 19, 2026</div>’
-+’<div style="font-size:14px;color:#22c55e;font-weight:800;margin-top:2px">Jersey City Half Marathon</div>’
-+’<div style="font-size:13px;color:#555;margin-top:4px">Newport Pkwy and Washington Blvd · 7:00 AM</div>’
-+(ap?’<div style="background:#111;border-radius:12px;padding:10px;margin-top:12px;border:1px solid #1e1e1e"><div style="font-size:12px;color:#555">Jodi's projected finish</div><div style="font-size:26px;font-weight:900;color:#22c55e">’+fmtF(af)+’</div><div style="font-size:12px;color:#555">at ‘+fmtP(ap)+’/mi</div></div>’:””)
-+’<div style="margin-top:12px;font-size:13px;color:#666;line-height:1.6">One of the flattest half courses in the US — views of the Statue of Liberty and Ellis Island.</div>’
-+’</div>’;
+  var p=document.getElementById("pane-race");
+  var ap=actP(), af=actF();
+  p.innerHTML='<div class="card" style="text-align:center;border-color:#15803d;margin-bottom:16px;box-shadow:0 0 28px rgba(34,197,94,.07)">'
+    +'<div style="font-size:28px;margin-bottom:8px">🏁</div>'
+    +'<div style="font-size:22px;font-weight:900;color:#f5f5f5">April 19, 2026</div>'
+    +'<div style="font-size:14px;color:#22c55e;font-weight:800;margin-top:2px">Jersey City Half Marathon</div>'
+    +'<div style="font-size:13px;color:#555;margin-top:4px">Newport Pkwy and Washington Blvd · 7:00 AM</div>'
+    +(ap?'<div style="background:#111;border-radius:12px;padding:10px;margin-top:12px;border:1px solid #1e1e1e"><div style="font-size:12px;color:#555">Jodi\'s projected finish</div><div style="font-size:26px;font-weight:900;color:#22c55e">'+fmtF(af)+'</div><div style="font-size:12px;color:#555">at '+fmtP(ap)+'/mi</div></div>':"")
+    +'<div style="margin-top:12px;font-size:13px;color:#666;line-height:1.6">One of the flattest half courses in the US — views of the Statue of Liberty and Ellis Island.</div>'
+    +'</div>';
 
-RDAY.forEach(function(s,i){
-p.innerHTML+=’<div class="card" style="padding:0;overflow:hidden">’
-+’<button class="expbtn" onclick="S.raceExp=S.raceExp==='+i+'?-1:'+i+';renderRace()">’
-+’<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">’+s.icon+’</span><span style="font-size:14px;font-weight:900;color:#f5f5f5">’+s.time+’</span></div>’
-+’<span style="color:#22c55e;font-weight:900;font-size:18px">’+(S.raceExp===i?“−”:”+”)+’</span>’
-+’</button>’
-+(S.raceExp===i?’<div style="padding:0 14px 14px">’+s.tips.map(function(tip){ return ‘<div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:#22c55e;margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:#777;line-height:1.6">’+tip+’</div></div>’; }).join(””)+’</div>’:””)
-+’</div>’;
-});
+  RDAY.forEach(function(s,i){
+    p.innerHTML+='<div class="card" style="padding:0;overflow:hidden">'
+      +'<button class="expbtn" onclick="S.raceExp=S.raceExp==='+i+'?-1:'+i+';renderRace()">'
+      +'<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">'+s.icon+'</span><span style="font-size:14px;font-weight:900;color:#f5f5f5">'+s.time+'</span></div>'
+      +'<span style="color:#22c55e;font-weight:900;font-size:18px">'+(S.raceExp===i?"−":"+")+'</span>'
+      +'</button>'
+      +(S.raceExp===i?'<div style="padding:0 14px 14px">'+s.tips.map(function(tip){ return '<div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:#22c55e;margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:#777;line-height:1.6">'+tip+'</div></div>'; }).join("")+'</div>':"")
+      +'</div>';
+  });
 
-p.innerHTML+=’<div class="card"><div class="lbl g" style="margin-bottom:12px">Gear Bag Checklist</div>’
-+GEAR.map(function(item,i){
-var k=“gear-”+i, done=!!S.done[k];
-return ‘<div class="gear-row" onclick="toggleGear(\''+k+'\')">’
-+’<div class=“gchk’+(done?” on”:””)+’”>’+(done?“✓”:””)+’</div>’
-+’<div style=“font-size:13px;color:’+(done?”#444”:”#e0e0e0”)+’;text-decoration:’+(done?“line-through”:“none”)+’”>’+item+’</div>’
-+’</div>’;
-}).join(””)+’</div>’
-+’<div class="hype">’
-+’<div style="font-size:26px;margin-bottom:10px">⚡</div>’
-+’<div style="font-size:16px;font-weight:900;line-height:1.5;color:#f5f5f5">“You don't rise to the level of your goals. You fall to the level of your training.”</div>’
-+’<div style="font-size:13px;color:#eab308;margin-top:12px;font-weight:800;letter-spacing:.5px">The training is done, Jodi. Go get it. 🗽</div>’
-+’</div>’;
+  p.innerHTML+='<div class="card"><div class="lbl g" style="margin-bottom:12px">Gear Bag Checklist</div>'
+    +GEAR.map(function(item,i){
+      var k="gear-"+i, done=!!S.done[k];
+      return '<div class="gear-row" onclick="toggleGear(\''+k+'\')">'
+        +'<div class="gchk'+(done?" on":"")+'">'+(done?"✓":"")+'</div>'
+        +'<div style="font-size:13px;color:'+(done?"#444":"#e0e0e0")+';text-decoration:'+(done?"line-through":"none")+'">'+item+'</div>'
+        +'</div>';
+    }).join("")+'</div>'
+    +'<div class="hype">'
+    +'<div style="font-size:26px;margin-bottom:10px">⚡</div>'
+    +'<div style="font-size:16px;font-weight:900;line-height:1.5;color:#f5f5f5">"You don\'t rise to the level of your goals. You fall to the level of your training."</div>'
+    +'<div style="font-size:13px;color:#eab308;margin-top:12px;font-weight:800;letter-spacing:.5px">The training is done, Jodi. Go get it. 🗽</div>'
+    +'</div>';
 }
 function toggleGear(k){
-S.done[k]=!S.done[k];
-saveS(); renderRace();
+  S.done[k]=!S.done[k];
+  saveS(); renderRace();
 }
 
 // ── INIT ──────────────────────────────────────────────────────────
 loadS();
-document.getElementById(“cntdown”).textContent=daysLeft();
-setInterval(function(){ document.getElementById(“cntdown”).textContent=daysLeft(); },60000);
+document.getElementById("cntdown").textContent=daysLeft();
+setInterval(function(){ document.getElementById("cntdown").textContent=daysLeft(); },60000);
 buildNav();
-render(“home”);
+render("home");
 </script>
-
 </body>
 </html>
