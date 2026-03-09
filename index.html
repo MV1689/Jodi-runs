@@ -4,123 +4,172 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black"/>
-<meta name="apple-mobile-web-app-title" content="Jodi Runs"/>
-<title>Jodi Runs — JC Half</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="JR"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMTZhMzRhIi8+PHRleHQgeD0iOTAiIHk9IjExOCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sSGVsdmV0aWNhIE5ldWUsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4MCIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSItMiI+SlI8L3RleHQ+PC9zdmc+"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMTZhMzRhIi8+PHRleHQgeD0iOTAiIHk9IjExOCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sSGVsdmV0aWNhIE5ldWUsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4MCIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSItMiI+SlI8L3RleHQ+PC9zdmc+"/>
+<title>JR — Jodi Runs</title>
 <style>
+/* ── THEME VARS (light/dark via media query) ── */
+:root {
+  --bg:#f7f8fa; --bg2:#ffffff; --bg3:#f0f2f5; --border:#e2e5ea;
+  --text:#222; --text2:#000; --dim:#888; --dim2:#555;
+  --green:#16a34a; --gdark:#14532d; --yellow:#ca8a04;
+  --inp-bg:#fff; --card-bg:#fff;
+}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:#050505;color:#e0e0e0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:90px}
-input,select,textarea{background:#111;border:1px solid #222;color:#e0e0e0;border-radius:10px;padding:10px 14px;font-size:14px;width:100%;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none}
-input[type=range]{padding:4px 0;background:transparent;border:none;accent-color:#22c55e}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:90px;transition:background .2s,color .2s}
+input,select,textarea{background:var(--inp-bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 14px;font-size:14px;width:100%;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none}
+input[type=range]{padding:4px 0;background:transparent;border:none;accent-color:var(--green)}
 button{cursor:pointer;font-family:inherit}
 textarea{resize:none;height:70px}
 ::-webkit-scrollbar{display:none}
 .pane{padding:18px 16px;display:none}
 .pane.active{display:block}
-.card{background:#0c0c0c;border:1px solid #1e1e1e;border-radius:16px;padding:16px;margin-bottom:12px}
-.lbl{font-size:10px;color:#555;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:block}
-.lbl.g{color:#22c55e}
-.g{color:#22c55e}
-.w{color:#f5f5f5}
-.y{color:#eab308}
-.dim{color:#555}
-.btn{background:#22c55e;color:#000;border:none;border-radius:12px;padding:13px;font-weight:900;font-size:15px;width:100%;letter-spacing:.5px;display:block;text-align:center}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+.lbl{font-size:10px;color:var(--dim);font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:block}
+.lbl.g{color:var(--green)}
+.gc{color:var(--green)}
+.yc{color:var(--yellow)}
+.tc{color:var(--text2)}
+.btn{background:var(--green);color:#fff;border:none;border-radius:12px;padding:13px;font-weight:900;font-size:15px;width:100%;letter-spacing:.5px;display:block;text-align:center;cursor:pointer}
 .btn:active{opacity:.8}
+.btn2{background:transparent;color:var(--green);border:1px solid var(--green);border-radius:12px;padding:11px;font-weight:900;font-size:14px;width:100%;display:block;text-align:center;cursor:pointer}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.chip{background:#111;border:1px solid #222;color:#555;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
-.chip.on{background:#22c55e;border-color:#22c55e;color:#000}
-.pbar-wrap{background:#111;border-radius:4px;height:3px;margin-bottom:14px;overflow:hidden}
-.pbar{background:#22c55e;height:100%;border-radius:4px;transition:width .4s}
-.wrow{background:#0c0c0c;border:1px solid #1e1e1e;border-radius:14px;padding:14px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.chip{background:var(--bg3);border:1px solid var(--border);color:var(--dim);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.pbar-wrap{background:var(--bg3);border-radius:4px;height:3px;margin-bottom:14px;overflow:hidden}
+.pbar{background:var(--green);height:100%;border-radius:4px;transition:width .4s}
+.wrow{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
 .wrow.done{opacity:.5;background:rgba(34,197,94,.04);border-color:rgba(34,197,94,.2)}
-.chk{width:22px;height:22px;border-radius:50%;border:2px solid #333;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#000}
-.chk.on{background:#22c55e;border-color:#22c55e}
-.expbtn{width:100%;background:none;border:none;color:#e0e0e0;padding:14px;display:flex;justify-content:space-between;align-items:center;text-align:left;cursor:pointer}
-.run-row{background:#0c0c0c;border:1px solid #1e1e1e;border-left:2px solid #22c55e;border-radius:14px;padding:14px;margin-bottom:8px}
-.food-row{background:#0c0c0c;border:1px solid #1e1e1e;border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.chk{width:22px;height:22px;border-radius:50%;border:2px solid var(--dim);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff}
+.chk.on{background:var(--green);border-color:var(--green)}
+.expbtn{width:100%;background:none;border:none;color:var(--text);padding:14px;display:flex;justify-content:space-between;align-items:center;text-align:left;cursor:pointer}
+.run-row{background:var(--card-bg);border:1px solid var(--border);border-left:2px solid var(--green);border-radius:14px;padding:14px;margin-bottom:8px}
+.food-row{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 .gear-row{display:flex;gap:10px;align-items:center;margin-bottom:10px;cursor:pointer;padding:2px 0}
-.gchk{width:20px;height:20px;border-radius:5px;flex-shrink:0;border:2px solid #333;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#000}
-.gchk.on{background:#22c55e;border-color:#22c55e}
-.zone-row{border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;background:#111;border-left:3px solid var(--zc,#22c55e)}
-.split-cell{background:#111;border:1px solid #1e1e1e;border-radius:10px;padding:9px 4px;text-align:center}
-.split-cell.fin{background:rgba(34,197,94,.08);border-color:#22c55e}
-.hero{background:linear-gradient(135deg,#050505 0%,#0a1a0a 60%,#0d1f0d 100%);border:1px solid #15803d;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(34,197,94,.12);pointer-events:none}
-.snap{background:#111;border-radius:12px;padding:12px;text-align:center;border:1px solid #1e1e1e}
-.result{background:#0c0c0c;border:1px solid #15803d;border-radius:16px;padding:16px;margin-bottom:14px;text-align:center;box-shadow:0 0 28px rgba(34,197,94,.07)}
-.hype{background:#0c0c0c;border:1px solid #eab308;border-radius:18px;padding:20px;margin-top:14px;text-align:center}
-#toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#22c55e;color:#000;padding:10px 22px;border-radius:30px;font-weight:900;font-size:13px;z-index:9999;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+.gchk{width:20px;height:20px;border-radius:5px;flex-shrink:0;border:2px solid var(--dim);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff}
+.gchk.on{background:var(--green);border-color:var(--green)}
+.zone-row{border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;background:var(--bg3);border-left:3px solid var(--zc,#22c55e)}
+.split-cell{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:9px 4px;text-align:center}
+.split-cell.fin{background:rgba(34,197,94,.08);border-color:var(--green)}
+.hero{background:linear-gradient(135deg,#e8f5e9 0%,#d1fae5 60%,#bbf7d0 100%);border:1px solid var(--gdark);border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.snap{background:var(--bg3);border-radius:12px;padding:12px;text-align:center;border:1px solid var(--border)}
+.result{background:var(--card-bg);border:1px solid var(--gdark);border-radius:16px;padding:16px;margin-bottom:14px;text-align:center}
+.hype{background:var(--card-bg);border:1px solid var(--yellow);border-radius:18px;padding:20px;margin-top:14px;text-align:center}
+#toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 22px;border-radius:30px;font-weight:900;font-size:13px;z-index:9999;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
 #toast.show{opacity:1}
-.hdr{background:#050505;padding:18px 18px 0;border-bottom:1px solid #1a1a1a;position:sticky;top:0;z-index:100}
+.hdr{background:var(--bg);padding:16px 18px 0;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
 .toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.pill{background:#0c0c0c;border:1px solid #22c55e;border-radius:14px;padding:8px 14px;text-align:center;box-shadow:0 0 16px rgba(34,197,94,.1)}
-.tabnav{display:flex;overflow-x:auto;scrollbar-width:none}
-.tnb{flex:1;background:none;border:none;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
-.tnb.on{border-bottom-color:#22c55e}
-.tnb span:first-child{font-size:15px}
-.tnb span:last-child{font-size:8px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
-.botnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#050505;border-top:1px solid #1a1a1a;display:flex;z-index:200}
-.bnb{flex:1;background:none;border:none;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.bnb span:first-child{font-size:16px}
-.bnb span:last-child{font-size:8px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:inherit}
+.pill{background:var(--card-bg);border:1px solid var(--green);border-radius:14px;padding:8px 14px;text-align:center}
+.botnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--bg2);border-top:1px solid var(--border);display:flex;z-index:200;padding-bottom:env(safe-area-inset-bottom)}
+.bnb{flex:1;background:none;border:none;padding:10px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:opacity .15s}
+.bnb svg{width:22px;height:22px}
+.bnb span{font-size:8px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:inherit}
+.bnb.on{color:var(--green)}
+.bnb:not(.on){color:var(--dim)}
+.hmenu-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border:none;background:none;width:100%;cursor:pointer;border-bottom:1px solid var(--border);font-family:inherit}
+.hmenu-item:last-child{border-bottom:none}
+.hmenu-item svg{width:22px;height:22px;flex-shrink:0}
+.hmenu-item-label{font-size:14px;font-weight:800;color:var(--text2)}
+.hmenu-item-sub{font-size:11px;color:var(--dim);margin-top:1px}
+.hmenu-item.on .hmenu-item-label{color:var(--green)}
+/* feel slider track */
+.feel-track{position:relative;height:36px;display:flex;align-items:center;margin-bottom:4px}
+.feel-track input[type=range]{width:100%;position:relative;z-index:2}
+.feel-dots{display:flex;justify-content:space-between;padding:0 2px;margin-top:-4px}
+.feel-dot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0}
+/* calendar */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px}
+.cal-day{border-radius:6px;padding:5px 2px;text-align:center;font-size:11px;font-weight:700;min-height:28px;display:flex;align-items:center;justify-content:center}
+.cal-day.other{color:var(--dim);opacity:.4}
+.cal-day.today{background:var(--green);color:#fff;border-radius:50%;width:28px;height:28px;margin:auto}
+.cal-day.race{background:var(--yellow);color:#000;border-radius:50%;width:28px;height:28px;margin:auto}
+.cal-day.has-run{position:relative}
+.cal-day.has-run::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--green)}
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:var(--bg2);border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:430px;max-height:80vh;overflow-y:auto}
+.modal-title{font-size:16px;font-weight:900;color:var(--text2);margin-bottom:16px}
+/* plan setup */
+.setup-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:10px;cursor:pointer;transition:border-color .2s}
+.setup-card.sel{border-color:var(--green)}
+.setup-card h3{font-size:14px;font-weight:900;color:var(--text2);margin-bottom:4px}
+.setup-card p{font-size:12px;color:var(--dim2);line-height:1.5}
+.del-btn{background:none;border:none;color:#ef4444;font-size:18px;padding:4px 8px;cursor:pointer;flex-shrink:0}
+/* date picker */
+.datepick-btn{width:100%;background:var(--inp-bg);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:14px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text)}
+.datepick-btn:active{background:var(--bg3)}
+.dp-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.dp-day{border-radius:8px;padding:8px 2px;text-align:center;font-size:13px;font-weight:700;cursor:pointer;border:1px solid transparent}
+.dp-day:hover{background:var(--bg3)}
+.dp-day.today{border-color:var(--green);color:var(--green)}
+.dp-day.sel{background:var(--green);color:#fff;border-color:var(--green)}
+.dp-day.other{color:var(--dim);opacity:.4;cursor:default}
+.dp-day.future{color:var(--dim2)}
 </style>
 </head>
 <body>
-
 <div id="toast"></div>
-
 <div class="hdr">
   <div class="toprow">
     <div>
-      <div class="lbl g" style="margin-bottom:4px">Jersey City Half · April 19</div>
-      <div style="font-size:21px;font-weight:900;color:#f5f5f5">Hey, Jodi! 🏃‍♀️</div>
+      <div id="hdr-greeting" style="font-size:21px;font-weight:900;color:var(--text2)">Hey, Jodi! 🏃‍♀️</div>
     </div>
+    <div style="display:flex;align-items:center;gap:8px">
+    <button onclick="showBackupModal()" title="Backup &amp; Restore" style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:8px 10px;font-size:18px;cursor:pointer;line-height:1">🔒</button>
     <div class="pill">
-      <div id="cntdown" style="font-size:26px;font-weight:900;line-height:1;color:#22c55e">—</div>
-      <div style="font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#444;margin-top:2px">Days Left</div>
+      <div id="cntdown" style="font-size:26px;font-weight:900;line-height:1;color:var(--green)">—</div>
+      <div style="font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-top:2px">Days Left</div>
     </div>
+    </div><!-- /flex wrapper -->
   </div>
-  <div class="tabnav" id="tabnav"></div>
 </div>
-
 <div id="pane-home" class="pane active"></div>
 <div id="pane-pace" class="pane"></div>
 <div id="pane-plan" class="pane"></div>
 <div id="pane-log"  class="pane"></div>
 <div id="pane-fuel" class="pane"></div>
 <div id="pane-race" class="pane"></div>
-
 <div class="botnav" id="botnav"></div>
+<div id="hamburger-menu" style="display:none;position:fixed;bottom:70px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:398px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;z-index:300;box-shadow:0 -4px 30px rgba(0,0,0,.12);overflow:hidden"></div>
+<div id="modal-root"></div>
 
 <script>
-// ── DATA ──────────────────────────────────────────────────────────
 var RACE = new Date("2026-04-19T07:00:00");
-var HM   = 13.1089;
+var HM = 13.1089;
 var TABS = [
-  {id:"home", icon:"⬡", label:"Home"},
-  {id:"pace", icon:"◎", label:"Pace"},
-  {id:"plan", icon:"▤", label:"Plan"},
-  {id:"log",  icon:"+", label:"Log"},
-  {id:"fuel", icon:"◈", label:"Fuel"},
-  {id:"race", icon:"⚑", label:"Race Day"},
+  {id:"home", label:"Home",   sub:"Dashboard",
+   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>'},
+  {id:"plan", label:"Plan",   sub:"Training",
+   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="8" y2="14" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="14" x2="12" y2="14" stroke-width="3" stroke-linecap="round"/><line x1="8" y1="18" x2="8" y2="18" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="18" x2="12" y2="18" stroke-width="3" stroke-linecap="round"/></svg>'},
+  {id:"log",  label:"Log",    sub:"Runs",
+   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>'},
+  {id:"fuel", label:"Fuel",   sub:"Nutrition",
+   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 2 5 6 5 10c0 5 7 12 7 12s7-7 7-12c0-4-3-8-7-8z"/><circle cx="12" cy="10" r="2.5"/></svg>'},
+  {id:"race", label:"Race Day", sub:"Apr 19",
+   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16"/><path d="M4 6h12l-3 4 3 4H4"/></svg>'},
+  {id:"pace", label:"Pace",   sub:"Calculator",
+   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 12"/><line x1="16.5" y1="4" x2="19" y2="2"/></svg>'},
 ];
-var PLAN = [
+
+var DEFAULT_PLAN = [
   {wk:1,label:"Week 1 — Foundation",days:[
     {d:"Mon",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Zone 2, fully conversational pace"},
     {d:"Tue",t:"Cross Train",mi:"30 min",z:null,n:"Cycling or swimming — low impact"},
     {d:"Wed",t:"Tempo",mi:"5 mi",z:"Tempo",n:"1mi warm-up · 2mi tempo · 2mi cool-down"},
     {d:"Thu",t:"Rest",mi:"—",z:null,n:"Stretch, foam roll, sleep well"},
-    {d:"Fri",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Shake out the legs, stay loose"},
+    {d:"Fri",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Shake out the legs"},
     {d:"Sat",t:"Long Run",mi:"8 mi",z:"Long Run",n:"Easy pace — practice fueling every 45 min"},
     {d:"Sun",t:"Rest / Yoga",mi:"—",z:null,n:"Full rest or gentle yoga"},
   ]},
   {wk:2,label:"Week 2 — Build",days:[
     {d:"Mon",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Zone 2, keep heart rate low"},
-    {d:"Tue",t:"Strides",mi:"4 mi",z:"Easy / Zone 2",n:"End run with 6×20-sec strides"},
-    {d:"Wed",t:"Tempo",mi:"6 mi",z:"Tempo",n:"Miles 2–4 at goal half marathon pace"},
+    {d:"Tue",t:"Strides",mi:"4 mi",z:"Easy / Zone 2",n:"End run with 6x20-sec strides"},
+    {d:"Wed",t:"Tempo",mi:"6 mi",z:"Tempo",n:"Miles 2-4 at goal half marathon pace"},
     {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest — trust the process"},
     {d:"Fri",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Easy shakeout, nothing hard"},
     {d:"Sat",t:"Long Run",mi:"9 mi",z:"Long Run",n:"Negative split — finish faster than you start"},
@@ -128,7 +177,7 @@ var PLAN = [
   ]},
   {wk:3,label:"Week 3 — Push",days:[
     {d:"Mon",t:"Easy Run",mi:"5 mi",z:"Easy / Zone 2",n:"Comfortable and controlled"},
-    {d:"Tue",t:"Intervals",mi:"5 mi",z:"Intervals",n:"4×1mi at 5K–10K effort with 90s rest"},
+    {d:"Tue",t:"Intervals",mi:"5 mi",z:"Intervals",n:"4x1mi at 5K-10K effort with 90s rest"},
     {d:"Wed",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Recovery run after intervals"},
     {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest or light walk"},
     {d:"Fri",t:"Race Pace",mi:"4 mi",z:"Race Pace",n:"Middle 2mi at goal race pace"},
@@ -136,7 +185,7 @@ var PLAN = [
     {d:"Sun",t:"Rest",mi:"—",z:null,n:"Full recovery — celebrate the long run!"},
   ]},
   {wk:4,label:"Week 4 — Recovery",days:[
-    {d:"Mon",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Pull back — let the body absorb training"},
+    {d:"Mon",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Pull back — let body absorb training"},
     {d:"Tue",t:"Cross Train",mi:"30 min",z:null,n:"Swim or bike, low effort"},
     {d:"Wed",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Conversational pace only"},
     {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest day — your secret weapon"},
@@ -145,56 +194,110 @@ var PLAN = [
     {d:"Sun",t:"Rest",mi:"—",z:null,n:"Foam roll, stretch, sleep 8+ hrs"},
   ]},
   {wk:5,label:"Week 5 — Peak",days:[
-    {d:"Mon",t:"Easy Run",mi:"5 mi",z:"Easy / Zone 2",n:"Feeling stronger now — stay easy"},
+    {d:"Mon",t:"Easy Run",mi:"5 mi",z:"Easy / Zone 2",n:"Feeling stronger — stay easy"},
     {d:"Tue",t:"Tempo",mi:"7 mi",z:"Tempo",n:"2mi warm-up · 3mi at HM pace · 2mi cool-down"},
     {d:"Wed",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Easy recovery run"},
     {d:"Thu",t:"Rest",mi:"—",z:null,n:"Full rest — you earned it"},
-    {d:"Fri",t:"Strides",mi:"4 mi",z:"Easy / Zone 2",n:"8×20-sec strides — feel sharp and fast"},
+    {d:"Fri",t:"Strides",mi:"4 mi",z:"Easy / Zone 2",n:"8x20-sec strides — feel sharp"},
     {d:"Sat",t:"Long Run",mi:"11 mi",z:"Long Run",n:"Final peak long run — last 2mi at race pace"},
-    {d:"Sun",t:"Rest",mi:"—",z:null,n:"Recovery Sunday — proud moment!"},
+    {d:"Sun",t:"Rest",mi:"—",z:null,n:"Recovery Sunday!"},
   ]},
   {wk:6,label:"Week 6 — Taper",days:[
-    {d:"Mon",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Taper starts — reduce volume, keep intensity"},
+    {d:"Mon",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Taper starts — reduce volume"},
     {d:"Tue",t:"Race Pace",mi:"5 mi",z:"Race Pace",n:"3mi at race pace in the middle"},
     {d:"Wed",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Very easy — trust your fitness"},
-    {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest — don't panic, this is intentional!"},
+    {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest — do not panic, this is intentional!"},
     {d:"Fri",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Light strides at end"},
     {d:"Sat",t:"Long Run",mi:"8 mi",z:"Long Run",n:"Easy long run — do NOT race it"},
     {d:"Sun",t:"Rest",mi:"—",z:null,n:"Deep stretch session"},
   ]},
-  {wk:7,label:"Week 7 — Race Week 🏁",days:[
-    {d:"Mon",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Light and breezy — legs feeling good"},
-    {d:"Tue",t:"Strides",mi:"3 mi",z:"Easy / Zone 2",n:"4×20-sec strides — stay sharp"},
-    {d:"Wed",t:"Easy Run",mi:"2 mi",z:"Easy / Zone 2",n:"Super easy — just keep the engine warm"},
+  {wk:7,label:"Week 7 — Race Week",days:[
+    {d:"Mon",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Light and breezy"},
+    {d:"Tue",t:"Strides",mi:"3 mi",z:"Easy / Zone 2",n:"4x20-sec strides — stay sharp"},
+    {d:"Wed",t:"Easy Run",mi:"2 mi",z:"Easy / Zone 2",n:"Super easy — keep the engine warm"},
     {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest! Legs up the wall. Sleep early."},
     {d:"Fri",t:"Shakeout",mi:"2 mi",z:"Easy / Zone 2",n:"Day before race — easy 20 min jog only"},
-    {d:"Sat",t:"🏆 RACE DAY!",mi:"13.1 mi",z:null,n:"Jersey City Half — You've got this, Jodi! 7:00 AM"},
-    {d:"Sun",t:"Celebrate! 🎉",mi:"—",z:null,n:"You did it! Walk, stretch, eat everything."},
+    {d:"Sat",t:"RACE DAY!",mi:"13.1 mi",z:null,n:"Jersey City Half — You've got this, Jodi! 7:00 AM"},
+    {d:"Sun",t:"Celebrate!",mi:"—",z:null,n:"You did it! Walk, stretch, eat everything."},
   ]},
 ];
+
 var NUTR = [
-  {title:"Daily Foundation",icon:"🌾",tips:["Complex carbs: oats, sweet potato, brown rice, whole wheat pasta","Lean protein every meal: eggs, chicken, Greek yogurt, tofu","Healthy fats: avocado, nuts, olive oil, salmon","8–10 glasses of water daily — more on run days","Don't skip breakfast — your body needs fuel to train"]},
-  {title:"Pre-Run Fuel",icon:"⚡",tips:["2–3 hrs before: oatmeal + banana + honey or toast + eggs","1 hr before: banana or toast with thin nut butter","Avoid high-fiber, high-fat foods within 1–2 hrs of running","A small coffee 30–60 min before can help performance","Practice your race-day breakfast on every long run NOW"]},
-  {title:"During Long Runs",icon:"🍬",tips:["Fuel every 45 min with gels, chews, medjool dates, or banana pieces","Target 30–60g carbs per hour on runs over 75 min","Sip water every 15–20 min — don't wait until thirsty","Practice the exact gels you will use on race day","Jersey City has water stops — learn the course aid station locations"]},
-  {title:"Recovery Nutrition",icon:"🥗",tips:["Eat a 3:1 carb-to-protein snack within 30 min of finishing","Chocolate milk is a scientifically-backed recovery drink","Anti-inflammatory foods: blueberries, tart cherry, turmeric, ginger","Replenish electrolytes — coconut water or sports drink","Don't skip dinner after long runs — muscles rebuild overnight"]},
-  {title:"Race Week Carb Load",icon:"🍝",tips:["3–4 days out: increase carbs to 60–70% of your diet","Pasta, rice, bread, potatoes — simple and familiar only","Reduce fiber and fat slightly — minimize GI surprises","Stay well-hydrated but don't flood your system","NEVER try a new food race week — stick to what your gut knows"]},
+  {title:"Daily Foundation",icon:"🌾",tips:[
+    "Complex carbs at every meal: oats, sweet potato, brown rice, whole wheat pasta, quinoa",
+    "Protein sources: eggs, Greek yogurt, cottage cheese, lentils, chickpeas, black beans, tofu, tempeh",
+    "Omega-3s from fish: salmon, sardines, tuna, or trout 2-3x per week for inflammation control",
+    "Healthy fats: avocado, walnuts, chia seeds, flaxseed, olive oil",
+    "8-10 glasses of water daily — add electrolytes on hard training days",
+    "Do not skip breakfast — your body needs fuel to build fitness"
+  ]},
+  {title:"High-Protein Vegetarian Meals",icon:"💪",tips:[
+    "Lentil soup or dal with brown rice — 18g protein per cup of lentils",
+    "Greek yogurt parfait with granola, chia seeds, and berries — fast and filling",
+    "Egg and veggie scramble with whole wheat toast — versatile and quick",
+    "Tofu stir-fry with edamame, broccoli, and soba noodles",
+    "Cottage cheese with fruit and hemp seeds — great post-run recovery snack",
+    "Black bean tacos with avocado, salsa, and corn tortillas",
+    "Tempeh grain bowl with roasted veggies, tahini dressing, and farro"
+  ]},
+  {title:"Pescetarian Power Meals",icon:"🐟",tips:[
+    "Salmon with roasted sweet potato and steamed broccoli — ideal training dinner",
+    "Tuna and white bean salad with olive oil, lemon, and arugula",
+    "Shrimp and veggie fried rice with eggs — fast protein-carb combo",
+    "Sardines on whole grain toast with avocado — cheap, easy, omega-3 packed",
+    "Cod or tilapia tacos with mango slaw and black beans",
+    "Seared tuna over quinoa with cucumber and edamame — great race-week meal",
+    "Miso soup with tofu, seaweed, and salmon — light recovery option"
+  ]},
+  {title:"Pre-Run Fuel",icon:"⚡",tips:[
+    "2-3 hrs before: oatmeal with banana and honey, or whole wheat toast with eggs",
+    "1 hr before: banana, rice cakes with nut butter, or a small fruit smoothie",
+    "Avoid high-fiber foods (beans, raw veggies) within 2 hrs of running — GI risk",
+    "Avoid high-fat foods (avocado toast, nuts) right before a hard effort",
+    "A small coffee 30-60 min before can improve performance — if your stomach handles it",
+    "Practice your exact race-day breakfast on every long run — no surprises April 19"
+  ]},
+  {title:"During Long Runs",icon:"🍬",tips:[
+    "Fuel every 45 min with gels, chews, medjool dates, banana pieces, or fruit pouches",
+    "Target 30-60g carbs per hour on runs over 75 min",
+    "Sip water every 15-20 min — do not wait until you feel thirsty",
+    "Medjool dates are a great whole-food gel alternative — 2 dates = ~36g carbs",
+    "Practice the exact gels and timing you will use on race day — train your gut"
+  ]},
+  {title:"Recovery Nutrition",icon:"🥗",tips:[
+    "Eat within 30 min of finishing: aim for a 3:1 carb-to-protein ratio",
+    "Smoothie: frozen mango, Greek yogurt, banana, chia seeds, and oat milk",
+    "Chocolate milk or a chocolate protein shake — scientifically backed recovery drink",
+    "Anti-inflammatory foods: blueberries, tart cherry juice, turmeric, ginger",
+    "Replenish electrolytes post-run — coconut water, sports drink, or salted crackers",
+    "Salmon or eggs within 2 hrs of a hard workout to jumpstart muscle repair"
+  ]},
+  {title:"Race Week Carb Load",icon:"🍝",tips:[
+    "3-4 days out: increase carbs to 60-70% of your diet — pasta, rice, bread, sweet potato",
+    "Stick to familiar vegetarian or fish meals only — no new ingredients",
+    "Reduce raw veggies, beans, and high-fiber foods to lower GI risk on race day",
+    "Night before: pasta with marinara, or rice with grilled salmon and simple veggies",
+    "Race morning: whatever you practiced on long runs — toast + eggs or oatmeal + banana",
+    "NEVER try a new food during race week"
+  ]},
 ];
 var RDAY = [
-  {time:"Night Before",icon:"🌙",tips:["Lay out every piece of gear — bib, shoes, socks, GPS watch, headphones","Pasta or rice dinner — familiar and simple","Charge everything: watch, earbuds, phone","Set two alarms. Be in bed by 9:30 PM."]},
-  {time:"Race Morning",icon:"☀️",tips:["Wake up 3 hrs before your wave start","Eat your tried-and-tested pre-race breakfast","Light 5-min jog + dynamic stretches (leg swings, hip circles, high knees)","Arrive at Newport Pkwy and Washington Blvd EARLY — bag check closes 6:27 AM","Budget extra time for porta-potty lines"]},
-  {time:"Course Strategy",icon:"🗺️",tips:["Flat and fast — one of the flattest half courses in the US","JC waterfront, Powerhouse Art District, Liberty State Park","Views of the Statue of Liberty and Ellis Island — soak it in!","A couple small overpasses — stay steady, don't surge","Crowded start for first 2–4 miles — be patient, don't weave"]},
-  {time:"Pacing Strategy",icon:"⏱️",tips:["Miles 1–3: Run 10–15 sec/mile slower than goal — crowd will tempt you","Miles 4–9: Settle into your goal race pace","Miles 10–11: Check in — if feeling good, start picking it up","Miles 12–13.1: Empty the tank! Leave nothing on the course","Goal: negative split — second half slightly faster than first"]},
-  {time:"Carry With You",icon:"🎽",tips:["2 gels or chews: take one at mile 4, one at mile 8","Body Glide on thighs and underarms — do not skip this","GPS watch for pacing — don't rely on feel alone","Write your name on bib or shirt — crowd cheers for names!"]},
-  {time:"Mental Game",icon:"🧠",tips:["Break into thirds: easy (1–4), race (5–9), everything (10–13)","When it hurts around mile 9–10, remember: the training is banked","Use crowd energy in the local neighborhoods","Pick a mantra before race day and repeat it when things get tough","Smile at the camera — it relaxes your face and body!"]},
+  {time:"Night Before",icon:"🌙",tips:["Lay out every piece of gear — bib, shoes, socks, GPS watch","Pasta or rice dinner — familiar and simple","Charge everything: watch, earbuds, phone","Set two alarms. Be in bed by 9:30 PM."]},
+  {time:"Race Morning",icon:"☀️",tips:["Wake up 3 hrs before your wave start — aim for 4:00 AM","Eat your tried-and-tested pre-race breakfast","Everyone should be on-site no later than 6:00 AM","Bag check closes at 6:27 AM — do NOT be late for this","Light 5-min jog + dynamic stretches before the gun"]},
+  {time:"Know the Course",icon:"🗺️",tips:["Starts at Newport Green, Newport Pkwy & Washington Blvd","Miles 1-3: Christopher Columbus Dr and JC waterfront — go out easy, it will be crowded","Miles 3-5: Powerhouse Art District and Historic Paulus Hook","Miles 5-8: Liberty State Park — views of the Statue of Liberty and Ellis Island","Miles 8-10: Caven Point Rd through Bergen & Greenville neighborhoods — great crowd energy","Miles 10-13.1: Back to Newport Green for the finish — this is where you empty the tank","The course is one of the flattest half marathons in the US — USATF certified, Boston qualifier"]},
+  {time:"Elevation Profile",icon:"📈",tips:["Total elevation gain: approximately 150–200 ft — nearly flat by any standard","Miles 1-4: Dead flat along the waterfront, perfect for settling into pace","Miles 5-8: Liberty State Park — slight rolling undulation, nothing significant","Miles 8-10: One small overpass to navigate — do not surge here","Miles 10-13.1: Flat return to Newport — save your legs for a strong finish","Strategy: this course rewards even pacing. Do NOT go out fast just because it is flat"]},
+
+  {time:"Pacing Strategy",icon:"⏱️",tips:["Miles 1-3: Run 10-15 sec/mile slower than goal — it will be congested","Miles 4-9: Settle into your goal race pace and hold it","Miles 10-11: If feeling strong, start dropping 5 sec/mile","Miles 12-13.1: Empty the tank — leave nothing out there"]},
+  {time:"Carry With You",icon:"🎽",tips:["2 gels: take one at mile 4, one at mile 8","Body Glide on thighs and underarms","GPS watch for pacing","Write your name on your bib — the Bergen & Greenville crowds cheer for names!","Throwaway layer for the start if it is cold — drop it at mile 1"]},
+  {time:"Mental Game",icon:"🧠",tips:["Break into thirds: easy (1-4), race (5-9), everything (10-13)","When it hurts at mile 9-10: the training is banked, trust it","Use the Liberty State Park stretch for a mental reset — the views are stunning","Pick a mantra and repeat it when things get tough"]},
 ];
 var GEAR = ["Racing shoes + socks (worn-in!)","Running outfit (pre-worn, not new!)","Bib number","GPS watch (charged)","Gels or chews (x2)","Body Glide / anti-chafe","Headphones (if using)","Phone + ID","Post-race snack","Change of clothes"];
 var DISTS = [{l:"5K",m:3.107},{l:"4 mi",m:4},{l:"5 mi",m:5},{l:"10K",m:6.214},{l:"8 mi",m:8},{l:"10 mi",m:10},{l:"Half",m:13.1089},{l:"Marathon",m:26.218}];
 var RUN_TYPES = ["Easy Run","Long Run","Tempo Run","Race Pace","Intervals","Strides","Shakeout","Cross Train","Rest"];
 var FEEL = ["💀 Rough","😫 Hard","😐 OK","😊 Good","🔥 Crushed It"];
 var MEALS = ["Breakfast","Pre-Run","Lunch","Post-Run","Dinner","Snack"];
-var ZONE_COLORS = {"Recovery":"#555","Easy / Zone 2":"#22c55e","Long Run":"#16a34a","Tempo":"#eab308","Race Pace":"#f5f5f5","Intervals":"#4ade80"};
 
-// ── STATE ─────────────────────────────────────────────────────────
+// ── STATE ────────────────────────────────────────────────
 var S = {
   tab:"home", week:0,
   goalPace:"", goalFinish:"",
@@ -203,17 +306,41 @@ var S = {
   splitDist:"Half", splitPace:"",
   nutExp:-1, raceExp:-1,
   runs:[], foods:[], done:{},
-  runForm:{date:today(),type:"Easy Run",dist:"",dur:"",pace:"",feel:3,notes:""},
+  plan: null,
+  planMode: null,
+  calMonth: null,
+  runForm:{date:tod(),type:"Easy Run",dist:"",dur:"",pace:"",feel:3,notes:""},
   foodForm:{meal:"Breakfast",item:"",cal:""},
 };
-function loadS(){ try{ var x=localStorage.getItem("jodiS"); if(x){ var p=JSON.parse(x); ["runs","foods","done","goalPace","goalFinish","week"].forEach(function(k){ if(p[k]!==undefined) S[k]=p[k]; }); } }catch(e){} }
-function saveS(){ try{ localStorage.setItem("jodiS",JSON.stringify({runs:S.runs,foods:S.foods,done:S.done,goalPace:S.goalPace,goalFinish:S.goalFinish,week:S.week})); }catch(e){} }
 
-function today(){ return new Date().toISOString().split("T")[0]; }
+function loadS(){
+  try{
+    var x=localStorage.getItem("jodiS2");
+    if(x){
+      var p=JSON.parse(x);
+      var keys=["runs","foods","done","goalPace","goalFinish","week","plan","planMode"];
+      keys.forEach(function(k){ if(p[k]!==undefined) S[k]=p[k]; });
+    }
+  }catch(e){}
+  if(!S.plan) S.plan=DEFAULT_PLAN;
+  // Always show current month — never use a stale cached month
+  var _n=new Date(); S.calMonth={y:_n.getFullYear(),m:_n.getMonth()};
+}
+function saveS(){
+  try{
+    localStorage.setItem("jodiS2",JSON.stringify({
+      runs:S.runs,foods:S.foods,done:S.done,
+      goalPace:S.goalPace,goalFinish:S.goalFinish,
+      week:S.week,plan:S.plan,planMode:S.planMode
+    }));
+  }catch(e){}
+}
+
+function tod(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function daysLeft(){ return Math.max(0,Math.ceil((RACE-new Date())/86400000)); }
 function totalMi(){ return S.runs.reduce(function(a,r){ return a+(parseFloat(r.dist)||0); },0); }
 
-// ── MATH ──────────────────────────────────────────────────────────
+// ── MATH ─────────────────────────────────────────────────
 function parsePace(s){
   if(!s) return null;
   var p=s.trim().split(":");
@@ -235,9 +362,9 @@ function fmtP(d){
 }
 function fmtF(mins){
   if(!mins||isNaN(mins)||mins<=0) return "—";
-  var h=Math.floor(mins/60), m=Math.floor(mins%60), s=Math.round((mins*60)%60);
-  if(s===60){m++;s=0;} if(m===60){h++;m=0;}
-  return h>0? h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s : m+":"+(s<10?"0":"")+s;
+  var tot=Math.round(mins*60);
+  var s=tot%60, rm=Math.floor(tot/60), h=Math.floor(rm/60), mn=rm%60;
+  return h>0? h+":"+(mn<10?"0":"")+mn+":"+(s<10?"0":"")+s : mn+":"+(s<10?"0":"")+s;
 }
 function actP(){
   var gp=parsePace(S.goalPace); if(gp) return gp;
@@ -248,54 +375,85 @@ function riegel(pace,dist){ return (!pace||!dist||dist<=0)?null:(pace*60*dist*Ma
 function zones(p){
   if(!p) return null;
   return [
-    {name:"Recovery",      lo:p*1.40, hi:p*1.55, color:"#555"},
-    {name:"Easy / Zone 2", lo:p*1.20, hi:p*1.35, color:"#22c55e"},
-    {name:"Long Run",      lo:p*1.10, hi:p*1.20, color:"#16a34a"},
-    {name:"Tempo",         lo:p*0.95, hi:p*1.02, color:"#eab308"},
-    {name:"Race Pace",     lo:p*0.98, hi:p*1.02, color:"#f5f5f5"},
-    {name:"Intervals",     lo:p*0.87, hi:p*0.93, color:"#4ade80"},
+    {name:"Recovery",      lo:p*1.40,hi:p*1.55,color:"#888"},
+    {name:"Easy / Zone 2", lo:p*1.20,hi:p*1.35,color:"var(--green)"},
+    {name:"Long Run",      lo:p*1.10,hi:p*1.20,color:"#16a34a"},
+    {name:"Tempo",         lo:p*0.95,hi:p*1.02,color:"var(--yellow)"},
+    {name:"Race Pace",     lo:p*0.98,hi:p*1.02,color:"var(--text2)"},
+    {name:"Intervals",     lo:p*0.87,hi:p*0.93,color:"#4ade80"},
   ];
 }
 
-// ── TOAST ─────────────────────────────────────────────────────────
+// ── TOAST ────────────────────────────────────────────────
 function toast(msg){
   var t=document.getElementById("toast");
   t.textContent=msg; t.className="show";
   setTimeout(function(){ t.className=""; },2200);
 }
 
-// ── NAV ───────────────────────────────────────────────────────────
+// ── MODAL ────────────────────────────────────────────────
+function closeModal(){ document.getElementById("modal-root").innerHTML=""; }
+function showModal(html){
+  var r=document.getElementById("modal-root");
+  r.innerHTML='<div class="modal-bg" onclick="closeModal()"><div class="modal" onclick="event.stopPropagation()">'+html+'</div></div>';
+}
+
+// ── NAV ──────────────────────────────────────────────────
+var _menuOpen=false;
 function buildNav(){
-  var tn=document.getElementById("tabnav");
   var bn=document.getElementById("botnav");
-  tn.innerHTML=""; bn.innerHTML="";
-  TABS.forEach(function(tab){
+  bn.innerHTML="";
+  // Show first 5 tabs + hamburger as last slot
+  var visibleTabs=TABS.slice(0,5);
+  visibleTabs.forEach(function(tab){
     var on=S.tab===tab.id;
-    var col=on?"#22c55e":"#444";
-    // top nav
-    var b=document.createElement("button");
-    b.className="tnb"+(on?" on":"");
-    b.innerHTML='<span style="color:'+col+'">'+tab.icon+'</span><span style="color:'+col+'">'+tab.label+'</span>';
-    b.onclick=(function(id){ return function(){ go(id); }; })(tab.id);
-    tn.appendChild(b);
-    // bottom nav
     var bb=document.createElement("button");
-    bb.className="bnb";
-    bb.style.color=col;
-    bb.innerHTML='<span>'+tab.icon+'</span><span>'+tab.label+'</span>';
-    bb.onclick=(function(id){ return function(){ go(id); }; })(tab.id);
+    bb.className="bnb"+(on?" on":"");
+    bb.innerHTML=tab.svg+'<span>'+tab.label+'</span>';
+    bb.onclick=(function(id){ return function(){ closeMenu(); go(id); }; })(tab.id);
     bn.appendChild(bb);
   });
+  // Hamburger button
+  var hb=document.createElement("button");
+  hb.className="bnb"+(_menuOpen?" on":"");
+  hb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>More</span>';
+  hb.onclick=toggleMenu;
+  bn.appendChild(hb);
+}
+function toggleMenu(){
+  _menuOpen=!_menuOpen;
+  renderMenu();
+  buildNav();
+}
+function menuGo(idx){ closeMenu(); go(TABS[idx].id); }
+function closeMenu(){
+  _menuOpen=false;
+  var m=document.getElementById("hamburger-menu");
+  if(m) m.style.display="none";
+  buildNav();
+}
+function renderMenu(){
+  var m=document.getElementById("hamburger-menu");
+  if(!_menuOpen){ m.style.display="none"; return; }
+  m.style.display="block";
+  var labels={home:"Dashboard",pace:"Pace Calculator",plan:"Training Plan",log:"Run Log",fuel:"Nutrition",race:"Race Day"};
+  var subs={home:"Your home base",pace:"Splits & finish time",plan:"Weekly workouts",log:"Track your runs",fuel:"Food & fueling",race:"April 19 details"};
+  m.innerHTML=TABS.map(function(tab){
+    var on=S.tab===tab.id;
+    return '<button class="hmenu-item'+(on?' on':'')+'" data-id="'+tab.id+'">'
+      +'<div style="color:'+(on?"var(--green)":"var(--dim)")+'">'+tab.svg+'</div>'
+      +'<div><div class="hmenu-item-label">'+labels[tab.id]+'</div>'
+      +'<div class="hmenu-item-sub">'+subs[tab.id]+'</div></div>'
+      +(on?'<div style="margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--green)"></div>':"")
+      +'</button>';
+  }).join("");
 }
 function go(id){
   S.tab=id;
   document.querySelectorAll(".pane").forEach(function(p){ p.classList.remove("active"); });
   document.getElementById("pane-"+id).classList.add("active");
-  buildNav();
-  render(id);
+  buildNav(); render(id);
 }
-
-// ── RENDER DISPATCH ───────────────────────────────────────────────
 function render(id){
   if(id==="home") renderHome();
   else if(id==="pace") renderPace();
@@ -305,68 +463,344 @@ function render(id){
   else if(id==="race") renderRace();
 }
 
-// ── HOME ──────────────────────────────────────────────────────────
+// ── CALENDAR ─────────────────────────────────────────────
+function renderCal(){
+  var y=S.calMonth.y, m=S.calMonth.m;
+  var now=new Date(), todayStr=tod();
+  var raceStr="2026-04-19";
+  var runDates={};
+  S.runs.forEach(function(r){ if(r.date) runDates[r.date]=true; });
+  var first=new Date(y,m,1), last=new Date(y,m+1,0);
+  var monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var days=["Su","Mo","Tu","We","Th","Fr","Sa"];
+  var html='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
+    +'<button onclick="prevMonth()" style="background:none;border:none;color:var(--green);font-size:18px;padding:4px 8px;cursor:pointer">‹</button>'
+    +'<div style="font-size:13px;font-weight:900;color:var(--text2)">'+monthNames[m]+' '+y+'</div>'
+    +'<button onclick="nextMonth()" style="background:none;border:none;color:var(--green);font-size:18px;padding:4px 8px;cursor:pointer">›</button>'
+    +'</div>'
+    +'<div class="cal-grid">'
+    +days.map(function(d){ return '<div style="font-size:9px;font-weight:900;color:var(--dim);text-align:center;padding:2px 0">'+d+'</div>'; }).join("");
+  // blank slots
+  for(var i=0;i<first.getDay();i++) html+='<div></div>';
+  for(var d2=1;d2<=last.getDate();d2++){
+    var ds=y+"-"+(m<9?"0":"")+(m+1)+"-"+(d2<10?"0":"")+d2;
+    var isRace=ds===raceStr, isToday=ds===todayStr, hasRun=!!runDates[ds];
+    var inner=d2;
+    var style="border-radius:50%;width:28px;height:28px;margin:auto;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;position:relative;";
+    if(isRace) style+="background:var(--yellow);color:#000;";
+    else if(isToday) style+="background:var(--green);color:#fff;";
+    else style+="color:var(--text);";
+    var isPast=ds<todayStr&&!isRace;
+    if(hasRun){
+      inner='<div style="position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%">'
+        +d2+'<span style="position:absolute;top:-3px;right:-4px;font-size:9px;color:'+(isToday||isRace?"#fff":"var(--green)")+'">✓</span>'
+        +'</div>';
+    } else if(isPast){
+      inner='<div style="position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%">'
+        +'<span style="color:var(--dim)">'+d2+'</span>'
+        +'<span style="position:absolute;top:-3px;right:-4px;font-size:9px;color:#ef4444">✕</span>'
+        +'</div>';
+    }
+    html+='<div style="'+style+'" title="'+ds+'">'+inner+'</div>';
+  }
+  html+='</div>'
+    +'<div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">'
+    +'<div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;border-radius:50%;background:var(--green)"></div><div style="font-size:10px;color:var(--dim)">Today</div></div>'
+    +'<div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;border-radius:50%;background:var(--yellow)"></div><div style="font-size:10px;color:var(--dim)">Race Day</div></div>'
+    +'<div style="display:flex;align-items:center;gap:5px"><span style="font-size:11px;color:var(--green);font-weight:900">✓</span><div style="font-size:10px;color:var(--dim)">Run logged</div></div>'
+    +'<div style="display:flex;align-items:center;gap:5px"><span style="font-size:11px;color:#ef4444;font-weight:900">✕</span><div style="font-size:10px;color:var(--dim)">No run</div></div>'
+    +'</div>';
+  return html;
+}
+function switchTipTab(idx){
+  var tp=document.getElementById("tipPanel");
+  var qp=document.getElementById("quotePanel");
+  var tb=document.getElementById("tipTab");
+  var qb=document.getElementById("quoteTab");
+  if(!tp||!qp) return;
+  if(idx===0){
+    tp.style.display="block"; qp.style.display="none";
+    tb.style.background="var(--green)"; tb.style.color="#fff";
+    qb.style.background="transparent"; qb.style.color="var(--dim)";
+  } else {
+    tp.style.display="none"; qp.style.display="block";
+    qb.style.background="var(--green)"; qb.style.color="#fff";
+    tb.style.background="transparent"; tb.style.color="var(--dim)";
+  }
+}
+function prevMonth(){ var d=new Date(S.calMonth.y,S.calMonth.m-1,1); S.calMonth={y:d.getFullYear(),m:d.getMonth()}; renderHome(); }
+function nextMonth(){ var d=new Date(S.calMonth.y,S.calMonth.m+1,1); S.calMonth={y:d.getFullYear(),m:d.getMonth()}; renderHome(); }
+
+function showDaysModal(dl){
+  var weeks=Math.ceil(dl/7);
+  var phase=dl>35?"Build Phase":dl>21?"Peak Training":dl>10?"Taper":"Race Week!";
+  var phaseColor=dl>10?"var(--green)":"var(--yellow)";
+  var milestones=[
+    {label:"Race Day",date:"Apr 19",days:0,done:false},
+    {label:"Last Long Run",date:"~Apr 12",days:7,done:dl<=7},
+    {label:"Taper Begins",date:"~Apr 5",days:14,done:dl<=14},
+    {label:"Peak Week",date:"~Mar 29",days:21,done:dl<=21},
+  ];
+  showModal('<div class="modal-title">📅 Race Countdown</div>'
+    +'<div style="text-align:center;background:rgba(34,197,94,.08);border:1px solid var(--gdark);border-radius:14px;padding:20px;margin-bottom:16px">'
+    +'<div style="font-size:52px;font-weight:900;color:var(--green);line-height:1">'+dl+'</div>'
+    +'<div style="font-size:14px;color:var(--dim);margin-top:4px">days until race day</div>'
+    +'<div style="font-size:13px;font-weight:900;color:'+phaseColor+';margin-top:8px;letter-spacing:.5px;text-transform:uppercase">'+phase+'</div>'
+    +'</div>'
+    +'<div class="g3" style="margin-bottom:16px">'
+    +'<div style="text-align:center;background:var(--bg3);border-radius:10px;padding:10px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:900;color:var(--text2)">'+weeks+'</div><div style="font-size:9px;color:var(--dim);font-weight:800;text-transform:uppercase;margin-top:2px">Weeks</div></div>'
+    +'<div style="text-align:center;background:var(--bg3);border-radius:10px;padding:10px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:900;color:var(--text2)">'+Math.round(dl*24)+'</div><div style="font-size:9px;color:var(--dim);font-weight:800;text-transform:uppercase;margin-top:2px">Hours</div></div>'
+    +'<div style="text-align:center;background:var(--bg3);border-radius:10px;padding:10px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:900;color:var(--text2)">'+Math.max(0,weeks-1)+'</div><div style="font-size:9px;color:var(--dim);font-weight:800;text-transform:uppercase;margin-top:2px">Long Runs Left</div></div>'
+    +'</div>'
+    +'<div class="lbl" style="margin-bottom:10px">Key Milestones</div>'
+    +milestones.map(function(m){
+      var isPast=m.done, isCurrent=!isPast&&dl<=m.days+7;
+      return '<div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg3);border-radius:10px;margin-bottom:6px;border:1px solid '+(isCurrent?"var(--green)":"var(--border)")+'">'
+        +'<div style="width:28px;height:28px;border-radius:50%;background:'+(isPast?"var(--dim)":isCurrent?"var(--green)":"var(--border)")+';display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;flex-shrink:0">'+(isPast?"✓":isCurrent?"★":"·")+'</div>'
+        +'<div style="flex:1"><div style="font-size:13px;font-weight:800;color:'+(isPast?"var(--dim)":"var(--text2)")+'">'+m.label+'</div><div style="font-size:11px;color:var(--dim);margin-top:1px">'+m.date+'</div></div>'
+        +(m.days>0?'<div style="font-size:12px;font-weight:900;color:'+(isPast?"var(--dim)":isCurrent?"var(--green)":"var(--text2)")+'">'+m.days+' days out</div>':"")
+        +'</div>';
+    }).join("")
+    +'<button class="btn2" style="margin-top:12px" onclick="closeModal()">Close</button>');
+}
+
+function showMilesModal(){
+  var tm=totalMi();
+  var runs=S.runs.filter(function(r){ return parseFloat(r.dist)>0; });
+  var longRun=runs.reduce(function(a,r){ return Math.max(a,parseFloat(r.dist)||0); },0);
+  var avgDist=runs.length?tm/runs.length:0;
+  var byType={};
+  runs.forEach(function(r){ var t=r.type||"Other"; byType[t]=(byType[t]||0)+(parseFloat(r.dist)||0); });
+  var pct=Math.min(100,Math.round((tm/HM)*100));
+  showModal('<div class="modal-title">◎ Miles Breakdown</div>'
+    +'<div style="text-align:center;background:rgba(34,197,94,.08);border:1px solid var(--gdark);border-radius:14px;padding:20px;margin-bottom:16px">'
+    +'<div style="font-size:48px;font-weight:900;color:var(--green);line-height:1">'+tm.toFixed(1)+'</div>'
+    +'<div style="font-size:13px;color:var(--dim);margin-top:4px">total training miles logged</div>'
+    +'<div style="background:var(--bg3);border-radius:6px;height:8px;margin:12px 0 4px;overflow:hidden;border:1px solid var(--border)">'
+    +'<div style="background:var(--green);height:100%;width:'+pct+'%;border-radius:6px"></div>'
+    +'</div>'
+    +'<div style="font-size:11px;color:var(--dim)">'+pct+"% of one race distance (13.1 mi) logged"+'</div>'
+    +'</div>'
+    +'<div class="g3" style="margin-bottom:16px">'
+    +'<div style="text-align:center;background:var(--bg3);border-radius:10px;padding:10px;border:1px solid var(--border)"><div style="font-size:16px;font-weight:900;color:var(--text2)">'+longRun.toFixed(1)+'</div><div style="font-size:9px;color:var(--dim);font-weight:800;text-transform:uppercase;margin-top:2px">Longest Run</div></div>'
+    +'<div style="text-align:center;background:var(--bg3);border-radius:10px;padding:10px;border:1px solid var(--border)"><div style="font-size:16px;font-weight:900;color:var(--text2)">'+avgDist.toFixed(1)+'</div><div style="font-size:9px;color:var(--dim);font-weight:800;text-transform:uppercase;margin-top:2px">Avg Run</div></div>'
+    +'<div style="text-align:center;background:var(--bg3);border-radius:10px;padding:10px;border:1px solid var(--border)"><div style="font-size:16px;font-weight:900;color:var(--text2)">'+runs.length+'</div><div style="font-size:9px;color:var(--dim);font-weight:800;text-transform:uppercase;margin-top:2px">Total Runs</div></div>'
+    +'</div>'
+    +(Object.keys(byType).length?'<div class="lbl" style="margin-bottom:10px">Miles by Type</div>'
+    +Object.keys(byType).sort(function(a,b){ return byType[b]-byType[a]; }).map(function(t){
+      var p2=Math.round((byType[t]/tm)*100);
+      return '<div style="margin-bottom:8px">'
+        +'<div style="display:flex;justify-content:space-between;margin-bottom:4px">'
+        +'<div style="font-size:12px;font-weight:800;color:var(--text2)">'+t+'</div>'
+        +'<div style="font-size:12px;font-weight:900;color:var(--green)">'+byType[t].toFixed(1)+' mi <span style="color:var(--dim);font-weight:400">('+p2+'%)</span></div>'
+        +'</div>'
+        +'<div style="background:var(--bg3);border-radius:4px;height:5px;overflow:hidden;border:1px solid var(--border)">'
+        +'<div style="background:var(--green);height:100%;width:'+p2+'%;border-radius:4px"></div>'
+        +'</div></div>';
+    }).join(""):"")
+    +(runs.length?'<button class="btn2" style="margin-top:8px" onclick="closeModal();go(\'log\')">View Full Run Log</button>':"")
+    +'<button class="btn2" style="margin-top:8px" onclick="closeModal()">Close</button>');
+}
+
+// ── HOME ─────────────────────────────────────────────────
 function renderHome(){
   var p=document.getElementById("pane-home");
   var dl=daysLeft(), tm=totalMi(), ap=actP(), af=actF();
   var lp=S.runs.filter(function(r){ return r.pace&&parsePace(r.pace); });
-  var alp=lp.length? lp.reduce(function(a,r){ return a+parsePace(r.pace); },0)/lp.length :null;
-
-  var tip="";
-  if(dl>35) tip='You are in the <strong style="color:#f5f5f5">build phase</strong> — consistency beats intensity. Keep easy days truly easy and protect your weekly long run above everything.';
-  else if(dl>21) tip='You are hitting <strong style="color:#f5f5f5">peak training</strong> — this is where fitness is made. Dial in race-day nutrition on long runs and practice your gel timing now.';
-  else if(dl>10) tip='<strong style="color:#f5f5f5">Taper time!</strong> Resist the urge to add miles. The work is banked — arrive at the start line rested, sharp, and confident.';
-  else tip='<strong style="color:#eab308">RACE WEEK! ⚡</strong> Keep legs moving, don\'t tire them. Sleep is priority #1. Lay out every piece of gear tonight. You are ready.';
-
-  var snapHtml="";
-  if(ap){
-    snapHtml='<div class="card">'
-      +'<div class="lbl g" style="margin-bottom:10px">Race Snapshot</div>'
-      +'<div class="g2" style="margin-bottom:'+(alp?'10px':'0')+'">'
-      +'<div class="snap"><div style="font-size:20px;font-weight:900;color:#22c55e">'+fmtP(ap)+'/mi</div><div class="lbl" style="margin-top:4px">Goal Pace</div></div>'
-      +'<div class="snap"><div style="font-size:20px;font-weight:900;color:#22c55e">'+fmtF(af)+'</div><div class="lbl" style="margin-top:4px">Goal Finish</div></div>'
-      +'</div>'
-      +(alp?'<div style="background:#111;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;border:1px solid #1e1e1e"><div style="font-size:12px;color:#555">Avg from '+lp.length+' logged run'+(lp.length>1?'s':'')+'</div><div style="font-size:15px;font-weight:900;color:#f5f5f5">'+fmtP(alp)+'/mi</div></div>':"")
-      +'</div>';
+  var alp=lp.length?lp.reduce(function(a,r){ return a+parsePace(r.pace); },0)/lp.length:null;
+  // ── Dynamic tip: phase + day of week aware ──────────────
+  var dayOfWeek=new Date().getDay(); // 0=Sun,1=Mon...6=Sat
+  var dayTips={
+    0:["Rest day — prioritize sleep and a big meal tonight. Recovery is where fitness is built.",
+       "Sunday is for refueling. Get off your feet, eat well, and visualize next week going perfectly."],
+    1:["Monday easy run: keep the effort truly conversational. You should be able to speak full sentences.",
+       "Start the week with intention. A relaxed Monday run sets the tone for everything that follows."],
+    2:["Tuesday is often a quality day. Warm up fully before any hard effort — at least 10 minutes easy.",
+       "If today has intervals or tempo, eat a solid meal 2 hours before. Your legs need fuel to perform."],
+    3:["Mid-week check-in: how are your legs feeling? Soreness is normal. Sharp pain means back off.",
+       "Wednesday is a great day to log how your training is going. Note what is working."],
+    4:["Thursday: you are almost to the weekend long run. Protect your energy — do not go too hard today.",
+       "Sleep is the best legal performance enhancer. Prioritize 8 hours tonight heading into the weekend."],
+    5:["Pre-long run evening: eat a carb-rich dinner tonight, hydrate well, and lay out your gear now.",
+       "Friday night routine: pasta or rice, electrolytes, early bedtime. Treat tomorrow like a mini race day."],
+    6:["Long run day! Fuel before you go, run easy enough to hold a conversation, and practice your race-day nutrition.",
+       "Saturdays build your aerobic engine. Run your long run 60-90 seconds per mile slower than goal pace — it pays off on April 19."]
+  };
+  var phaseTips=[];
+  if(dl>42){
+    phaseTips=[
+      'You are in the <strong style="color:var(--text2)">foundation phase</strong> — build the habit before you build the miles. Show up consistently.',
+      'Base building: every easy run deposits fitness you will cash out on race day. Do not skip the boring stuff.',
+      'Your aerobic base is your foundation. Run slow to race fast — the science is clear on this.',
+      'Focus on time on your feet right now, not pace. The speed will come. The base has to come first.'
+    ];
+  } else if(dl>28){
+    phaseTips=[
+      'You are in the <strong style="color:var(--text2)">build phase</strong> — consistency beats intensity. Keep easy days truly easy and protect your long run.',
+      'Build phase means progressive overload. Each week should feel slightly harder than the last — that is the goal.',
+      'Long run tip: fuel at 45 minutes, every 45 minutes after. Practice now so race day nutrition is automatic.',
+      'Your tempo runs are where race fitness is made. Uncomfortable but controlled — that is the zone you want.'
+    ];
+  } else if(dl>14){
+    phaseTips=[
+      'You are hitting <strong style="color:var(--text2)">peak training</strong> — this is the hardest block. Dial in race nutrition on every long run.',
+      'Peak week is supposed to feel hard. Trust that the fatigue is temporary and the fitness is permanent.',
+      'Now is the time to lock in your race-day breakfast, your gel brand, and your target pace. No surprises on April 19.',
+      'Your biggest long run is coming. Run it easy, fuel it well, and finish knowing you are ready.'
+    ];
+  } else if(dl>7){
+    phaseTips=[
+      '<strong style="color:var(--text2)">Taper time!</strong> Resist the urge to add miles. The work is banked — arrive rested, sharp, and confident.',
+      'Taper is not laziness — it is the final piece of training. Your body is consolidating weeks of work right now.',
+      'The hay is in the barn. Your job now is to stay fresh, stay loose, and trust every hard run you did to get here.',
+      'Taper madness is real — you will feel sluggish and doubt your fitness. That is normal. You are ready.'
+    ];
+  } else if(dl>1){
+    phaseTips=[
+      '<strong style="color:var(--yellow)">RACE WEEK! ⚡</strong> Keep legs moving but keep it short. Sleep is your #1 priority right now.',
+      'Race week: eat familiar foods, drink extra water, and lay out all your gear tonight. No new shoes, no new foods.',
+      'You have done the work. This week is just about staying loose and showing up to the start line healthy and hungry.',
+      'Visualize your race. See yourself running strong at mile 10. Your brain does not know the difference between real and imagined.'
+    ];
+  } else if(dl===1){
+    phaseTips=[
+      '<strong style="color:var(--yellow)">TOMORROW IS RACE DAY!</strong> Eat a big carb-rich dinner tonight, get to bed early, and set two alarms.',
+      'The night before: lay out every single piece of gear, pin your bib, charge your watch. Nothing left to chance.',
+    ];
+  } else {
+    phaseTips=['<strong style="color:var(--yellow)">TODAY IS RACE DAY!</strong> 🏁 You are ready. Trust your training. Run your race. Go get it, Jodi!'];
   }
 
+  // Pick tip: alternate between phase tip and day-of-week tip based on day of month
+  var dayOfMonth=new Date().getDate();
+  var dayTipArr=dayTips[dayOfWeek]||["Great day to train. Lace up and get after it."];
+  var allTips=phaseTips.concat(dayTipArr);
+  var tip=allTips[dayOfMonth % allTips.length];
+
+  // ── Motivational quotes from elite runners ────────────
+  var quotes=[
+    {q:"The will to win means nothing without the will to prepare.",a:"Juma Ikangaa, two-time NYC Marathon champion"},
+    {q:"Run when you can, walk if you have to, crawl if you must — just never give up.",a:"Dean Karnazes, ultramarathoner"},
+    {q:"You have a dream. You do the work.",a:"Deena Kastor, American marathon record holder"},
+    {q:"Ask yourself: can I give more? The answer is always yes.",a:"Gwen Jorgensen, Olympic triathlon gold medalist"},
+    {q:"Pain is inevitable. Suffering is optional.",a:"Haruki Murakami, author and marathon runner"},
+    {q:"If you feel bad at 10 miles, remember you felt great at 9.",a:"Anonymous — every runner ever"},
+    {q:"The miracle is not that I finished. The miracle is that I had the courage to start.",a:"John Bingham"},
+    {q:"There will be days when you do not want to run and you run anyway. Those are the days that matter most.",a:"Kevin Nelson"},
+    {q:"Someone who is busier than you is running right now.",a:"Anonymous"},
+    {q:"The long run is what puts the tiger in the cat.",a:"Bill Squires, legendary running coach"},
+    {q:"I always loved running. It was something you could do by yourself and under your own power.",a:"Jesse Owens, four-time Olympic gold medalist"},
+    {q:"Running is the greatest metaphor for life because you get out of it what you put into it.",a:"Oprah Winfrey, marathon finisher"},
+    {q:"Run the first half with your head, the second half with your heart.",a:"Michael Sandrock"},
+    {q:"Champions are not born in gyms. Champions are made from something deep inside them.",a:"Muhammad Ali"},
+    {q:"To give anything less than your best is to sacrifice the gift.",a:"Steve Prefontaine, American distance running legend"},
+    {q:"Every morning in Africa, a gazelle wakes up. It knows it must run faster than the fastest lion or it will be killed. Every morning a lion wakes up. It knows it must outrun the slowest gazelle or it will starve. It does not matter whether you are a lion or a gazelle — when the sun comes up, you had better be running.",a:"African proverb"},
+    {q:"You are more capable than you think you are.",a:"Eliud Kipchoge, first person to run a sub-2-hour marathon"},
+    {q:"No human is limited.",a:"Eliud Kipchoge"},
+    {q:"I run because it is so primitive and so poetic at the same time.",a:"Kristin Armstrong, three-time Olympic cycling gold medalist"},
+    {q:"The obsession with running is really an obsession with the potential for more and more life.",a:"George Sheehan, running philosopher"},
+    {q:"Do a little more each day than you think you possibly can.",a:"Lowell Thomas"},
+    {q:"Believe in yourself, take on your challenges, dig deep within yourself to conquer fears. Never let anyone bring you down. You got this.",a:"Chantal Sutherland"},
+    {q:"Good things come slow, especially in distance running.",a:"Bill Dellinger, University of Oregon coach"},
+    {q:"A race is a work of art that people can look at and be affected by in as many ways as they are capable of understanding.",a:"Steve Prefontaine"},
+    {q:"Strength does not come from physical capacity. It comes from an indomitable will.",a:"Mahatma Gandhi"},
+    {q:"Hard days are the best because that is when champions are made.",a:"Gabby Douglas, Olympic gymnastics champion"},
+    {q:"The voice inside your head that says you cannot do this is a liar.",a:"Anonymous"},
+    {q:"Your body will argue that there is no justifiable reason to continue. Your only recourse is to call on your spirit.",a:"Tim Noakes, exercise physiologist"},
+    {q:"It does not matter how slowly you go as long as you do not stop.",a:"Confucius"},
+    {q:"Believe that you can run farther or faster. Believe that you are even capable of believing.",a:"Amby Burfoot, 1968 Boston Marathon winner"},
+  ];
+  // Rotate quote by day of year so it changes daily
+  var dayOfYear=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/86400000);
+  var quote=quotes[dayOfYear % quotes.length];
+
   p.innerHTML=
-    '<div class="hero">'
-    +'<div class="lbl g" style="margin-bottom:5px">April 19, 2026 · 7:00 AM</div>'
-    +'<div style="font-size:28px;font-weight:900;color:#f5f5f5;line-height:1.1">Jersey City</div>'
-    +'<div style="font-size:28px;font-weight:900;color:#f5f5f5;line-height:1.1;margin-bottom:18px">Half Marathon</div>'
-    +'<div style="display:flex;gap:22px">'
-    +'<div><div style="font-size:24px;font-weight:900;color:#22c55e">13.1</div><div class="lbl">Miles</div></div>'
-    +'<div><div style="font-size:24px;font-weight:900;color:#22c55e">'+dl+'</div><div class="lbl">Days Away</div></div>'
-    +'<div><div style="font-size:24px;font-weight:900;color:#22c55e">'+tm.toFixed(1)+'</div><div class="lbl">Logged mi</div></div>'
+    '<div class="hero" style="padding:14px 16px;cursor:pointer" onclick="go(&apos;race&apos;)">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center">'
+    +'<div>'
+    +'<div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--gdark);margin-bottom:2px">April 19 · 7:00 AM</div>'
+    +'<div style="font-size:20px;font-weight:900;color:var(--text2);line-height:1.2">Jersey City Half 🗽</div>'
+    +'</div>'
+    +'<div style="text-align:right">'
+    +'<div style="font-size:28px;font-weight:900;color:var(--green);line-height:1">'+dl+'</div>'
+    +'<div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--gdark)">days left</div>'
     +'</div></div>'
-    +snapHtml
-    +'<div class="card" style="border-left:2px solid #22c55e">'
-    +'<div class="lbl g" style="margin-bottom:8px">Today\'s Tip</div>'
-    +'<p style="font-size:14px;line-height:1.7;color:#999">'+tip+'</p>'
+    +'<div style="display:flex;gap:16px;margin-top:10px">'
+    +'<div><div style="font-size:15px;font-weight:900;color:var(--gdark)">13.1 mi</div><div style="font-size:9px;color:var(--gdark);font-weight:700;text-transform:uppercase;letter-spacing:.5px">distance</div></div>'
+    +'<div style="width:1px;background:var(--gdark);opacity:.2"></div>'
+    +'<div><div style="font-size:15px;font-weight:900;color:var(--gdark)">'+tm.toFixed(1)+' mi</div><div style="font-size:9px;color:var(--gdark);font-weight:700;text-transform:uppercase;letter-spacing:.5px">logged</div></div>'
+    +'<div style="width:1px;background:var(--gdark);opacity:.2"></div>'
+    +'<div><div style="font-size:15px;font-weight:900;color:var(--gdark)">Newport, JC</div><div style="font-size:9px;color:var(--gdark);font-weight:700;text-transform:uppercase;letter-spacing:.5px">location</div></div>'
+    +'</div></div>'
+    +(ap?'<div class="card"><div class="lbl g" style="margin-bottom:10px">Race Snapshot</div>'
+    +'<div class="g2" style="margin-bottom:'+(alp?'10':'0')+'px">'
+    +'<div class="snap"><div style="font-size:20px;font-weight:900;color:var(--green)">'+fmtP(ap)+'/mi</div><div class="lbl" style="margin-top:4px">Goal Pace</div></div>'
+    +'<div class="snap"><div style="font-size:20px;font-weight:900;color:var(--green)">'+fmtF(af)+'</div><div class="lbl" style="margin-top:4px">Goal Finish</div></div>'
     +'</div>'
+    +(alp?'<div style="background:var(--bg3);border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);margin-top:10px"><div style="font-size:12px;color:var(--dim)">Avg from '+lp.length+' logged run'+(lp.length>1?"s":"")+'</div><div style="font-size:15px;font-weight:900;color:var(--text2)">'+fmtP(alp)+'/mi</div></div>':"")
+    +'</div>':"")
+    +'<div class="card" style="border-left:3px solid var(--green);padding-bottom:14px">'
+    +'<div style="display:flex;margin-bottom:14px;background:var(--bg3);border-radius:10px;padding:3px;border:1px solid var(--border)">'
+    +'<button id="tipTab" onclick="switchTipTab(0)" style="flex:1;padding:7px 4px;border:none;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;background:var(--green);color:#fff">💡 Today&#39;s Tip</button>'
+    +'<button id="quoteTab" onclick="switchTipTab(1)" style="flex:1;padding:7px 4px;border:none;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;background:transparent;color:var(--dim)">✨ Quote</button>'
+    +'</div>'
+    +'<div id="tipPanel">'
+    +'<div style="display:flex;align-items:flex-start;gap:10px">'
+    +'<div style="font-size:22px;margin-top:2px">'+(dl===0?'🏁':dl===1?'⚡':dl<=7?'🔥':dl<=14?'🌀':dl<=28?'💪':'🌱')+'</div>'
+    +'<div><div style="font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--green);margin-bottom:5px">'+(dl===0?'Race Day':dl===1?'Tomorrow&#33;':dl<=7?'Race Week':dl<=14?'Taper':dl<=28?'Peak Training':dl<=42?'Build Phase':'Foundation')+'</div>'
+    +'<p style="font-size:14px;line-height:1.75;color:var(--dim2);margin:0">'+tip+'</p>'
+    +'</div></div></div>'
+    +'<div id="quotePanel" style="display:none">'
+    +'<p style="font-size:14px;line-height:1.7;color:var(--dim2);font-style:italic;margin:0 0 10px">'+quote.q+'</p>'
+    +'<div style="font-size:11px;font-weight:900;color:var(--green)">— '+quote.a+'</div>'
+    +'</div>'
+    +'</div>'
+    // Calendar
+    +'<div class="card"><div class="lbl g" style="margin-bottom:4px">Training Calendar</div>'+renderCal()+'</div>'
+    // Stats — interactive tiles
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">'
-    +'<div class="card" style="text-align:center;margin-bottom:0"><div style="font-size:20px">🏃‍♀️</div><div style="font-size:22px;font-weight:900;color:#f5f5f5;margin-top:4px">'+S.runs.length+'</div><div class="lbl" style="margin-top:2px">Runs Logged</div></div>'
-    +'<div class="card" style="text-align:center;margin-bottom:0"><div style="font-size:20px">📅</div><div style="font-size:22px;font-weight:900;color:#f5f5f5;margin-top:4px">'+Math.ceil(dl/7)+'w</div><div class="lbl" style="margin-top:2px">Until Race</div></div>'
-    +'<div class="card" style="text-align:center;margin-bottom:0"><div style="font-size:20px">◎</div><div style="font-size:22px;font-weight:900;color:#f5f5f5;margin-top:4px">'+tm.toFixed(0)+' mi</div><div class="lbl" style="margin-top:2px">Total Miles</div></div>'
-    +'<div class="card" style="text-align:center;margin-bottom:0"><div style="font-size:20px">🥗</div><div style="font-size:22px;font-weight:900;color:#f5f5f5;margin-top:4px">'+S.foods.length+'</div><div class="lbl" style="margin-top:2px">Meals Logged</div></div>'
+    +'<div class="card" style="text-align:center;margin-bottom:0;cursor:pointer" onclick="go(&apos;log&apos;)">'
+      +'<div style="font-size:20px">🏃‍♀️</div>'
+      +'<div style="font-size:22px;font-weight:900;color:var(--text2);margin-top:4px">'+S.runs.length+'</div>'
+      +'<div class="lbl" style="margin-top:2px">Runs Logged</div>'
+      +'<div style="font-size:10px;color:var(--green);margin-top:5px;font-weight:800">View Log →</div>'
     +'</div>'
-    +'<div class="card">'
-    +'<div class="lbl g" style="margin-bottom:12px">Know Your Course</div>'
-    +[["Newport Green Start","Flat, fast start through downtown Jersey City"],
-      ["Waterfront Miles","JC waterfront and Powerhouse Art District"],
-      ["Liberty State Park","Miles 5–8: views of Statue of Liberty and Ellis Island"],
-      ["Local Neighborhoods","Bergen and Greenville — great crowd support!"],
-      ["Newport Finish","Back to Newport Green — one of the flattest finishes in the US"]
-    ].map(function(x){ return '<div style="display:flex;gap:12px;margin-bottom:10px"><span style="color:#22c55e;font-size:10px;margin-top:3px;flex-shrink:0">▶</span><div><div style="font-size:13px;font-weight:800;color:#f5f5f5">'+x[0]+'</div><div style="font-size:12px;color:#555;margin-top:2px">'+x[1]+'</div></div></div>'; }).join("")
+    +'<div class="card" style="text-align:center;margin-bottom:0;cursor:pointer" onclick="showDaysModal('+dl+')">'
+      +'<div style="font-size:20px">📅</div>'
+      +'<div style="font-size:22px;font-weight:900;color:var(--text2);margin-top:4px">'+Math.ceil(dl/7)+'w</div>'
+      +'<div class="lbl" style="margin-top:2px">Until Race</div>'
+      +'<div style="font-size:10px;color:var(--green);margin-top:5px;font-weight:800">'+dl+' days →</div>'
+    +'</div>'
+    +'<div class="card" style="text-align:center;margin-bottom:0;cursor:pointer" onclick="showMilesModal()">'
+      +'<div style="font-size:20px">◎</div>'
+      +'<div style="font-size:22px;font-weight:900;color:var(--text2);margin-top:4px">'+tm.toFixed(1)+' mi</div>'
+      +'<div class="lbl" style="margin-top:2px">Total Miles</div>'
+      +'<div style="font-size:10px;color:var(--green);margin-top:5px;font-weight:800">Breakdown →</div>'
+    +'</div>'
+    +'<div class="card" style="text-align:center;margin-bottom:0;cursor:pointer" onclick="go(&apos;fuel&apos;)">'
+      +'<div style="font-size:20px">🥗</div>'
+      +'<div style="font-size:22px;font-weight:900;color:var(--text2);margin-top:4px">'+S.foods.length+'</div>'
+      +'<div class="lbl" style="margin-top:2px">Meals Logged</div>'
+      +'<div style="font-size:10px;color:var(--green);margin-top:5px;font-weight:800">View Fuel →</div>'
+    +'</div>'
+    +'</div>'
+    // Course
+    +'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div class="lbl g" style="margin-bottom:0">Know Your Course</div><button class="chip on" style="font-size:10px" onclick="go(&apos;race&apos;)">Full Details →</button></div>'
+    +[
+      ["🏁","Newport Green Start","Miles 1-3: Christopher Columbus Dr & JC waterfront — go out easy"],
+      ["🏛️","Powerhouse & Paulus Hook","Miles 3-5: Historic district — settle into goal pace here"],
+      ["🗽","Liberty State Park","Miles 5-8: Views of Statue of Liberty & Ellis Island — mentally reset here"],
+      ["📣","Bergen & Greenville","Miles 8-10: Best crowd support on the course — use that energy"],
+      ["⚡","Newport Finish","Miles 10-13.1: Flat return — empty the tank, leave nothing out there"]
+    ].map(function(x){ return '<div style="display:flex;gap:12px;margin-bottom:10px;align-items:flex-start"><div style="font-size:18px;flex-shrink:0;margin-top:1px">'+x[0]+'</div><div><div style="font-size:13px;font-weight:800;color:var(--text2)">'+x[1]+'</div><div style="font-size:12px;color:var(--dim2);margin-top:2px">'+x[2]+'</div></div></div>'; }).join("")
     +'</div>';
 }
 
-// ── PACE ──────────────────────────────────────────────────────────
+// ── PACE ─────────────────────────────────────────────────
 function renderPace(){
   var p=document.getElementById("pane-pace");
   p.innerHTML='<div class="lbl g" style="margin-bottom:4px">Pace Calculator</div>'
-    +'<p style="font-size:12px;color:#555;margin-bottom:16px;line-height:1.6">Enter your numbers from Nike Run Club, Apple Health, or Oura.</p>'
+    +'<p style="font-size:12px;color:var(--dim);margin-bottom:16px;line-height:1.6">Enter your numbers from Nike Run Club, Apple Health, or Oura.</p>'
     +'<div class="chips">'
     +[["goal","Goal Pace"],["predict","Predict Finish"],["splits","Race Splits"]].map(function(m){
       return '<button class="chip'+(S.paceMode===m[0]?" on":"")+'" onclick="S.paceMode=\''+m[0]+'\';renderPace()">'+m[1]+'</button>';
@@ -379,37 +813,31 @@ function renderPace(){
       +'<div class="lbl g" style="margin-bottom:12px">Set Your Goal</div>'
       +'<div class="g2" style="margin-bottom:10px">'
       +'<div><div class="lbl" style="margin-bottom:5px">Goal Pace (mm:ss)</div>'
-      +'<input id="gpI" type="text" placeholder="e.g. 10:30" value="'+S.goalPace+'" oninput="S.goalPace=this.value;S.goalFinish=\'\';renderPace()">'
-      +(S.goalPace&&parsePace(S.goalPace)?'<div style="font-size:11px;color:#22c55e;margin-top:4px">→ '+fmtF((parsePace(S.goalPace))*HM)+' finish</div>':'')
+      +'<input type="text" placeholder="e.g. 10:30" value="'+S.goalPace+'" oninput="S.goalPace=this.value;S.goalFinish=\'\';saveS();renderPace()">'
+      +(S.goalPace&&parsePace(S.goalPace)?'<div style="font-size:11px;color:var(--green);margin-top:4px">→ '+fmtF(parsePace(S.goalPace)*HM)+' finish</div>':'')
       +'</div>'
       +'<div><div class="lbl" style="margin-bottom:5px">Goal Finish (h:mm:ss)</div>'
-      +'<input id="gfI" type="text" placeholder="e.g. 2:18:00" value="'+S.goalFinish+'" oninput="S.goalFinish=this.value;S.goalPace=\'\';renderPace()">'
-      +(S.goalFinish&&parseFinish(S.goalFinish)&&!S.goalPace?'<div style="font-size:11px;color:#22c55e;margin-top:4px">→ '+fmtP(parseFinish(S.goalFinish)/HM)+'/mi</div>':'')
+      +'<input type="text" placeholder="e.g. 2:18:00" value="'+S.goalFinish+'" oninput="S.goalFinish=this.value;S.goalPace=\'\';saveS();renderPace()">'
+      +(S.goalFinish&&parseFinish(S.goalFinish)&&!S.goalPace?'<div style="font-size:11px;color:var(--green);margin-top:4px">→ '+fmtP(parseFinish(S.goalFinish)/HM)+'/mi</div>':'')
       +'</div></div>'
-      +'<div style="font-size:11px;color:#555;text-align:center">Fill in either — the other auto-calculates</div>'
-      +'</div>';
-
+      +'<div style="font-size:11px;color:var(--dim);text-align:center">Fill in either — the other auto-calculates</div></div>';
     if(ap){
-      p.innerHTML+='<div class="result">'
-        +'<div class="lbl g" style="margin-bottom:10px">Your Race Plan</div>'
+      p.innerHTML+='<div class="result"><div class="lbl g" style="margin-bottom:10px">Your Race Plan</div>'
         +'<div style="display:flex;justify-content:center;gap:28px">'
-        +'<div><div style="font-size:30px;font-weight:900;color:#22c55e">'+fmtP(ap)+'</div><div class="lbl" style="margin-top:4px">Per Mile</div></div>'
-        +'<div style="width:1px;background:#222"></div>'
-        +'<div><div style="font-size:30px;font-weight:900;color:#22c55e">'+fmtF(af)+'</div><div class="lbl" style="margin-top:4px">Finish Time</div></div>'
+        +'<div><div style="font-size:30px;font-weight:900;color:var(--green)">'+fmtP(ap)+'</div><div class="lbl" style="margin-top:4px">Per Mile</div></div>'
+        +'<div style="width:1px;background:var(--border)"></div>'
+        +'<div><div style="font-size:30px;font-weight:900;color:var(--green)">'+fmtF(af)+'</div><div class="lbl" style="margin-top:4px">Finish Time</div></div>'
         +'</div></div>';
       var z=zones(ap);
       p.innerHTML+='<div class="card"><div class="lbl g" style="margin-bottom:12px">Training Zones</div>'
-        +z.map(function(zz){ return '<div class="zone-row" style="--zc:'+zz.color+'"><div style="font-size:13px;font-weight:800;color:'+zz.color+'">'+zz.name+'</div><div style="text-align:right"><div style="font-size:15px;font-weight:900;color:#f5f5f5">'+fmtP(zz.lo)+'</div><div style="font-size:11px;color:#555">to '+fmtP(zz.hi)+'/mi</div></div></div>'; }).join("")
-        +'</div>';
-    } else {
-      p.innerHTML+='<div style="text-align:center;color:#333;font-size:13px;padding:30px 0">Enter your goal pace or finish time above ☝️</div>';
-    }
+        +z.map(function(zz){ return '<div class="zone-row" style="--zc:'+zz.color+'"><div style="font-size:13px;font-weight:800;color:'+zz.color+'">'+zz.name+'</div><div style="text-align:right"><div style="font-size:15px;font-weight:900;color:var(--text2)">'+fmtP(zz.lo)+'</div><div style="font-size:11px;color:var(--dim)">to '+fmtP(zz.hi)+'/mi</div></div></div>'; }).join("")+'</div>';
+    } else { p.innerHTML+='<div style="text-align:center;color:var(--dim);font-size:13px;padding:30px 0">Enter your goal pace or finish time above ☝️</div>'; }
   }
 
   if(S.paceMode==="predict"){
     p.innerHTML+='<div class="card">'
       +'<div class="lbl g" style="margin-bottom:4px">Predict from a Recent Run</div>'
-      +'<p style="font-size:12px;color:#555;margin-bottom:14px;line-height:1.5">Uses the Riegel formula — the same math coaches use worldwide.</p>'
+      +'<p style="font-size:12px;color:var(--dim);margin-bottom:14px;line-height:1.5">Uses the Riegel formula — the same math coaches use worldwide.</p>'
       +'<div class="lbl" style="margin-bottom:5px">Your Recent Avg Pace (mm:ss/mi)</div>'
       +'<input type="text" placeholder="e.g. 11:00" value="'+S.recentPace+'" oninput="S.recentPace=this.value;renderPace()" style="margin-bottom:12px">'
       +'<div class="lbl" style="margin-bottom:8px">Distance you ran</div>'
@@ -418,147 +846,478 @@ function renderPace(){
       +'</div>'
       +(S.recentDist==="custom"?'<input type="number" placeholder="Miles" value="'+(S.customDist||"")+'" oninput="S.customDist=this.value;renderPace()">':'')
       +'</div>';
-
     var rd=S.recentDist==="custom"?parseFloat(S.customDist||0):parseFloat(S.recentDist);
     var pred=riegel(parsePace(S.recentPace),rd);
     if(pred){
       var diff=pred-(af||0);
-      var cmp=af?(diff<0?'<div style="font-size:13px;font-weight:700;color:#4ade80">✅ '+fmtF(-diff)+' ahead of your goal!</div>':'<div style="font-size:13px;font-weight:700;color:#eab308">⚡ '+fmtF(diff)+' behind goal — keep pushing!</div>'):"";
-      p.innerHTML+='<div class="result">'
-        +'<div class="lbl g" style="margin-bottom:10px">Predicted Half Marathon</div>'
-        +'<div style="display:flex;justify-content:space-around;text-align:center;margin-bottom:12px">'
-        +'<div><div style="font-size:30px;font-weight:900;color:#22c55e">'+fmtF(pred)+'</div><div class="lbl" style="margin-top:4px">Finish</div></div>'
-        +'<div style="width:1px;background:#222"></div>'
-        +'<div><div style="font-size:30px;font-weight:900;color:#22c55e">'+fmtP(pred/HM)+'</div><div class="lbl" style="margin-top:4px">Per Mile</div></div>'
-        +'</div>'+cmp
-        +'<div style="font-size:11px;color:#555;margin-top:8px">Riegel endurance formula</div>'
-        +'</div>';
+      var cmp=af?(diff<0?'<div style="font-size:13px;font-weight:700;color:#4ade80;margin-top:8px">✅ '+fmtF(-diff)+' ahead of your goal!</div>':'<div style="font-size:13px;font-weight:700;color:var(--yellow);margin-top:8px">⚡ '+fmtF(diff)+' behind goal — keep pushing!</div>'):"";
+      p.innerHTML+='<div class="result"><div class="lbl g" style="margin-bottom:10px">Predicted Half Marathon</div>'
+        +'<div style="display:flex;justify-content:space-around;text-align:center;margin-bottom:10px">'
+        +'<div><div style="font-size:30px;font-weight:900;color:var(--green)">'+fmtF(pred)+'</div><div class="lbl" style="margin-top:4px">Finish</div></div>'
+        +'<div style="width:1px;background:var(--border)"></div>'
+        +'<div><div style="font-size:30px;font-weight:900;color:var(--green)">'+fmtP(pred/HM)+'</div><div class="lbl" style="margin-top:4px">Per Mile</div></div>'
+        +'</div>'+cmp+'<div style="font-size:11px;color:var(--dim);margin-top:8px">Riegel endurance formula</div></div>';
       var pz=zones(pred/HM);
       p.innerHTML+='<div class="card"><div class="lbl g" style="margin-bottom:10px">Zones from Predicted Pace</div>'
-        +pz.map(function(zz){ return '<div class="zone-row" style="--zc:'+zz.color+';margin-bottom:6px"><div style="font-size:12px;font-weight:800;color:'+zz.color+'">'+zz.name+'</div><div style="font-size:13px;font-weight:900;color:#f5f5f5">'+fmtP(zz.lo)+'–'+fmtP(zz.hi)+'</div></div>'; }).join("")+'</div>';
-    } else {
-      p.innerHTML+='<div style="text-align:center;color:#333;font-size:13px;padding:30px 0">Enter your recent pace and distance above ☝️</div>';
-    }
+        +pz.map(function(zz){ return '<div class="zone-row" style="--zc:'+zz.color+';margin-bottom:6px"><div style="font-size:12px;font-weight:800;color:'+zz.color+'">'+zz.name+'</div><div style="font-size:13px;font-weight:900;color:var(--text2)">'+fmtP(zz.lo)+'–'+fmtP(zz.hi)+'</div></div>'; }).join("")+'</div>';
+    } else { p.innerHTML+='<div style="text-align:center;color:var(--dim);font-size:13px;padding:30px 0">Enter your recent pace and distance above ☝️</div>'; }
   }
 
   if(S.paceMode==="splits"){
     p.innerHTML+='<div class="card">'
       +'<div class="lbl g" style="margin-bottom:10px">Split Calculator</div>'
       +'<div class="lbl" style="margin-bottom:5px">Pace (mm:ss/mi)</div>'
-      +'<input type="text" placeholder="'+(ap?fmtP(ap)+' (your goal)':"e.g. 10:30")+'" value="'+S.splitPace+'" oninput="S.splitPace=this.value;renderPace()" style="margin-bottom:'+((!S.splitPace&&ap)?'4px':'12px')+'">'
-      +(!S.splitPace&&ap?'<div style="font-size:11px;color:#555;margin-bottom:12px">Blank = uses your goal: '+fmtP(ap)+'/mi</div>':'')
+      +'<input type="text" placeholder="'+(ap?fmtP(ap)+' (your goal)':"e.g. 10:30")+'" value="'+S.splitPace+'" oninput="S.splitPace=this.value;renderPace()" style="margin-bottom:'+((!S.splitPace&&ap)?'4':'12')+'px">'
+      +(!S.splitPace&&ap?'<div style="font-size:11px;color:var(--dim);margin-bottom:12px">Blank = uses your goal: '+fmtP(ap)+'/mi</div>':'')
       +'<div class="lbl" style="margin-bottom:8px">Distance</div>'
       +'<div class="chips">'
       +DISTS.map(function(d){ return '<button class="chip'+(S.splitDist===d.l?" on":"")+'" onclick="S.splitDist=\''+d.l+'\';renderPace()">'+d.l+'</button>'; }).join("")
       +'</div></div>';
-
     var sp=parsePace(S.splitPace)||ap;
-    var sd=DISTS.find(function(d){ return d.l===S.splitDist; })||DISTS[6];
+    var sd=DISTS.filter(function(d){ return d.l===S.splitDist; })[0]||DISTS[6];
     if(sp){
       var miles=[];
       for(var i=1;i<=Math.floor(sd.m);i++) miles.push({label:""+i,dist:i});
       if(sd.m%1>0.05) miles.push({label:sd.l,dist:sd.m});
       p.innerHTML+='<div class="card">'
         +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'
-        +'<div><div class="lbl g">Mile Splits</div><div style="font-size:12px;color:#555;margin-top:2px">'+sd.l+' · '+fmtP(sp)+'/mi</div></div>'
-        +'<div style="text-align:right"><div style="font-size:20px;font-weight:900;color:#22c55e">'+fmtF(sp*sd.m)+'</div><div style="font-size:10px;color:#555">Finish</div></div>'
-        +'</div>'
-        +'<div class="g4" style="margin-bottom:14px">'
+        +'<div><div class="lbl g">Mile Splits</div><div style="font-size:12px;color:var(--dim);margin-top:2px">'+sd.l+' · '+fmtP(sp)+'/mi</div></div>'
+        +'<div style="text-align:right"><div style="font-size:20px;font-weight:900;color:var(--green)">'+fmtF(sp*sd.m)+'</div><div style="font-size:10px;color:var(--dim)">Finish</div></div>'
+        +'</div><div class="g4" style="margin-bottom:14px">'
         +miles.map(function(m,idx){
           var isF=idx===miles.length-1&&sd.m%1>0.05;
-          return '<div class="split-cell'+(isF?" fin":"")+'"><div style="font-size:9px;color:'+(isF?"#22c55e":"#555")+';font-weight:900;text-transform:uppercase">mi '+m.label+'</div><div style="font-size:12px;font-weight:900;margin-top:3px;color:'+(isF?"#22c55e":"#f5f5f5")+'">'+fmtF(sp*m.dist)+'</div></div>';
+          return '<div class="split-cell'+(isF?" fin":"")+'"><div style="font-size:9px;color:'+(isF?"var(--green)":"var(--dim)")+';font-weight:900;text-transform:uppercase">mi '+m.label+'</div><div style="font-size:12px;font-weight:900;margin-top:3px;color:'+(isF?"var(--green)":"var(--text2)")+'">'+fmtF(sp*m.dist)+'</div></div>';
         }).join("")
         +'</div>'
-        +'<div style="background:#111;border-radius:12px;padding:12px;border:1px solid #1e1e1e">'
+        +'<div style="background:var(--bg3);border-radius:12px;padding:12px;border:1px solid var(--border)">'
         +'<div class="lbl g" style="margin-bottom:10px">Negative Split Strategy</div>'
         +'<div class="g2">'
-        +'<div style="text-align:center;padding:10px;background:rgba(255,255,255,.02);border-radius:8px;border:1px solid #1e1e1e"><div style="font-size:16px;font-weight:900;color:#f5f5f5">'+fmtP(sp*1.02)+'/mi</div><div style="font-size:10px;color:#555;font-weight:700;margin-top:4px">FIRST HALF<br>2% conservative</div></div>'
-        +'<div style="text-align:center;padding:10px;background:rgba(34,197,94,.05);border-radius:8px;border:1px solid #15803d"><div style="font-size:16px;font-weight:900;color:#22c55e">'+fmtP(sp*0.98)+'/mi</div><div style="font-size:10px;color:#555;font-weight:700;margin-top:4px">SECOND HALF<br>2% faster</div></div>'
+        +'<div style="text-align:center;padding:10px;background:var(--card-bg);border-radius:8px;border:1px solid var(--border)"><div style="font-size:16px;font-weight:900;color:var(--text2)">'+fmtP(sp*1.02)+'/mi</div><div style="font-size:10px;color:var(--dim);font-weight:700;margin-top:4px">FIRST HALF<br>2% conservative</div></div>'
+        +'<div style="text-align:center;padding:10px;background:rgba(34,197,94,.06);border-radius:8px;border:1px solid var(--gdark)"><div style="font-size:16px;font-weight:900;color:var(--green)">'+fmtP(sp*0.98)+'/mi</div><div style="font-size:10px;color:var(--dim);font-weight:700;margin-top:4px">SECOND HALF<br>2% faster</div></div>'
         +'</div></div></div>';
-    } else {
-      p.innerHTML+='<div style="text-align:center;color:#333;font-size:13px;padding:30px 0">Enter a pace above to see your splits ☝️</div>';
-    }
+    } else { p.innerHTML+='<div style="text-align:center;color:var(--dim);font-size:13px;padding:30px 0">Enter a pace above to see your splits ☝️</div>'; }
   }
 
-  // log avg
   var lp2=S.runs.filter(function(r){ return r.pace&&parsePace(r.pace); });
   if(lp2.length){
     var alp2=lp2.reduce(function(a,r){ return a+parsePace(r.pace); },0)/lp2.length;
     p.innerHTML+='<div class="card" style="margin-top:14px"><div class="lbl g" style="margin-bottom:8px">From Your Run Log</div>'
       +'<div style="display:flex;justify-content:space-between;align-items:center">'
-      +'<div><div style="font-size:12px;color:#555">Avg across '+lp2.length+' run'+(lp2.length>1?'s':'')+'</div><div style="font-size:22px;font-weight:900;color:#22c55e;margin-top:2px">'+fmtP(alp2)+'/mi</div></div>'
-      +'<div style="text-align:right"><div style="font-size:11px;color:#555">Projected finish</div><div style="font-size:16px;font-weight:900;color:#f5f5f5;margin-top:2px">'+fmtF(alp2*HM)+'</div></div>'
+      +'<div><div style="font-size:12px;color:var(--dim)">Avg across '+lp2.length+' run'+(lp2.length>1?"s":"")+'</div><div style="font-size:22px;font-weight:900;color:var(--green);margin-top:2px">'+fmtP(alp2)+'/mi</div></div>'
+      +'<div style="text-align:right"><div style="font-size:11px;color:var(--dim)">Projected finish</div><div style="font-size:16px;font-weight:900;color:var(--text2);margin-top:2px">'+fmtF(alp2*HM)+'</div></div>'
       +'</div></div>';
   }
 }
 
-// ── PLAN ──────────────────────────────────────────────────────────
+// ── PLAN ─────────────────────────────────────────────────
 function renderPlan(){
   var p=document.getElementById("pane-plan");
-  p.innerHTML='<div class="lbl g" style="margin-bottom:14px">Jodi\'s 7-Week Training Plan</div>'
-    +'<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px" class="chips">'
-    +PLAN.map(function(w,i){
+  p.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">'
+    +'<div class="lbl g" style="margin-bottom:0">Training Plan</div>'
+    +'<button class="chip on" onclick="showPlanSetup()" style="font-size:11px">⚙ Setup Plan</button>'
+    +'</div>';
+
+  if(!S.plan||!S.plan.length){
+    p.innerHTML+='<div class="card" style="text-align:center;padding:30px 16px">'
+      +'<div style="font-size:40px;margin-bottom:12px">📋</div>'
+      +'<div style="font-size:15px;font-weight:900;color:var(--text2);margin-bottom:8px">No plan yet!</div>'
+      +'<p style="font-size:13px;color:var(--dim);margin-bottom:16px;line-height:1.6">Set up your training plan based on where you are in your training right now.</p>'
+      +'<button class="btn" onclick="showPlanSetup()">Set Up My Plan</button>'
+      +'</div>';
+    return;
+  }
+
+  p.innerHTML+='<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px">'
+    +S.plan.map(function(w,i){
       var dc=w.days.filter(function(_,di){ return S.done[i+"-"+di]; }).length;
-      return '<button class="chip'+(S.week===i?" on":"")+'" onclick="S.week='+i+';saveS();renderPlan()">Wk '+w.wk+(dc===7?" ✓":dc>0?" "+dc+"/7":"")+'</button>';
+      return '<button class="chip'+(S.week===i?" on":"")+'" onclick="S.week='+i+';saveS();renderPlan()">Wk '+(w.wk||i+1)+(dc===7?" ✓":dc>0?" "+dc+"/7":"")+'</button>';
     }).join("")+'</div>';
 
-  var w=PLAN[S.week];
+  var w=S.plan[Math.min(S.week,S.plan.length-1)];
+  if(!w){ renderPlan(); return; }
   var dc=w.days.filter(function(_,di){ return S.done[S.week+"-"+di]; }).length;
   var ap=actP(), z=zones(ap);
 
   p.innerHTML+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'
-    +'<div style="font-size:15px;font-weight:900;color:#f5f5f5">'+w.label+'</div>'
-    +'<div style="font-size:12px;font-weight:800;color:#22c55e">'+dc+'/'+w.days.length+' done</div>'
+    +'<div style="font-size:15px;font-weight:900;color:var(--text2)">'+w.label+'</div>'
+    +'<div style="font-size:12px;font-weight:800;color:var(--green)">'+dc+'/'+w.days.length+' done</div>'
     +'</div>'
     +'<div class="pbar-wrap"><div class="pbar" style="width:'+(dc/w.days.length*100)+'%"></div></div>';
 
   w.days.forEach(function(day,di){
-    var k=S.week+"-"+di, isDone=!!S.done[k], isRace=day.t.indexOf("RACE")>-1;
+    var k=S.week+"-"+di, isDone=!!S.done[k], isRace=day.t&&day.t.indexOf("RACE")>-1;
     var zHint="";
-    if(z&&day.z){
-      var zz=z.find(function(x){ return x.name===day.z; });
-      if(zz) zHint='<div style="font-size:11px;font-weight:700;margin-top:6px;color:'+zz.color+'">◎ '+zz.name+': '+fmtP(zz.lo)+'–'+fmtP(zz.hi)+'/mi</div>';
-    }
+    if(z&&day.z){ var zz=z.filter(function(x){ return x.name===day.z; })[0]; if(zz) zHint='<div style="font-size:11px;font-weight:700;margin-top:6px;color:'+zz.color+'">◎ '+zz.name+': '+fmtP(zz.lo)+'–'+fmtP(zz.hi)+'/mi</div>'; }
     p.innerHTML+='<div class="wrow'+(isDone?" done":"")+'" onclick="toggleDone(\''+k+'\')">'
       +'<div class="chk'+(isDone?" on":"")+'">'+(isDone?"✓":"")+'</div>'
       +'<div style="flex:1">'
       +'<div style="display:flex;justify-content:space-between">'
-      +'<div style="font-size:11px;color:#555;font-weight:800;text-transform:uppercase;letter-spacing:1px">'+day.d+'</div>'
-      +'<div style="font-size:13px;font-weight:900;color:'+(isRace?"#22c55e":"#f5f5f5")+'">'+day.mi+'</div>'
+      +'<div style="font-size:11px;color:var(--dim);font-weight:800;text-transform:uppercase;letter-spacing:1px">'+(day.d||"")+'</div>'
+      +'<div style="font-size:13px;font-weight:900;color:'+(isRace?"var(--green)":"var(--text2)")+'">'+day.mi+'</div>'
       +'</div>'
-      +'<div style="font-size:14px;font-weight:900;margin-top:2px;color:'+(isRace?"#22c55e":"#f5f5f5")+'">'+day.t+'</div>'
-      +'<div style="font-size:12px;color:#555;margin-top:3px">'+day.n+'</div>'
-      +zHint
-      +'</div></div>';
+      +'<div style="font-size:14px;font-weight:900;margin-top:2px;color:'+(isRace?"var(--green)":"var(--text2)")+'">'+day.t+'</div>'
+      +'<div style="font-size:12px;color:var(--dim);margin-top:3px">'+day.n+'</div>'
+      +zHint+'</div></div>';
   });
 }
+
 function toggleDone(k){
-  S.done[k]=!S.done[k];
-  saveS();
+  S.done[k]=!S.done[k]; saveS();
   if(S.done[k]) toast("Done! 💪");
   renderPlan();
 }
 
-// ── LOG ───────────────────────────────────────────────────────────
+// ── PLAN SETUP MODAL ─────────────────────────────────────
+function showPlanSetup(){
+  showModal('<div class="modal-title">Set Up Your Plan</div>'
+    +'<p style="font-size:13px;color:var(--dim2);margin-bottom:16px;line-height:1.6">Tell Jodi where she is in her training and build a plan that meets her there — or paste in her existing plan.</p>'
+    +'<div class="setup-card" onclick="closeModal();showAIAssessment()">'
+    +'<h3>🤖 AI Fitness Assessment</h3>'
+    +'<p>Describe your recent training in plain English. Claude will assess your fitness level and auto-fill the plan builder for you.</p>'
+    +'</div>'
+    +'<div class="setup-card'+(S.planMode==="suggested"?" sel":"")+'" onclick="S.planMode=\'suggested\';closeModal();showSuggestedSetup()">'
+    +'<h3>🎯 Build a Suggested Plan</h3>'
+    +'<p>Answer a few quick questions about where you are in your training and get a personalized plan.</p>'
+    +'</div>'
+    +'<div class="setup-card'+(S.planMode==="custom"?" sel":"")+'" onclick="S.planMode=\'custom\';closeModal();showCustomPlan()">'
+    +'<h3>📋 Enter an Existing Plan</h3>'
+    +'<p>Paste in a plan from ChatGPT, a coach, or any other source.</p>'
+    +'</div>'
+    +'<div class="setup-card" onclick="S.plan=DEFAULT_PLAN;S.week=0;saveS();closeModal();renderPlan();toast(\'Default plan loaded!\')">'
+    +'<h3>📅 Use the Default 7-Week Plan</h3>'
+    +'<p>Load the built-in 7-week plan designed for this race.</p>'
+    +'</div>'
+    +'<button class="btn2" style="margin-top:8px" onclick="closeModal()">Cancel</button>');
+}
+
+function showAIAssessment(){
+  var runContext="";
+  if(S.runs.length){
+    var recent=S.runs.slice(0,8);
+    runContext="\n\nHer recent logged runs: "+recent.map(function(r){
+      return r.date+" — "+r.type+", "+r.dist+" mi"+(r.pace?", "+r.pace+"/mi":"")+(r.feel?" (felt: "+FEEL[r.feel-1]+")":"");
+    }).join("; ");
+  }
+  showModal('<div class="modal-title">🤖 AI Fitness Assessment</div>'
+    +'<p style="font-size:13px;color:var(--dim2);margin-bottom:14px;line-height:1.6">Describe your recent training in plain English — Claude will assess your fitness and set up the plan builder automatically.</p>'
+    +'<div class="lbl" style="margin-bottom:5px">Describe your training</div>'
+    +'<textarea id="assessInput" style="height:130px;margin-bottom:6px" placeholder="e.g. I have been running 4-5 days a week for 2 months. Long runs around 8-9 miles. Ran a 10K in 62 min. Easy pace ~11:30/mi. Some tempo work but no intervals yet."></textarea>'
+    +(S.runs.length?'<div style="font-size:11px;color:var(--green);margin-bottom:12px">✓ '+S.runs.length+' logged run'+(S.runs.length>1?"s":"")+' will be included as context</div>':'<div style="font-size:11px;color:var(--dim);margin-bottom:12px">Tip: log some backlog runs first and they will be added as context automatically.</div>')
+    +'<div id="assessResult"></div>'
+    +'<div style="display:flex;gap:8px">'
+    +'<button class="btn2" onclick="closeModal()">Cancel</button>'
+    +'<button class="btn" id="assessBtn" onclick="runAIAssessment()">Assess My Fitness ✨</button>'
+    +'</div>');
+  // pre-fill textarea with run context if available
+  setTimeout(function(){
+    var ta=document.getElementById("assessInput");
+    if(ta&&runContext) ta.value=runContext.trim();
+  },50);
+}
+
+async function runAIAssessment(){
+  var input=document.getElementById("assessInput").value.trim();
+  if(!input){ toast("Describe your training first!"); return; }
+  var btn=document.getElementById("assessBtn");
+  var res=document.getElementById("assessResult");
+  btn.textContent="Analyzing… ⏳"; btn.disabled=true;
+  res.innerHTML='<div style="font-size:12px;color:var(--dim);margin-bottom:12px">Claude is reading your training history…</div>';
+  var daysToRace=Math.max(0,Math.ceil((RACE-new Date())/86400000));
+  var weeksToRace=Math.max(1,Math.ceil(daysToRace/7));
+  try{
+    var resp=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:400,
+        messages:[{role:"user",content:"You are a running coach analyzing a half marathon runner. Race in "+weeksToRace+" weeks. Based on this training, assess fitness and recommend plan settings.\n\nTraining: "+input+"\n\nRespond ONLY with JSON:\n{\"fitnessLevel\": \"Feeling solid\", \"longRunBucket\": \"8–10 mi\", \"weeksRecommended\": 6, \"summary\": \"2-3 sentence assessment\", \"strengths\": \"one sentence\", \"focus\": \"one sentence on what to prioritize\"}\n\nfitnessLevel must be exactly one of: \"Just getting started\", \"Building a base\", \"Feeling solid\", \"In peak shape\"\nlongRunBucket must be exactly one of: \"Under 4 mi\", \"4–6 mi\", \"6–8 mi\", \"8–10 mi\", \"10–12 mi\", \"12+ mi\"\nweeksRecommended must not exceed "+weeksToRace+". No other text."}]
+      })
+    });
+    var data=await resp.json();
+    var text=data.content.map(function(c){ return c.text||""; }).join("");
+    var clean=text.replace(/```json|```/g,"").trim();
+    var a=JSON.parse(clean);
+    window._aiAssessment=a;
+    res.innerHTML='<div style="background:rgba(34,197,94,.08);border:1px solid var(--gdark);border-radius:12px;padding:14px;margin-bottom:14px">'
+      +'<div style="font-size:12px;font-weight:900;color:var(--green);margin-bottom:8px">✨ Assessment Complete</div>'
+      +'<div style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:10px">'+a.summary+'</div>'
+      +'<div class="g2" style="gap:8px;margin-bottom:8px">'
+      +'<div style="background:var(--card-bg);border-radius:8px;padding:8px;border:1px solid var(--border)"><div style="font-size:9px;color:var(--dim);font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Fitness Level</div><div style="font-size:13px;font-weight:900;color:var(--green)">'+a.fitnessLevel+'</div></div>'
+      +'<div style="background:var(--card-bg);border-radius:8px;padding:8px;border:1px solid var(--border)"><div style="font-size:9px;color:var(--dim);font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Long Run</div><div style="font-size:13px;font-weight:900;color:var(--green)">'+a.longRunBucket+'</div></div>'
+      +'<div style="background:var(--card-bg);border-radius:8px;padding:8px;border:1px solid var(--border)"><div style="font-size:9px;color:var(--dim);font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Plan Length</div><div style="font-size:13px;font-weight:900;color:var(--green)">'+a.weeksRecommended+' weeks</div></div>'
+      +'<div style="background:var(--card-bg);border-radius:8px;padding:8px;border:1px solid var(--border)"><div style="font-size:9px;color:var(--dim);font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Focus</div><div style="font-size:11px;font-weight:700;color:var(--text2)">'+a.focus+'</div></div>'
+      +'</div>'
+      +'<button class="btn" onclick="applyAIAssessmentAndGenerate()">Build This Plan ➜</button>'
+      +'</div>';
+    btn.textContent="Re-analyze ✨"; btn.disabled=false;
+  }catch(e){
+    res.innerHTML='<div style="font-size:12px;color:#ef4444;margin-bottom:12px">Could not analyze — try again or use manual setup.</div>'
+      +'<button class="btn2" onclick="closeModal();showSuggestedSetup()">Manual Setup Instead</button>';
+    btn.textContent="Assess My Fitness ✨"; btn.disabled=false;
+  }
+}
+
+function applyAIAssessmentAndGenerate(){
+  var a=window._aiAssessment;
+  if(!a){ closeModal(); showSuggestedSetup(); return; }
+  window._planWks=a.weeksRecommended;
+  window._planLR=a.longRunBucket;
+  window._planFit=a.fitnessLevel;
+  closeModal();
+  generatePlan();
+  toast("Plan built from AI assessment! 🤖");
+}
+
+function showSuggestedSetup(){
+  showModal('<div class="modal-title">Build Your Plan</div>'
+    +'<div class="lbl" style="margin-bottom:6px">How many weeks until your race?</div>'
+    +'<div class="chips" id="wk-chips">'
+    +["2","3","4","5","6","7","8","10","12"].map(function(n){ return '<button class="chip" onclick="selectWks('+n+',this)">'+n+' weeks</button>'; }).join("")
+    +'</div>'
+    +'<div class="lbl" style="margin-bottom:6px;margin-top:12px">What is your current long run distance?</div>'
+    +'<div class="chips" id="lr-chips">'
+    +["Under 4 mi","4–6 mi","6–8 mi","8–10 mi","10–12 mi","12+ mi"].map(function(n){ return '<button class="chip" onclick="selectLR(\''+n+'\',this)">'+n+'</button>'; }).join("")
+    +'</div>'
+    +'<div class="lbl" style="margin-bottom:6px;margin-top:12px">How would you describe your current fitness?</div>'
+    +'<div class="chips" id="fit-chips">'
+    +["Just getting started","Building a base","Feeling solid","In peak shape"].map(function(n){ return '<button class="chip" onclick="selectFit(\''+n+'\',this)">'+n+'</button>'; }).join("")
+    +'</div>'
+    +'<div style="margin-top:16px;display:flex;gap:8px">'
+    +'<button class="btn2" onclick="closeModal()">Cancel</button>'
+    +'<button class="btn" id="gen-btn" onclick="generatePlan()" style="opacity:.4;pointer-events:none">Generate Plan</button>'
+    +'</div>');
+  window._planWks=null; window._planLR=null; window._planFit=null;
+}
+
+function selectWks(n,el){ window._planWks=n; document.querySelectorAll("#wk-chips .chip").forEach(function(b){ b.classList.remove("on"); }); el.classList.add("on"); checkGenReady(); }
+function selectLR(n,el){ window._planLR=n; document.querySelectorAll("#lr-chips .chip").forEach(function(b){ b.classList.remove("on"); }); el.classList.add("on"); checkGenReady(); }
+function selectFit(n,el){ window._planFit=n; document.querySelectorAll("#fit-chips .chip").forEach(function(b){ b.classList.remove("on"); }); el.classList.add("on"); checkGenReady(); }
+function checkGenReady(){
+  var btn=document.getElementById("gen-btn");
+  if(btn&&window._planWks&&window._planLR&&window._planFit){ btn.style.opacity="1"; btn.style.pointerEvents="auto"; }
+}
+
+function generatePlan(){
+  var wks=window._planWks||7, lr=window._planLR||"6–8 mi", fit=window._planFit||"Building a base";
+  var plan=[];
+  var lrMiles={"Under 4 mi":4,"4–6 mi":6,"6–8 mi":8,"8–10 mi":9,"10–12 mi":11,"12+ mi":12}[lr]||7;
+  var isAdvanced=fit==="In peak shape"||fit==="Feeling solid";
+  var isBeginner=fit==="Just getting started";
+  for(var i=0;i<wks;i++){
+    var wkNum=i+1, isLast=i===wks-1, isTaper=i>=wks-2&&wks>3, isPeak=i===wks-3&&wks>4;
+    var longMi=isLast?0:isPeak?Math.min(lrMiles+2,13):isTaper?Math.max(lrMiles-2,5):Math.min(lrMiles+(i*(isAdvanced?1:.5)),13);
+    longMi=Math.round(longMi);
+    var label=isLast?"Week "+wkNum+" — Race Week 🏁":isTaper?"Week "+wkNum+" — Taper":isPeak?"Week "+wkNum+" — Peak":"Week "+wkNum+(i===0?" — Foundation":i<Math.floor(wks/2)?" — Build":" — Build");
+    var days;
+    if(isLast){
+      days=[
+        {d:"Mon",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Light and breezy"},
+        {d:"Tue",t:"Strides",mi:"3 mi",z:"Easy / Zone 2",n:"4x20-sec strides — stay sharp"},
+        {d:"Wed",t:"Easy Run",mi:"2 mi",z:"Easy / Zone 2",n:"Super easy — keep the engine warm"},
+        {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest! Legs up the wall."},
+        {d:"Fri",t:"Shakeout",mi:"2 mi",z:"Easy / Zone 2",n:"Easy 20 min jog only"},
+        {d:"Sat",t:"RACE DAY!",mi:"13.1 mi",z:null,n:"Jersey City Half — You've got this, Jodi! 7:00 AM"},
+        {d:"Sun",t:"Celebrate!",mi:"—",z:null,n:"You did it! Walk, stretch, eat everything."},
+      ];
+    } else if(isTaper){
+      days=[
+        {d:"Mon",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Taper — reduce volume, keep intensity"},
+        {d:"Tue",t:"Race Pace",mi:"4 mi",z:"Race Pace",n:"Middle 2mi at race pace"},
+        {d:"Wed",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Very easy — trust your fitness"},
+        {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest — this is intentional!"},
+        {d:"Fri",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Light strides at end"},
+        {d:"Sat",t:"Long Run",mi:longMi+" mi",z:"Long Run",n:"Easy long run — do NOT race it"},
+        {d:"Sun",t:"Rest",mi:"—",z:null,n:"Deep stretch session"},
+      ];
+    } else {
+      var tempoMi=isAdvanced?6:4, easyMi=isAdvanced?5:4;
+      days=[
+        {d:"Mon",t:"Easy Run",mi:easyMi+" mi",z:"Easy / Zone 2",n:"Conversational pace"},
+        {d:"Tue",t:isBeginner?"Easy Run":"Tempo",mi:isBeginner?(easyMi-1)+" mi":tempoMi+" mi",z:isBeginner?"Easy / Zone 2":"Tempo",n:isBeginner?"Keep it easy":"1mi warm-up, middle at tempo, cool-down"},
+        {d:"Wed",t:"Easy Run",mi:(easyMi-1)+" mi",z:"Easy / Zone 2",n:"Recovery run"},
+        {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest or light walk"},
+        {d:"Fri",t:isAdvanced?"Intervals":"Easy Run",mi:isAdvanced?"5 mi":easyMi+" mi",z:isAdvanced?"Intervals":"Easy / Zone 2",n:isAdvanced?"4x1mi at hard effort":"Easy shakeout"},
+        {d:"Sat",t:"Long Run",mi:longMi+" mi",z:"Long Run",n:"Easy pace — practice fueling every 45 min"},
+        {d:"Sun",t:"Rest",mi:"—",z:null,n:"Foam roll, stretch, recover"},
+      ];
+    }
+    plan.push({wk:wkNum,label:label,days:days});
+  }
+  S.plan=plan; S.week=0; S.planMode="suggested"; saveS();
+  closeModal(); renderPlan();
+  toast("Plan generated! "+wks+" weeks 💪");
+}
+
+function showCustomPlan(){
+  showModal('<div class="modal-title">Enter Your Plan</div>'
+    +'<p style="font-size:13px;color:var(--dim2);margin-bottom:14px;line-height:1.5">Paste a plan from ChatGPT or a coach, or build it manually week by week.</p>'
+    +'<div class="lbl" style="margin-bottom:6px">Paste your plan here (or describe it)</div>'
+    +'<textarea id="pasteArea" style="height:120px;margin-bottom:12px" placeholder="e.g. Week 1: Mon easy 4mi, Wed tempo 5mi, Sat long 8mi..."></textarea>'
+    +'<div class="lbl" style="margin-bottom:6px">Or add weeks manually:</div>'
+    +'<button class="btn2" onclick="closeModal();showAddWeek()" style="margin-bottom:8px">+ Add a Week Manually</button>'
+    +'<button class="btn" onclick="parsePastedPlan()">Save Pasted Plan</button>'
+    +'<button class="btn2" style="margin-top:8px" onclick="closeModal()">Cancel</button>');
+}
+
+function parsePastedPlan(){
+  var text=document.getElementById("pasteArea").value.trim();
+  if(!text){ toast("Please paste your plan first"); return; }
+  var lines=text.split("\n").filter(function(l){ return l.trim(); });
+  var plan=[], currentWeek=null;
+  lines.forEach(function(line){
+    var wkMatch=line.match(/week\s*(\d+)[:\-\s]*(.*)/i);
+    if(wkMatch){
+      if(currentWeek) plan.push(currentWeek);
+      currentWeek={wk:parseInt(wkMatch[1]),label:"Week "+wkMatch[1]+(wkMatch[2]?" — "+wkMatch[2].trim():""),days:[]};
+    } else if(currentWeek){
+      var days=["mon","tue","wed","thu","fri","sat","sun"];
+      var dayMatch=null;
+      days.forEach(function(d){ if(line.toLowerCase().indexOf(d)>-1) dayMatch=d.charAt(0).toUpperCase()+d.slice(1); });
+      if(dayMatch){
+        currentWeek.days.push({d:dayMatch,t:line.replace(new RegExp(dayMatch,"i"),"").trim()||"Workout",mi:"—",z:null,n:line.trim()});
+      } else if(line.trim()){
+        currentWeek.days.push({d:"",t:line.trim(),mi:"—",z:null,n:""});
+      }
+    }
+  });
+  if(currentWeek) plan.push(currentWeek);
+  if(!plan.length){
+    // treat as single week of lines
+    var days2=lines.map(function(l,i){ return {d:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]||"",t:l.trim(),mi:"—",z:null,n:l.trim()}; });
+    plan=[{wk:1,label:"Week 1 — Your Plan",days:days2}];
+  }
+  S.plan=plan; S.week=0; S.planMode="custom"; saveS();
+  closeModal(); renderPlan();
+  toast("Plan saved! "+plan.length+" week"+(plan.length>1?"s":"")+" loaded 📋");
+}
+
+function showAddWeek(){
+  var wkNum=(S.plan?S.plan.length:0)+1;
+  showModal('<div class="modal-title">Add Week '+wkNum+'</div>'
+    +'<div class="lbl" style="margin-bottom:5px">Week Label</div>'
+    +'<input id="wkLabel" type="text" placeholder="e.g. Week '+wkNum+' — Build" value="Week '+wkNum+'" style="margin-bottom:12px">'
+    +'<div class="lbl" style="margin-bottom:6px">Add Workouts (one per line, start with day)</div>'
+    +'<textarea id="wkDays" style="height:150px" placeholder="Mon: Easy run 4 miles&#10;Tue: Rest&#10;Wed: Tempo 5 miles&#10;Thu: Rest&#10;Fri: Easy 3 miles&#10;Sat: Long run 9 miles&#10;Sun: Rest"></textarea>'
+    +'<div style="display:flex;gap:8px;margin-top:12px">'
+    +'<button class="btn2" onclick="closeModal()">Cancel</button>'
+    +'<button class="btn" onclick="addWeekManual()">Add Week</button>'
+    +'</div>');
+}
+
+function addWeekManual(){
+  var label=document.getElementById("wkLabel").value||"Week";
+  var raw=document.getElementById("wkDays").value;
+  var lines=raw.split("\n").filter(function(l){ return l.trim(); });
+  var dayNames=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var days=lines.map(function(l,i){
+    var parts=l.split(":"); var d=parts[0].trim(), rest=(parts[1]||l).trim();
+    return {d:d||dayNames[i]||"",t:rest||l.trim(),mi:"—",z:null,n:rest||l.trim()};
+  });
+  if(!S.plan) S.plan=[];
+  var wkNum=S.plan.length+1;
+  S.plan.push({wk:wkNum,label:label,days:days});
+  S.week=S.plan.length-1; saveS();
+  closeModal(); renderPlan();
+  toast("Week added! 📅");
+}
+
+// ── LOG ──────────────────────────────────────────────────
+function formatDisplayDate(ds){
+  if(!ds) return "Today";
+  var d=new Date(ds+"T12:00:00");
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var today=tod();
+  if(ds===today) return "Today · "+months[d.getMonth()]+" "+d.getDate();
+  var yest=new Date(); yest.setDate(yest.getDate()-1);
+  var yestStr=yest.toISOString().split("T")[0];
+  if(ds===yestStr) return "Yesterday · "+months[d.getMonth()]+" "+d.getDate();
+  return days[d.getDay()]+" · "+months[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
+}
+
+function showDatePicker(){
+  var selDate=S.runForm.date||tod();
+  var parts=selDate.split("-");
+  var curY=parseInt(parts[0]), curM=parseInt(parts[1])-1;
+  _dpYear=curY; _dpMonth=curM; _dpSel=selDate;
+  renderDatePicker();
+}
+
+var _dpYear, _dpMonth, _dpSel;
+
+function renderDatePicker(){
+  var y=_dpYear, m=_dpMonth;
+  var monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var dayLabels=["Su","Mo","Tu","We","Th","Fr","Sa"];
+  var todayStr=tod();
+  var first=new Date(y,m,1), last=new Date(y,m+1,0);
+
+  var html='<div class="modal-title" style="margin-bottom:12px">Pick a Date</div>'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'
+    +'<button onclick="_dpMonth--;if(_dpMonth<0){_dpMonth=11;_dpYear--;}renderDatePicker()" style="background:none;border:none;color:var(--green);font-size:22px;padding:4px 10px;cursor:pointer">‹</button>'
+    +'<div style="font-size:15px;font-weight:900;color:var(--text2)">'+monthNames[m]+" "+y+'</div>'
+    +'<button onclick="_dpMonth++;if(_dpMonth>11){_dpMonth=0;_dpYear++;}renderDatePicker()" style="background:none;border:none;color:var(--green);font-size:22px;padding:4px 10px;cursor:pointer">›</button>'
+    +'</div>'
+    +'<div class="dp-cal-grid">'
+    +dayLabels.map(function(d){ return '<div style="font-size:10px;font-weight:900;color:var(--dim);text-align:center;padding:4px 0">'+d+'</div>'; }).join("");
+
+  // blank leading cells
+  for(var i=0;i<first.getDay();i++) html+='<div></div>';
+
+  var today=new Date();
+  for(var d=1;d<=last.getDate();d++){
+    var ds=y+"-"+(m<9?"0":"")+(m+1)+"-"+(d<10?"0":"")+d;
+    var isSel=ds===_dpSel, isToday=ds===todayStr;
+    var isFut=ds>todayStr;
+    var cls="dp-day"+(isSel?" sel":isToday?" today":isFut?" future":"");
+    html+='<div class="'+cls+'" onclick="selectRunDate(&apos;'+ds+'&apos;)">'+d+'</div>';
+  }
+  html+='</div>'
+    +'<div style="display:flex;gap:8px;margin-top:16px">'
+    +'<button class="btn2" onclick="closeModal()">Cancel</button>'
+    +'<button class="btn" onclick="selectRunDate(&apos;'+todayStr+'&apos;)">Today</button>'
+    +'</div>';
+
+  showModal(html);
+}
+
+function selectRunDate(ds){
+  S.runForm.date=ds;
+  closeModal();
+  renderLog();
+}
+
 function renderLog(){
   var p=document.getElementById("pane-log");
+  var feelVal=S.runForm.feel||3;
   p.innerHTML='<div class="lbl g" style="margin-bottom:16px">Log a Run</div>'
     +'<div class="card">'
     +'<div class="g2" style="margin-bottom:10px">'
-    +'<div><div class="lbl" style="margin-bottom:5px">Date</div><input type="date" id="rDate" value="'+(S.runForm.date||today())+'" onchange="S.runForm.date=this.value"></div>'
-    +'<div><div class="lbl" style="margin-bottom:5px">Type</div><select id="rType" onchange="S.runForm.type=this.value">'
+    +'<div><div class="lbl" style="margin-bottom:5px">Date</div>'
+    +'<button class="datepick-btn" onclick="showDatePicker()">'
+    +'<span>'+formatDisplayDate(S.runForm.date||tod())+'</span>'
+    +'<span style="font-size:16px">📅</span>'
+    +'</button></div>'
+    +'<div><div class="lbl" style="margin-bottom:5px">Type</div><select onchange="S.runForm.type=this.value">'
     +RUN_TYPES.map(function(t){ return '<option'+(S.runForm.type===t?" selected":"")+'>'+t+'</option>'; }).join("")
     +'</select></div></div>'
     +'<div class="g3" style="margin-bottom:10px">'
-    +'<div><div class="lbl" style="margin-bottom:5px">Dist (mi)</div><input type="text" placeholder="4.5" id="rDist" value="'+(S.runForm.dist||"")+'" oninput="S.runForm.dist=this.value"></div>'
-    +'<div><div class="lbl" style="margin-bottom:5px">Duration</div><input type="text" placeholder="45:00" id="rDur" value="'+(S.runForm.dur||"")+'" oninput="S.runForm.dur=this.value"></div>'
-    +'<div><div class="lbl" style="margin-bottom:5px">Avg Pace</div><input type="text" placeholder="10:30" id="rPace" value="'+(S.runForm.pace||"")+'" oninput="S.runForm.pace=this.value"></div>'
+    +'<div><div class="lbl" style="margin-bottom:5px">Dist (mi)</div><input type="text" placeholder="4.5" value="'+(S.runForm.dist||"")+'" oninput="S.runForm.dist=this.value"></div>'
+    +'<div><div class="lbl" style="margin-bottom:5px">Duration</div><input type="text" placeholder="45:00" value="'+(S.runForm.dur||"")+'" oninput="S.runForm.dur=this.value"></div>'
+    +'<div><div class="lbl" style="margin-bottom:5px">Avg Pace</div><input type="text" placeholder="10:30" value="'+(S.runForm.pace||"")+'" oninput="S.runForm.pace=this.value"></div>'
     +'</div>'
-    +'<div style="margin-bottom:10px">'
-    +'<div class="lbl" style="margin-bottom:8px">Feel? <span style="color:#22c55e">'+FEEL[(S.runForm.feel||3)-1]+'</span></div>'
-    +'<input type="range" min="1" max="5" value="'+(S.runForm.feel||3)+'" oninput="S.runForm.feel=+this.value;renderLog()" style="width:100%">'
-    +'<div style="display:flex;justify-content:space-between;font-size:11px;color:#555;margin-top:2px"><span>💀 Rough</span><span>🔥 Crushed</span></div>'
-    +'</div>'
+    +'<div style="margin-bottom:14px">'
+    +'<div class="lbl" style="margin-bottom:8px">How did it feel?</div>'
+    +'<div style="display:flex;justify-content:space-between;gap:4px">'
+    +[["1","💀","Rough"],["2","😫","Hard"],["3","😐","OK"],["4","😊","Good"],["5","🔥","Crushed"]].map(function(item){
+      var isActive=+item[0]===feelVal;
+      return '<div style="flex:1;text-align:center;background:'+(isActive?"var(--green)":"var(--bg3)")+';border:1px solid '+(isActive?"var(--green)":"var(--border)")+';border-radius:8px;padding:6px 2px;cursor:pointer" onclick="S.runForm.feel='+item[0]+';renderLog()">'
+        +'<div style="font-size:18px;line-height:1.2">'+item[1]+'</div>'
+        +'<div style="font-size:9px;font-weight:800;color:'+(isActive?"#fff":"var(--dim)")+';margin-top:3px;letter-spacing:.3px">'+item[2]+'</div>'
+        +'</div>';
+    }).join("")
+    +'</div></div>'
     +'<div style="margin-bottom:12px"><div class="lbl" style="margin-bottom:5px">Notes</div>'
     +'<textarea placeholder="Wins, struggles, how the legs felt..." oninput="S.runForm.notes=this.value">'+(S.runForm.notes||"")+'</textarea></div>'
     +'<button class="btn" onclick="logRun()">+ Log This Run</button>'
@@ -566,89 +1325,405 @@ function renderLog(){
 
   if(S.runs.length){
     p.innerHTML+='<div class="lbl" style="margin-bottom:10px">Run History</div>';
-    S.runs.forEach(function(r){
+    S.runs.forEach(function(r,idx){
       p.innerHTML+='<div class="run-row">'
         +'<div style="display:flex;justify-content:space-between;align-items:flex-start">'
-        +'<div><div style="font-size:14px;font-weight:900;color:#f5f5f5">'+r.type+'</div><div style="font-size:11px;color:#555;margin-top:2px">'+r.date+'</div></div>'
-        +'<div style="text-align:right"><div style="font-size:18px;font-weight:900;color:#22c55e">'+r.dist+' mi</div>'+(r.pace?'<div style="font-size:11px;color:#555">'+r.pace+'/mi</div>':'')+'</div>'
+        +'<div style="flex:1"><div style="font-size:14px;font-weight:900;color:var(--text2)">'+r.type+'</div><div style="font-size:11px;color:var(--dim);margin-top:2px">'+r.date+'</div></div>'
+        +'<div style="text-align:right;margin-right:8px"><div style="font-size:18px;font-weight:900;color:var(--green)">'+r.dist+' mi</div>'+(r.pace?'<div style="font-size:11px;color:var(--dim)">'+r.pace+'/mi</div>':'')+'</div>'
+        +'<button class="del-btn" onclick="deleteRun('+idx+')" title="Delete">✕</button>'
         +'</div>'
-        +(r.notes?'<div style="font-size:12px;color:#555;margin-top:6px">'+r.notes+'</div>':'')
-        +'<div style="font-size:12px;margin-top:5px;color:#555">'+FEEL[(r.feel||3)-1]+'</div>'
+        +(r.notes?'<div style="font-size:12px;color:var(--dim2);margin-top:6px">'+r.notes+'</div>':'')
+        +'<div style="font-size:13px;margin-top:6px">'+["💀","😫","😐","😊","🔥"][(r.feel||3)-1]+' '+FEEL[(r.feel||3)-1]+'</div>'
         +'</div>';
     });
   } else {
-    p.innerHTML+='<div style="text-align:center;color:#333;font-size:13px;padding:30px 0">No runs logged yet — crush your first one! 🏃‍♀️</div>';
+    p.innerHTML+='<div style="text-align:center;color:var(--dim);font-size:13px;padding:30px 0">No runs logged yet — crush your first one! 🏃‍♀️</div>';
   }
 }
+
 function logRun(){
   if(!S.runForm.dist){ toast("Add a distance first!"); return; }
-  S.runs.unshift({id:Date.now(),date:S.runForm.date||today(),type:S.runForm.type,dist:S.runForm.dist,dur:S.runForm.dur,pace:S.runForm.pace,feel:S.runForm.feel,notes:S.runForm.notes});
-  S.runForm={date:today(),type:"Easy Run",dist:"",dur:"",pace:"",feel:3,notes:""};
+  S.runs.unshift({id:Date.now(),date:S.runForm.date||tod(),type:S.runForm.type,dist:S.runForm.dist,dur:S.runForm.dur,pace:S.runForm.pace,feel:S.runForm.feel,notes:S.runForm.notes});
+  S.runForm={date:tod(),type:"Easy Run",dist:"",dur:"",pace:"",feel:3,notes:""};
   saveS(); toast("Run logged! 🏃‍♀️"); renderLog();
 }
+function deleteRun(idx){
+  S.runs.splice(idx,1); saveS(); toast("Run removed"); renderLog();
+}
 
-// ── FUEL ──────────────────────────────────────────────────────────
+function showBacklog(){
+  showModal('<div class="modal-title">📅 Add Past Runs</div>'
+    +'<p style="font-size:13px;color:var(--dim2);margin-bottom:14px;line-height:1.6">Log runs you have already done so the AI has full context of your training. One run per line.</p>'
+    +'<div style="background:var(--bg3);border-radius:10px;padding:10px 12px;border:1px solid var(--border);margin-bottom:12px">'
+    +'<div style="font-size:11px;font-weight:900;color:var(--green);margin-bottom:4px">FORMAT</div>'
+    +'<div style="font-size:11px;color:var(--dim2);line-height:1.7">date, miles, pace, type, notes (all optional except date &amp; miles)<br>'
+    +'<span style="color:var(--dim)">Examples:<br>'
+    +'2026-03-01, 5.2, 11:15, Easy Run, felt great<br>'
+    +'3/5, 8, long run<br>'
+    +'March 7, 4 miles, tempo</span></div>'
+    +'</div>'
+    +'<textarea id="backlogInput" style="height:160px;margin-bottom:4px;font-size:12px" placeholder="2026-03-01, 5.2, 11:15, Easy Run, felt strong&#10;2026-03-03, 8, 11:45, Long Run, a bit tough at the end&#10;2026-03-05, 4, 10:50, Tempo Run&#10;2026-03-07, 3.5, Easy Run, shakeout"></textarea>'
+    +'<div style="font-size:11px;color:var(--dim);margin-bottom:12px">Each line = one run. Pace format: mm:ss</div>'
+    +'<div id="backlogPreview"></div>'
+    +'<div style="display:flex;gap:8px">'
+    +'<button class="btn2" onclick="closeModal()">Cancel</button>'
+    +'<button class="btn2" onclick="previewBacklog()">Preview</button>'
+    +'<button class="btn" onclick="saveBacklog()">Save All Runs</button>'
+    +'</div>');
+}
+
+function parseBacklogLine(line){
+  line=line.trim(); if(!line) return null;
+  var parts=line.split(",").map(function(s){ return s.trim(); });
+  if(parts.length<2) return null;
+  var rawDate=parts[0], dateStr=null;
+  if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(rawDate)){
+    var dp=rawDate.split("-");
+    dateStr=dp[0]+"-"+(dp[1].length<2?"0":"")+dp[1]+"-"+(dp[2].length<2?"0":"")+dp[2];
+  } else if(/^\d{1,2}\/\d{1,2}(\/\d{2,4})?$/.test(rawDate)){
+    var sp=rawDate.split("/");
+    var yr=sp[2]?parseInt(sp[2]):(new Date().getFullYear());
+    if(yr<100) yr+=2000;
+    dateStr=yr+"-"+(sp[0].length<2?"0":"")+sp[0]+"-"+(sp[1].length<2?"0":"")+sp[1];
+  } else {
+    var d=new Date(rawDate+" 2026");
+    if(isNaN(d)) d=new Date(rawDate);
+    if(!isNaN(d)) dateStr=d.toISOString().split("T")[0];
+  }
+  if(!dateStr) return null;
+  var rawMi=parts[1].replace(/[^\d.]/g,"");
+  if(!rawMi) return null;
+  var dist=parseFloat(rawMi);
+  if(isNaN(dist)||dist<=0) return null;
+  var pace="", type="Easy Run", notes="";
+  for(var i=2;i<parts.length;i++){
+    var tok=parts[i];
+    if(/^\d+:\d{2}$/.test(tok)&&!pace){ pace=tok; continue; }
+    var lower=tok.toLowerCase();
+    var matched=RUN_TYPES.filter(function(rt){ return lower.indexOf(rt.toLowerCase().split(" ")[0])>-1; })[0];
+    if(matched&&type==="Easy Run"){ type=matched; continue; }
+    if(tok) notes+=tok+" ";
+  }
+  return {id:Date.now()+Math.random(),date:dateStr,type:type,dist:""+dist,pace:pace,dur:"",feel:3,notes:notes.trim(),backlog:true};
+}
+
+function previewBacklog(){
+  var lines=document.getElementById("backlogInput").value.split("\n");
+  var runs=lines.map(parseBacklogLine).filter(Boolean);
+  var prev=document.getElementById("backlogPreview");
+  if(!runs.length){ prev.innerHTML='<div style="font-size:12px;color:#ef4444;margin-bottom:10px">No valid runs found — check the format.</div>'; return; }
+  prev.innerHTML='<div style="background:rgba(34,197,94,.06);border:1px solid var(--gdark);border-radius:10px;padding:10px;margin-bottom:12px">'
+    +'<div style="font-size:11px;font-weight:900;color:var(--green);margin-bottom:8px">✓ '+runs.length+' run'+(runs.length>1?"s":"")+' parsed — ready to save</div>'
+    +runs.map(function(r){ return '<div style="font-size:12px;color:var(--text2);padding:4px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between"><span>'+r.date+' · '+r.type+'</span><span style="color:var(--green);font-weight:900">'+r.dist+' mi'+(r.pace?' · '+r.pace+"/mi":"")+'</span></div>'; }).join("")
+    +'</div>';
+}
+
+function saveBacklog(){
+  var lines=document.getElementById("backlogInput").value.split("\n");
+  var runs=lines.map(parseBacklogLine).filter(Boolean);
+  if(!runs.length){ toast("No valid runs to save — check format"); return; }
+  runs.forEach(function(r){ S.runs.push(r); });
+  S.runs.sort(function(a,b){ return b.date.localeCompare(a.date); });
+  saveS(); closeModal();
+  toast(runs.length+" run"+(runs.length>1?"s":"")+" added! 🏃‍♀️");
+  renderLog();
+}
+
+// ── FUEL ─────────────────────────────────────────────────
 function renderFuel(){
   var p=document.getElementById("pane-fuel");
-  p.innerHTML='<div class="lbl g" style="margin-bottom:14px">Race Fuel and Nutrition</div>';
-  NUTR.forEach(function(n,i){
-    p.innerHTML+='<div class="card" style="padding:0;overflow:hidden">'
-      +'<button class="expbtn" onclick="S.nutExp=S.nutExp==='+i+'?-1:'+i+';renderFuel()">'
-      +'<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">'+n.icon+'</span><span style="font-size:14px;font-weight:800;color:#f5f5f5">'+n.title+'</span></div>'
-      +'<span style="color:#22c55e;font-weight:900;font-size:18px">'+(S.nutExp===i?"−":"+")+'</span>'
-      +'</button>'
-      +(S.nutExp===i?'<div style="padding:0 14px 14px">'+n.tips.map(function(tip){ return '<div style="display:flex;gap:8px;margin-bottom:8px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:#22c55e;margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:#777;line-height:1.6">'+tip+'</div></div>'; }).join("")+'</div>':"")
-      +'</div>';
-  });
 
-  p.innerHTML+='<div class="lbl g" style="margin:18px 0 12px">Log Today\'s Food</div>'
+  // ── Log form at top ──
+  p.innerHTML='<div class="lbl g" style="margin-bottom:12px">Log Today\'s Food</div>'
     +'<div class="card">'
     +'<div class="g2" style="margin-bottom:10px">'
-    +'<div><div class="lbl" style="margin-bottom:5px">Meal</div><select onchange="S.foodForm.meal=this.value">'
+    +'<div><div class="lbl" style="margin-bottom:5px">Meal</div><select id="fMeal" onchange="S.foodForm.meal=this.value">'
     +MEALS.map(function(m){ return '<option'+(S.foodForm.meal===m?" selected":"")+'>'+m+'</option>'; }).join("")+'</select></div>'
-    +'<div><div class="lbl" style="margin-bottom:5px">Calories (opt.)</div><input type="number" placeholder="350" value="'+(S.foodForm.cal||"")+'" oninput="S.foodForm.cal=this.value"></div>'
+    +'<div><div class="lbl" style="margin-bottom:5px">Calories</div>'
+    +'<div style="display:flex;gap:6px;align-items:center">'
+    +'<input type="number" id="fCal" placeholder="auto" value="'+(S.foodForm.cal||"")+'" oninput="S.foodForm.cal=this.value" style="flex:1">'
+    +'<button onclick="estimateCals()" title="Estimate calories" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:15px;flex-shrink:0" id="estBtn">✨</button>'
+    +'</div></div>'
     +'</div>'
     +'<div style="margin-bottom:12px"><div class="lbl" style="margin-bottom:5px">What did you eat?</div>'
-    +'<input type="text" placeholder="e.g. Oatmeal with banana and honey" value="'+(S.foodForm.item||"")+'" oninput="S.foodForm.item=this.value"></div>'
+    +'<input type="text" id="fItem" placeholder="e.g. Oatmeal with banana and honey" value="'+(S.foodForm.item||"")+'" oninput="S.foodForm.item=this.value"></div>'
+    +'<div id="calEstResult"></div>'
     +'<button class="btn" onclick="logFood()">+ Log Food</button>'
     +'</div>';
 
+  // ── Food log ──
   if(S.foods.length){
-    p.innerHTML+='<div class="lbl" style="margin-bottom:10px">Today\'s Log</div>';
-    S.foods.forEach(function(f){
-      p.innerHTML+='<div class="food-row"><div><div style="font-size:11px;color:#22c55e;font-weight:800;text-transform:uppercase;letter-spacing:1px">'+f.meal+'</div><div style="font-size:13px;font-weight:700;color:#f5f5f5;margin-top:2px">'+f.item+'</div></div><div style="text-align:right">'+(f.cal?'<div style="font-size:14px;font-weight:900;color:#f5f5f5">'+f.cal+' cal</div>':'')+'<div style="font-size:11px;color:#555">'+f.time+'</div></div></div>';
+    p.innerHTML+='<div class="lbl" style="margin:18px 0 10px">Today\'s Log</div>';
+    S.foods.forEach(function(f,idx){
+      p.innerHTML+='<div class="food-row"><div style="flex:1"><div style="font-size:11px;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:1px">'+f.meal+'</div><div style="font-size:13px;font-weight:700;color:var(--text2);margin-top:2px">'+f.item+'</div>'+(f.calEst?'<div style="font-size:10px;color:var(--dim);margin-top:2px">AI estimate</div>':'')+'</div>'
+        +'<div style="text-align:right;margin-right:8px">'+(f.cal?'<div style="font-size:14px;font-weight:900;color:var(--text2)">'+f.cal+' cal</div>':'')+'<div style="font-size:11px;color:var(--dim)">'+f.time+'</div></div>'
+        +'<button class="del-btn" onclick="deleteFood('+idx+')" title="Delete">✕</button>'
+        +'</div>';
     });
     var total=S.foods.reduce(function(a,f){ return a+(parseInt(f.cal)||0); },0);
-    if(total) p.innerHTML+='<div class="card" style="text-align:center;border-color:#15803d"><div style="font-size:22px;font-weight:900;color:#22c55e">'+total+' cal</div><div class="lbl" style="margin-top:2px">Total Logged Today</div></div>';
+    if(total) p.innerHTML+='<div class="card" style="text-align:center;border-color:var(--gdark)"><div style="font-size:22px;font-weight:900;color:var(--green)">'+total+' cal</div><div class="lbl" style="margin-top:2px">Total Logged Today</div></div>';
   }
+
+  // ── Nutrition tips below ──
+  p.innerHTML+='<div class="lbl g" style="margin:20px 0 12px">Nutrition Guide</div>';
+  NUTR.forEach(function(n,i){
+    p.innerHTML+='<div class="card" style="padding:0;overflow:hidden">'
+      +'<button class="expbtn" onclick="S.nutExp=S.nutExp==='+i+'?-1:'+i+';renderFuel()">'
+      +'<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">'+n.icon+'</span><span style="font-size:14px;font-weight:800;color:var(--text2)">'+n.title+'</span></div>'
+      +'<span style="color:var(--green);font-weight:900;font-size:18px">'+(S.nutExp===i?"−":"+")+'</span>'
+      +'</button>'
+      +(S.nutExp===i?'<div style="padding:0 14px 14px">'+n.tips.map(function(tip){ return '<div style="display:flex;gap:8px;margin-bottom:8px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:var(--green);margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:var(--dim2);line-height:1.6">'+tip+'</div></div>'; }).join("")+'</div>':"")
+      +'</div>';
+  });
 }
+
+async function estimateCals(){
+  var item=document.getElementById("fItem").value.trim();
+  if(!item){ toast("Type what you ate first!"); return; }
+  var btn=document.getElementById("estBtn");
+  var res=document.getElementById("calEstResult");
+  btn.textContent="⏳"; btn.disabled=true;
+  res.innerHTML='<div style="font-size:12px;color:var(--dim);margin-bottom:10px">Estimating calories…</div>';
+  try{
+    var resp=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:200,
+        messages:[{role:"user",content:"Estimate the calories for this meal or food: \""+item+"\". Reply with ONLY a JSON object like: {\"calories\": 450, \"low\": 380, \"high\": 520, \"note\": \"one short sentence about the estimate\"}. No other text."}]
+      })
+    });
+    var data=await resp.json();
+    var text=data.content.map(function(c){ return c.text||""; }).join("");
+    var clean=text.replace(/```json|```/g,"").trim();
+    var est=JSON.parse(clean);
+    S.foodForm.cal=est.calories;
+    document.getElementById("fCal").value=est.calories;
+    res.innerHTML='<div style="background:rgba(34,197,94,.08);border:1px solid var(--gdark);border-radius:10px;padding:10px 12px;margin-bottom:12px">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'
+      +'<div style="font-size:12px;font-weight:800;color:var(--green)">✨ AI Estimate</div>'
+      +'<div style="font-size:18px;font-weight:900;color:var(--text2)">~'+est.calories+' cal</div>'
+      +'</div>'
+      +'<div style="font-size:11px;color:var(--dim)">Range: '+est.low+'–'+est.high+' cal · '+est.note+'</div>'
+      +'</div>';
+  } catch(e){
+    res.innerHTML='<div style="font-size:12px;color:#ef4444;margin-bottom:10px">Could not estimate — enter manually.</div>';
+  }
+  btn.textContent="✨"; btn.disabled=false;
+}
+
 function logFood(){
   if(!S.foodForm.item){ toast("Add what you ate!"); return; }
-  S.foods.unshift({id:Date.now(),meal:S.foodForm.meal,item:S.foodForm.item,cal:S.foodForm.cal,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});
+  var calEst=!!(document.getElementById("calEstResult")&&document.getElementById("calEstResult").innerHTML);
+  S.foods.unshift({id:Date.now(),meal:S.foodForm.meal,item:S.foodForm.item,cal:S.foodForm.cal,calEst:calEst,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});
   S.foodForm={meal:"Breakfast",item:"",cal:""};
   saveS(); toast("Fueled up! 🥗"); renderFuel();
 }
+function deleteFood(idx){
+  S.foods.splice(idx,1); saveS(); toast("Entry removed"); renderFuel();
+}
 
-// ── RACE DAY ──────────────────────────────────────────────────────
+// ── RACE DAY ─────────────────────────────────────────────
+// ── WEATHER ──────────────────────────────────────────────
+// Jersey City lat/lon
+var WX_LAT=40.7178, WX_LON=-74.0431;
+var _wxCache=null, _wxFetched=0;
+
+function getWmoDesc(code){
+  if(code===0) return "Clear skies";
+  if(code<=2)  return "Partly cloudy";
+  if(code===3) return "Overcast";
+  if(code<=49) return "Foggy";
+  if(code<=59) return "Light drizzle";
+  if(code<=69) return "Rain";
+  if(code<=79) return "Snow";
+  if(code<=82) return "Rain showers";
+  if(code<=86) return "Snow showers";
+  if(code<=99) return "Thunderstorms";
+  return "Mixed";
+}
+function getWmoEmoji(code){
+  if(code===0) return "☀️";
+  if(code<=2)  return "⛅";
+  if(code===3) return "☁️";
+  if(code<=49) return "🌫️";
+  if(code<=69) return "🌧️";
+  if(code<=79) return "❄️";
+  if(code<=82) return "🌦️";
+  if(code<=99) return "⛈️";
+  return "🌤️";
+}
+function getRaceAdvice(tempF, windMph, precip, code){
+  var advice=[];
+  if(tempF<40) advice.push("Cold start — wear a throwaway layer and gloves you can ditch at mile 2");
+  else if(tempF<50) advice.push("Cool and crisp — ideal racing weather. Light long-sleeve or tank + arm warmers");
+  else if(tempF<60) advice.push("Perfect race temperature. Tank top or light tee. No overdressing");
+  else if(tempF<70) advice.push("Warm — go lighter than you think. Stay hydrated from mile 1");
+  else advice.push("Hot for a half — start conservative, prioritize every water station");
+  if(windMph>15) advice.push("Breezy conditions — the waterfront miles will have headwind. Tuck in behind runners");
+  else if(windMph>10) advice.push("Light wind — minor factor. Run your own pace");
+  else advice.push("Calm winds — great conditions for a PR attempt");
+  if(precip>2) advice.push("Rain expected — Body Glide everywhere, water-resistant layer at start, watch for slick spots");
+  else if(precip>0.5) advice.push("Chance of light rain — have a throwaway layer ready at the start");
+  else advice.push("Dry conditions — no rain gear needed");
+  return advice;
+}
+
+function fetchWeatherAndRender(){
+  var now=Date.now();
+  // Use cache for 30 min
+  if(_wxCache && (now-_wxFetched)<1800000){ renderWeatherCard(_wxCache); return; }
+  var el=document.getElementById("wx-card");
+  if(el) el.innerHTML='<div style="text-align:center;padding:16px;color:var(--dim);font-size:13px">Loading weather...</div>';
+  var url="https://api.open-meteo.com/v1/forecast?latitude="+WX_LAT+"&longitude="+WX_LON
+    +"&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum,windspeed_10m_max"
+    +"&hourly=temperature_2m,weathercode,windspeed_10m"
+    +"&temperature_unit=fahrenheit&windspeed_unit=mph&precipitation_unit=inch"
+    +"&timezone=America%2FNew_York&forecast_days=7";
+  fetch(url)
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      _wxCache=data; _wxFetched=Date.now();
+      renderWeatherCard(data);
+    })
+    .catch(function(){
+      var el=document.getElementById("wx-card");
+      if(el) el.innerHTML=renderWeatherFallback();
+    });
+}
+
+function renderWeatherCard(data){
+  var el=document.getElementById("wx-card");
+  if(!el) return;
+  var dl=daysLeft();
+  var raceDate="2026-04-19";
+  var todayStr=tod();
+  var daily=data.daily;
+  var dates=daily.time;
+
+  // Check if race date is in the forecast window
+  var raceIdx=dates.indexOf(raceDate);
+  var todayIdx=dates.indexOf(todayStr);
+
+  var html="";
+
+  // ── TODAY'S CONDITIONS (always show if available) ────────
+  if(todayIdx>=0){
+    var tMax=Math.round(daily.temperature_2m_max[todayIdx]);
+    var tMin=Math.round(daily.temperature_2m_min[todayIdx]);
+    var wcode=daily.weathercode[todayIdx];
+    var wind=Math.round(daily.windspeed_10m_max[todayIdx]);
+    var precip=daily.precipitation_sum[todayIdx]||0;
+    html+='<div style="background:var(--bg3);border-radius:12px;padding:14px;margin-bottom:12px;border:1px solid var(--border)">'
+      +'<div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--dim);margin-bottom:10px">Today in Jersey City</div>'
+      +'<div style="display:flex;align-items:center;justify-content:space-between">'
+      +'<div style="display:flex;align-items:center;gap:12px">'
+      +'<div style="font-size:38px;line-height:1">'+getWmoEmoji(wcode)+'</div>'
+      +'<div>'
+      +'<div style="font-size:26px;font-weight:900;color:var(--text2);line-height:1">'+tMax+'°F</div>'
+      +'<div style="font-size:12px;color:var(--dim);margin-top:3px">'+getWmoDesc(wcode)+'</div>'
+      +'</div></div>'
+      +'<div style="text-align:right">'
+      +'<div style="font-size:12px;color:var(--dim2)">Low: '+tMin+'°F</div>'
+      +'<div style="font-size:12px;color:var(--dim2);margin-top:3px">💨 '+wind+' mph</div>'
+      +(precip>0?'<div style="font-size:12px;color:#60a5fa;margin-top:3px">🌧 '+precip.toFixed(2)+'"</div>':"")
+      +'</div></div></div>';
+  }
+
+  // ── RACE DAY FORECAST (show when within 7 days) ──────────
+  if(raceIdx>=0){
+    var rtMax=Math.round(daily.temperature_2m_max[raceIdx]);
+    var rtMin=Math.round(daily.temperature_2m_min[raceIdx]);
+    var rwcode=daily.weathercode[raceIdx];
+    var rwind=Math.round(daily.windspeed_10m_max[raceIdx]);
+    var rprecip=daily.precipitation_sum[raceIdx]||0;
+    var advice=getRaceAdvice(rtMin+(rtMax-rtMin)*0.3, rwind, rprecip, rwcode);
+    // Estimate 7AM temp as ~tMin + 30% of range
+    var sevenAM=Math.round(rtMin+(rtMax-rtMin)*0.3);
+    html+='<div style="background:rgba(34,197,94,.07);border:1px solid var(--gdark);border-radius:12px;padding:14px;margin-bottom:12px">'
+      +'<div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:10px">🏁 Race Day Forecast — Apr 19</div>'
+      +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">'
+      +'<div style="display:flex;align-items:center;gap:12px">'
+      +'<div style="font-size:38px;line-height:1">'+getWmoEmoji(rwcode)+'</div>'
+      +'<div>'
+      +'<div style="font-size:26px;font-weight:900;color:var(--text2);line-height:1">'+sevenAM+'°F</div>'
+      +'<div style="font-size:12px;color:var(--dim);margin-top:3px">~7AM start · '+getWmoDesc(rwcode)+'</div>'
+      +'</div></div>'
+      +'<div style="text-align:right">'
+      +'<div style="font-size:12px;color:var(--dim2)">High: '+rtMax+'°F</div>'
+      +'<div style="font-size:12px;color:var(--dim2);margin-top:3px">💨 '+rwind+' mph</div>'
+      +(rprecip>0?'<div style="font-size:12px;color:#60a5fa;margin-top:3px">🌧 '+rprecip.toFixed(2)+'"</div>':"")
+      +'</div></div>'
+      +advice.map(function(a){ return '<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px"><div style="width:5px;height:5px;border-radius:50%;background:var(--green);margin-top:5px;flex-shrink:0"></div><div style="font-size:12px;color:var(--dim2);line-height:1.6">'+a+'</div></div>'; }).join("")
+      +'</div>';
+  } else if(dl>7){
+    // Race not in forecast window yet — show historical + countdown
+    html+=renderWeatherFallback();
+  }
+
+  // ── 7-DAY FORECAST STRIP ────────────────────────────────
+  var dayNames=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  html+='<div style="font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--dim);margin-bottom:8px">7-Day Forecast</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">';
+  for(var i=0;i<dates.length;i++){
+    var d=new Date(dates[i]+"T12:00:00");
+    var isRace=dates[i]===raceDate, isToday2=dates[i]===todayStr;
+    var dname=isRace?"🏁":isToday2?"Now":dayNames[d.getDay()];
+    var hi=Math.round(daily.temperature_2m_max[i]);
+    var lo=Math.round(daily.temperature_2m_min[i]);
+    html+='<div style="text-align:center;background:'+(isRace?"rgba(234,179,8,.12)":isToday2?"rgba(34,197,94,.08)":"var(--bg3)")+';border:1px solid '+(isRace?"var(--yellow)":isToday2?"var(--green)":"var(--border)")+';border-radius:8px;padding:6px 2px">'
+      +'<div style="font-size:9px;font-weight:900;color:'+(isRace?"var(--yellow)":isToday2?"var(--green)":"var(--dim)")+';margin-bottom:3px">'+dname+'</div>'
+      +'<div style="font-size:14px;line-height:1">'+getWmoEmoji(daily.weathercode[i])+'</div>'
+      +'<div style="font-size:10px;font-weight:900;color:var(--text2);margin-top:3px">'+hi+'°</div>'
+      +'<div style="font-size:9px;color:var(--dim)">'+lo+'°</div>'
+      +'</div>';
+  }
+  html+='</div>'
+    +'<div style="font-size:10px;color:var(--dim);margin-top:8px;text-align:right">Updated: '+new Date(_wxFetched).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+' · Open-Meteo</div>';
+
+  el.innerHTML=html;
+}
+
+function renderWeatherFallback(){
+  var dl=daysLeft();
+  return '<div style="background:var(--bg3);border-radius:12px;padding:14px;border:1px solid var(--border);margin-bottom:12px">'
+    +'<div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--dim);margin-bottom:8px">April 19 Historical Averages</div>'
+    +'<div class="g3" style="gap:8px;margin-bottom:12px">'
+    +'<div style="text-align:center;background:var(--card-bg);border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:900;color:var(--text2)">59°F</div><div style="font-size:9px;color:var(--dim);text-transform:uppercase;font-weight:800;margin-top:2px">Avg High</div></div>'
+    +'<div style="text-align:center;background:var(--card-bg);border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:900;color:var(--text2)">44°F</div><div style="font-size:9px;color:var(--dim);text-transform:uppercase;font-weight:800;margin-top:2px">Avg Low</div></div>'
+    +'<div style="text-align:center;background:var(--card-bg);border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:900;color:var(--text2)">14mph</div><div style="font-size:9px;color:var(--dim);text-transform:uppercase;font-weight:800;margin-top:2px">Avg Wind</div></div>'
+    +'</div>'
+    +'<div style="font-size:12px;color:var(--dim2);line-height:1.7">'
+    +'Expect ~48–54°F at the 7AM gun · 55% avg humidity · 36% historical rain chance. '
+    +'Real forecast unlocks within 7 days of race day.'
+    +(dl>7?'<div style="margin-top:8px;font-size:11px;color:var(--green);font-weight:800">Forecast available in ~'+(dl-7)+' days</div>':"")
+    +'</div></div>';
+}
+
 function renderRace(){
   var p=document.getElementById("pane-race");
   var ap=actP(), af=actF();
-  p.innerHTML='<div class="card" style="text-align:center;border-color:#15803d;margin-bottom:16px;box-shadow:0 0 28px rgba(34,197,94,.07)">'
+  p.innerHTML='<div class="card" style="text-align:center;border-color:var(--gdark);margin-bottom:16px">'
     +'<div style="font-size:28px;margin-bottom:8px">🏁</div>'
-    +'<div style="font-size:22px;font-weight:900;color:#f5f5f5">April 19, 2026</div>'
-    +'<div style="font-size:14px;color:#22c55e;font-weight:800;margin-top:2px">Jersey City Half Marathon</div>'
-    +'<div style="font-size:13px;color:#555;margin-top:4px">Newport Pkwy and Washington Blvd · 7:00 AM</div>'
-    +(ap?'<div style="background:#111;border-radius:12px;padding:10px;margin-top:12px;border:1px solid #1e1e1e"><div style="font-size:12px;color:#555">Jodi\'s projected finish</div><div style="font-size:26px;font-weight:900;color:#22c55e">'+fmtF(af)+'</div><div style="font-size:12px;color:#555">at '+fmtP(ap)+'/mi</div></div>':"")
-    +'<div style="margin-top:12px;font-size:13px;color:#666;line-height:1.6">One of the flattest half courses in the US — views of the Statue of Liberty and Ellis Island.</div>'
+    +'<div style="font-size:22px;font-weight:900;color:var(--text2)">April 19, 2026</div>'
+    +'<div style="font-size:14px;color:var(--green);font-weight:800;margin-top:2px">Jersey City Half Marathon</div>'
+    +'<div style="font-size:13px;color:var(--dim);margin-top:4px">Newport Pkwy and Washington Blvd · 7:00 AM</div>'
+    +(ap?'<div style="background:var(--bg3);border-radius:12px;padding:10px;margin-top:12px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--dim)">Jodi\'s projected finish</div><div style="font-size:26px;font-weight:900;color:var(--green)">'+fmtF(af)+'</div><div style="font-size:12px;color:var(--dim)">at '+fmtP(ap)+'/mi</div></div>':"")
+    +'<div style="margin-top:12px;font-size:13px;color:var(--dim2);line-height:1.6">One of the flattest half courses in the US — views of the Statue of Liberty and Ellis Island.</div>'
     +'</div>';
+
+  // Live weather card
+  p.innerHTML+='<div class="card" style="padding:14px" id="wx-card"><div style="text-align:center;padding:12px;color:var(--dim);font-size:13px">Loading weather...</div></div>';
+  fetchWeatherAndRender();
 
   RDAY.forEach(function(s,i){
     p.innerHTML+='<div class="card" style="padding:0;overflow:hidden">'
       +'<button class="expbtn" onclick="S.raceExp=S.raceExp==='+i+'?-1:'+i+';renderRace()">'
-      +'<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">'+s.icon+'</span><span style="font-size:14px;font-weight:900;color:#f5f5f5">'+s.time+'</span></div>'
-      +'<span style="color:#22c55e;font-weight:900;font-size:18px">'+(S.raceExp===i?"−":"+")+'</span>'
+      +'<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">'+s.icon+'</span><span style="font-size:14px;font-weight:900;color:var(--text2)">'+s.time+'</span></div>'
+      +'<span style="color:var(--green);font-weight:900;font-size:18px">'+(S.raceExp===i?"−":"+")+'</span>'
       +'</button>'
-      +(S.raceExp===i?'<div style="padding:0 14px 14px">'+s.tips.map(function(tip){ return '<div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:#22c55e;margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:#777;line-height:1.6">'+tip+'</div></div>'; }).join("")+'</div>':"")
+      +(S.raceExp===i?'<div style="padding:0 14px 14px">'+s.tips.map(function(tip){ return '<div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:var(--green);margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:var(--dim2);line-height:1.6">'+tip+'</div></div>'; }).join("")+'</div>':"")
       +'</div>';
   });
 
@@ -657,24 +1732,179 @@ function renderRace(){
       var k="gear-"+i, done=!!S.done[k];
       return '<div class="gear-row" onclick="toggleGear(\''+k+'\')">'
         +'<div class="gchk'+(done?" on":"")+'">'+(done?"✓":"")+'</div>'
-        +'<div style="font-size:13px;color:'+(done?"#444":"#e0e0e0")+';text-decoration:'+(done?"line-through":"none")+'">'+item+'</div>'
+        +'<div style="font-size:13px;color:'+(done?"var(--dim)":"var(--text)")+';text-decoration:'+(done?"line-through":"none")+'">'+item+'</div>'
         +'</div>';
     }).join("")+'</div>'
     +'<div class="hype">'
     +'<div style="font-size:26px;margin-bottom:10px">⚡</div>'
-    +'<div style="font-size:16px;font-weight:900;line-height:1.5;color:#f5f5f5">"You don\'t rise to the level of your goals. You fall to the level of your training."</div>'
-    +'<div style="font-size:13px;color:#eab308;margin-top:12px;font-weight:800;letter-spacing:.5px">The training is done, Jodi. Go get it. 🗽</div>'
+    +'<div style="font-size:16px;font-weight:900;line-height:1.5;color:var(--text2)">"You don\'t rise to the level of your goals. You fall to the level of your training."</div>'
+    +'<div style="font-size:13px;color:var(--yellow);margin-top:12px;font-weight:800;letter-spacing:.5px">The training is done, Jodi. Go get it. 🗽</div>'
     +'</div>';
 }
-function toggleGear(k){
-  S.done[k]=!S.done[k];
-  saveS(); renderRace();
+function toggleGear(k){ S.done[k]=!S.done[k]; saveS(); renderRace(); }
+
+// ── BACKUP & RESTORE ─────────────────────────────────────
+function showBackupModal(){
+  var runs=S.runs.length, foods=S.foods.length;
+  var done=Object.keys(S.done).filter(function(k){ return S.done[k]; }).length;
+  var lastBackup=localStorage.getItem("jodiBackupDate")||null;
+  showModal(
+    '<div class="modal-title">🔒 Backup & Restore</div>'
+    +'<p style="font-size:13px;color:var(--dim2);margin-bottom:16px;line-height:1.6">Export your data before any app update so nothing gets lost. Import it back any time to restore everything.</p>'
+    +'<div style="background:var(--bg3);border-radius:12px;padding:14px;border:1px solid var(--border);margin-bottom:16px">'
+    +'<div class="lbl g" style="margin-bottom:10px">Your Current Data</div>'
+    +'<div class="g3" style="gap:8px">'
+    +'<div style="text-align:center;background:var(--card-bg);border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:20px;font-weight:900;color:var(--green)">'+runs+'</div><div style="font-size:9px;color:var(--dim);font-weight:800;text-transform:uppercase;margin-top:2px">Runs</div></div>'
+    +'<div style="text-align:center;background:var(--card-bg);border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:20px;font-weight:900;color:var(--green)">'+foods+'</div><div style="font-size:9px;color:var(--dim);font-weight:800;text-transform:uppercase;margin-top:2px">Meals</div></div>'
+    +'<div style="text-align:center;background:var(--card-bg);border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:20px;font-weight:900;color:var(--green)">'+done+'</div><div style="font-size:9px;color:var(--dim);font-weight:800;text-transform:uppercase;margin-top:2px">Workouts</div></div>'
+    +'</div>'
+    +(lastBackup?'<div style="font-size:11px;color:var(--dim);margin-top:10px;text-align:center">Last backup: '+lastBackup+'</div>':"")
+    +'</div>'
+    +'<button class="btn" onclick="exportData()" style="margin-bottom:10px">⬇ Export & Save Backup</button>'
+    +'<button class="btn2" onclick="showImportPanel()" style="margin-bottom:10px">⬆ Import / Restore Backup</button>'
+    +'<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:12px;margin-bottom:12px">'
+    +'<div style="font-size:11px;font-weight:900;color:#92400e;margin-bottom:4px">⚠ When to use this</div>'
+    +'<div style="font-size:11px;color:#78350f;line-height:1.6">Export before any app update, or once a week as a habit. If the app ever loses your data, import your backup file to get everything back instantly.</div>'
+    +'</div>'
+    +'<button class="btn2" onclick="closeModal()">Done</button>'
+  );
 }
 
-// ── INIT ──────────────────────────────────────────────────────────
+function exportData(){
+  var data={
+    version:2,
+    exportDate:new Date().toISOString(),
+    exportDateReadable:new Date().toLocaleString(),
+    runs:S.runs,
+    foods:S.foods,
+    done:S.done,
+    goalPace:S.goalPace,
+    goalFinish:S.goalFinish,
+    week:S.week,
+    plan:S.plan,
+    planMode:S.planMode
+  };
+  var json=JSON.stringify(data, null, 2);
+  var dateStr=new Date().toISOString().split("T")[0];
+  var filename="jodi-runs-backup-"+dateStr+".json";
+
+  // Try native share sheet (iOS) first, fallback to download link
+  var blob=new Blob([json],{type:"application/json"});
+  var url=URL.createObjectURL(blob);
+
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([blob],filename,{type:"application/json"})]})){
+    navigator.share({
+      files:[new File([blob],filename,{type:"application/json"})],
+      title:"Jodi Runs Backup",
+      text:"Training data backup — "+dateStr
+    }).catch(function(){});
+  } else {
+    var a=document.createElement("a");
+    a.href=url; a.download=filename;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+  }
+  localStorage.setItem("jodiBackupDate", new Date().toLocaleString());
+  toast("Backup saved! Keep that file safe 🔒");
+}
+
+function showImportPanel(){
+  showModal(
+    '<div class="modal-title">⬆ Import Backup</div>'
+    +'<p style="font-size:13px;color:var(--dim2);margin-bottom:14px;line-height:1.6">Select your backup .json file to restore all your runs, meals, plan progress, and settings.</p>'
+    +'<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:12px;margin-bottom:16px">'
+    +'<div style="font-size:11px;font-weight:900;color:#92400e;margin-bottom:3px">⚠ This will replace current data</div>'
+    +'<div style="font-size:11px;color:#78350f;line-height:1.5">Importing will overwrite what is currently in the app. Export first if you want to keep anything from today.</div>'
+    +'</div>'
+    +'<label style="display:block;background:var(--green);color:#fff;border-radius:12px;padding:13px;font-weight:900;font-size:15px;text-align:center;cursor:pointer;margin-bottom:10px">'
+    +'📂 Choose Backup File'
+    +'<input type="file" accept=".json" onchange="handleImportFile(event)" style="display:none">'
+    +'</label>'
+    +'<div id="importStatus"></div>'
+    +'<button class="btn2" onclick="showBackupModal()">← Back</button>'
+  );
+}
+
+function handleImportFile(evt){
+  var file=evt.target.files[0];
+  if(!file){ return; }
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var data=JSON.parse(e.target.result);
+      // Validate it looks like our backup
+      if(data.version!==2||!Array.isArray(data.runs)){
+        document.getElementById("importStatus").innerHTML=
+          '<div style="color:#ef4444;font-size:13px;margin-bottom:12px">That does not look like a valid Jodi Runs backup file. Please choose the correct .json file.</div>';
+        return;
+      }
+      // Show preview before confirming
+      var runsCount=data.runs.length, foodsCount=data.foods.length;
+      var doneCount=Object.keys(data.done||{}).filter(function(k){ return data.done[k]; }).length;
+      document.getElementById("importStatus").innerHTML=
+        '<div style="background:rgba(34,197,94,.08);border:1px solid var(--gdark);border-radius:12px;padding:14px;margin-bottom:14px">'
+        +'<div style="font-size:12px;font-weight:900;color:var(--green);margin-bottom:8px">✓ Valid backup found</div>'
+        +'<div style="font-size:12px;color:var(--dim2);margin-bottom:10px">From: '+(data.exportDateReadable||data.exportDate)+'</div>'
+        +'<div class="g3" style="gap:6px;margin-bottom:12px">'
+        +'<div style="text-align:center;background:var(--card-bg);border-radius:8px;padding:8px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:900;color:var(--green)">'+runsCount+'</div><div style="font-size:9px;color:var(--dim);text-transform:uppercase;font-weight:800;margin-top:2px">Runs</div></div>'
+        +'<div style="text-align:center;background:var(--card-bg);border-radius:8px;padding:8px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:900;color:var(--green)">'+foodsCount+'</div><div style="font-size:9px;color:var(--dim);text-transform:uppercase;font-weight:800;margin-top:2px">Meals</div></div>'
+        +'<div style="text-align:center;background:var(--card-bg);border-radius:8px;padding:8px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:900;color:var(--green)">'+doneCount+'</div><div style="font-size:9px;color:var(--dim);text-transform:uppercase;font-weight:800;margin-top:2px">Workouts</div></div>'
+        +'</div>'
+        +'<button class="btn" onclick="confirmImport('+JSON.stringify(JSON.stringify(data)).replace(/</g,"\u003c")+')">Restore This Backup</button>'
+        +'</div>';
+      // Store parsed data temporarily
+      window._importData=data;
+    }catch(err){
+      document.getElementById("importStatus").innerHTML=
+        '<div style="color:#ef4444;font-size:13px;margin-bottom:12px">Could not read that file. Make sure it is a valid .json backup.</div>';
+    }
+  };
+  reader.readAsText(file);
+}
+
+function confirmImport(){
+  var data=window._importData;
+  if(!data){ toast("No data to import"); return; }
+  S.runs=data.runs||[];
+  S.foods=data.foods||[];
+  S.done=data.done||{};
+  S.goalPace=data.goalPace||"";
+  S.goalFinish=data.goalFinish||"";
+  S.week=data.week||0;
+  S.plan=data.plan||DEFAULT_PLAN;
+  S.planMode=data.planMode||null;
+  saveS();
+  closeModal();
+  toast("Data restored! "+S.runs.length+" runs, "+S.foods.length+" meals ✅");
+  renderHome();
+}
+
+// ── INIT ─────────────────────────────────────────────────
 loadS();
 document.getElementById("cntdown").textContent=daysLeft();
 setInterval(function(){ document.getElementById("cntdown").textContent=daysLeft(); },60000);
+
+// Greeting + rotating icon
+var RUN_ICONS=["🏃‍♀️","💪","👟","🎽","⏱️","🏅","🗽","❤️‍🔥","🦵","🌅"];
+var _iconIdx=0;
+function updateGreeting(){
+  var hr=new Date().getHours();
+  var greeting=hr>=5&&hr<12?"Morning":hr>=12&&hr<17?"Afternoon":"Evening";
+  var sub=hr>=5&&hr<12?"Ready to get those miles in?":hr>=12&&hr<17?"Keep the momentum going!":"Did you run today?";
+  var el=document.getElementById("hdr-greeting");
+  if(el) el.innerHTML='<div style="font-size:21px;font-weight:900;color:var(--text2);line-height:1.2">'+greeting+', Jodi <span id="hdr-icon">'+RUN_ICONS[_iconIdx]+'</span></div>'
+    +'<div style="font-size:12px;color:var(--dim);font-weight:600;margin-top:2px;font-style:italic">'+sub+'</div>';
+}
+function rotateIcon(){
+  _iconIdx=(_iconIdx+1)%RUN_ICONS.length;
+  var el=document.getElementById("hdr-icon");
+  if(el){ el.style.transition="opacity .2s"; el.style.opacity="0";
+    setTimeout(function(){ el.textContent=RUN_ICONS[_iconIdx]; el.style.opacity="1"; },200); }
+}
+updateGreeting();
+setInterval(rotateIcon, 10800000);
+setInterval(updateGreeting, 60000);
+
 buildNav();
 render("home");
 </script>
