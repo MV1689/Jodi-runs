@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
@@ -8,777 +9,679 @@
 <meta name="apple-mobile-web-app-title" content="Jodi Runs"/>
 <title>Jodi Runs — JC Half</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{background:#050505;color:#e0e0e0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:80px}
-  input,select,textarea{background:#111;border:1px solid #1a1a1a;color:#e0e0e0;border-radius:10px;padding:10px 14px;font-size:14px;width:100%;font-family:inherit;outline:none;-webkit-appearance:none}
-  input[type=range]{padding:0;background:transparent;border:none}
-  button{cursor:pointer;font-family:inherit;border:none}
-  textarea{resize:none;height:70px}
-  select option{background:#111;color:#e0e0e0}
-  ::-webkit-scrollbar{display:none}
-  .tab-content{padding:18px 16px}
-  .card{background:#0c0c0c;border:1px solid #1a1a1a;border-radius:16px;padding:16px;margin-bottom:12px}
-  .card2{background:#111;border:1px solid #1a1a1a;border-radius:12px;padding:12px;margin-bottom:8px}
-  .label{font-size:10px;color:#6b6b6b;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
-  .green{color:#22c55e}
-  .white{color:#f5f5f5}
-  .yellow{color:#eab308}
-  .muted{color:#6b6b6b}
-  .btn-green{background:#22c55e;color:#000;border-radius:12px;padding:13px;font-weight:900;font-size:15px;width:100%;letter-spacing:0.5px}
-  .btn-green:active{opacity:0.85}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  .chip{background:#111;border:1px solid #1a1a1a;color:#6b6b6b;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:800}
-  .chip.active{background:#22c55e;border-color:#22c55e;color:#000}
-  .progress-bar{background:#111;border-radius:4px;height:3px;margin-bottom:14px;overflow:hidden}
-  .progress-fill{background:#22c55e;height:100%;border-radius:4px;transition:width 0.4s}
-  .expand-btn{width:100%;background:none;border:none;color:#e0e0e0;padding:14px;display:flex;justify-content:space-between;align-items:center;text-align:left}
-  .workout-row{background:#0c0c0c;border:1px solid #1a1a1a;border-radius:14px;padding:14px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:opacity 0.2s}
-  .workout-row.done{opacity:0.55;background:rgba(34,197,94,0.04);border-color:rgba(34,197,94,0.2)}
-  .checkbox{width:22px;height:22px;border-radius:50%;border:2px solid #333;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#000;transition:all 0.2s}
-  .checkbox.checked{background:#22c55e;border-color:#22c55e}
-  #toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#22c55e;color:#000;padding:10px 22px;border-radius:30px;font-weight:900;font-size:13px;z-index:9999;white-space:nowrap;opacity:0;transition:opacity 0.3s;pointer-events:none}
-  #toast.show{opacity:1}
-  .hero{background:linear-gradient(135deg,#050505 0%,#0a1a0a 60%,#0d1f0d 100%);border:1px solid #15803d;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
-  .hero::before{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(34,197,94,0.12)}
-  .hero::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;border:1px solid rgba(34,197,94,0.07)}
-  .nav-btn{flex:1;background:none;border:none;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
-  .nav-icon{font-size:17px;transition:color 0.15s}
-  .nav-label{font-size:8px;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;transition:color 0.15s}
-  .split-cell{background:#111;border:1px solid #1a1a1a;border-radius:10px;padding:9px 4px;text-align:center}
-  .split-cell.finish{background:rgba(34,197,94,0.08);border-color:#22c55e}
-  .split-label{font-size:9px;color:#6b6b6b;font-weight:900;text-transform:uppercase;letter-spacing:0.5px}
-  .split-val{font-size:12px;font-weight:900;margin-top:3px;color:#f5f5f5}
-  .split-cell.finish .split-label,.split-cell.finish .split-val{color:#22c55e}
-  .run-row{background:#0c0c0c;border:1px solid #1a1a1a;border-left:2px solid #22c55e;border-radius:14px;padding:14px;margin-bottom:8px}
-  .food-row{background:#0c0c0c;border:1px solid #1a1a1a;border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-  .gear-row{display:flex;gap:10px;align-items:center;margin-bottom:10px;cursor:pointer}
-  .gear-check{width:20px;height:20px;border-radius:5px;flex-shrink:0;border:2px solid #333;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#000;transition:all 0.2s}
-  .gear-check.checked{background:#22c55e;border-color:#22c55e}
-  .zone-row{background:#111;border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;border-left:2px solid var(--zc)}
-  .hype{background:#0c0c0c;border:1px solid #eab308;border-radius:18px;padding:20px;margin-top:14px;text-align:center}
-  .snap-card{background:#111;border-radius:12px;padding:12px;text-align:center;border:1px solid #1a1a1a}
-  .result-card{background:#0c0c0c;border:1px solid #15803d;border-radius:16px;padding:16px;margin-bottom:14px;text-align:center;box-shadow:0 0 30px rgba(34,197,94,0.08)}
-  .negsplit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-  .ns-first{text-align:center;padding:10px;background:rgba(255,255,255,0.02);border-radius:8px;border:1px solid #1a1a1a}
-  .ns-second{text-align:center;padding:10px;background:rgba(34,197,94,0.05);border-radius:8px;border:1px solid #15803d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#050505;color:#e0e0e0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:90px}
+input,select,textarea{background:#111;border:1px solid #222;color:#e0e0e0;border-radius:10px;padding:10px 14px;font-size:14px;width:100%;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none}
+input[type=range]{padding:4px 0;background:transparent;border:none;accent-color:#22c55e}
+button{cursor:pointer;font-family:inherit}
+textarea{resize:none;height:70px}
+::-webkit-scrollbar{display:none}
+.pane{padding:18px 16px;display:none}
+.pane.active{display:block}
+.card{background:#0c0c0c;border:1px solid #1e1e1e;border-radius:16px;padding:16px;margin-bottom:12px}
+.lbl{font-size:10px;color:#555;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:block}
+.lbl.g{color:#22c55e}
+.g{color:#22c55e}
+.w{color:#f5f5f5}
+.y{color:#eab308}
+.dim{color:#555}
+.btn{background:#22c55e;color:#000;border:none;border-radius:12px;padding:13px;font-weight:900;font-size:15px;width:100%;letter-spacing:.5px;display:block;text-align:center}
+.btn:active{opacity:.8}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{background:#111;border:1px solid #222;color:#555;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.chip.on{background:#22c55e;border-color:#22c55e;color:#000}
+.pbar-wrap{background:#111;border-radius:4px;height:3px;margin-bottom:14px;overflow:hidden}
+.pbar{background:#22c55e;height:100%;border-radius:4px;transition:width .4s}
+.wrow{background:#0c0c0c;border:1px solid #1e1e1e;border-radius:14px;padding:14px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.wrow.done{opacity:.5;background:rgba(34,197,94,.04);border-color:rgba(34,197,94,.2)}
+.chk{width:22px;height:22px;border-radius:50%;border:2px solid #333;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#000}
+.chk.on{background:#22c55e;border-color:#22c55e}
+.expbtn{width:100%;background:none;border:none;color:#e0e0e0;padding:14px;display:flex;justify-content:space-between;align-items:center;text-align:left;cursor:pointer}
+.run-row{background:#0c0c0c;border:1px solid #1e1e1e;border-left:2px solid #22c55e;border-radius:14px;padding:14px;margin-bottom:8px}
+.food-row{background:#0c0c0c;border:1px solid #1e1e1e;border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.gear-row{display:flex;gap:10px;align-items:center;margin-bottom:10px;cursor:pointer;padding:2px 0}
+.gchk{width:20px;height:20px;border-radius:5px;flex-shrink:0;border:2px solid #333;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#000}
+.gchk.on{background:#22c55e;border-color:#22c55e}
+.zone-row{border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;background:#111;border-left:3px solid var(--zc,#22c55e)}
+.split-cell{background:#111;border:1px solid #1e1e1e;border-radius:10px;padding:9px 4px;text-align:center}
+.split-cell.fin{background:rgba(34,197,94,.08);border-color:#22c55e}
+.hero{background:linear-gradient(135deg,#050505 0%,#0a1a0a 60%,#0d1f0d 100%);border:1px solid #15803d;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(34,197,94,.12);pointer-events:none}
+.snap{background:#111;border-radius:12px;padding:12px;text-align:center;border:1px solid #1e1e1e}
+.result{background:#0c0c0c;border:1px solid #15803d;border-radius:16px;padding:16px;margin-bottom:14px;text-align:center;box-shadow:0 0 28px rgba(34,197,94,.07)}
+.hype{background:#0c0c0c;border:1px solid #eab308;border-radius:18px;padding:20px;margin-top:14px;text-align:center}
+#toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#22c55e;color:#000;padding:10px 22px;border-radius:30px;font-weight:900;font-size:13px;z-index:9999;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.show{opacity:1}
+.hdr{background:#050505;padding:18px 18px 0;border-bottom:1px solid #1a1a1a;position:sticky;top:0;z-index:100}
+.toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pill{background:#0c0c0c;border:1px solid #22c55e;border-radius:14px;padding:8px 14px;text-align:center;box-shadow:0 0 16px rgba(34,197,94,.1)}
+.tabnav{display:flex;overflow-x:auto;scrollbar-width:none}
+.tnb{flex:1;background:none;border:none;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tnb.on{border-bottom-color:#22c55e}
+.tnb span:first-child{font-size:15px}
+.tnb span:last-child{font-size:8px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.botnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#050505;border-top:1px solid #1a1a1a;display:flex;z-index:200}
+.bnb{flex:1;background:none;border:none;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.bnb span:first-child{font-size:16px}
+.bnb span:last-child{font-size:8px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:inherit}
 </style>
 </head>
 <body>
 
 <div id="toast"></div>
 
-<!-- HEADER -->
-<div id="header" style="background:#050505;padding:20px 18px 0;border-bottom:1px solid #1a1a1a;position:sticky;top:0;z-index:100">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+<div class="hdr">
+  <div class="toprow">
     <div>
-      <div class="label green" style="margin-bottom:4px">Jersey City Half · April 19</div>
+      <div class="lbl g" style="margin-bottom:4px">Jersey City Half · April 19</div>
       <div style="font-size:21px;font-weight:900;color:#f5f5f5">Hey, Jodi! 🏃‍♀️</div>
     </div>
-    <div style="background:#0c0c0c;border:1px solid #22c55e;border-radius:14px;padding:8px 14px;text-align:center;box-shadow:0 0 18px rgba(34,197,94,0.12)">
-      <div id="countdown" style="font-size:26px;font-weight:900;line-height:1;color:#22c55e">—</div>
-      <div style="font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#555">Days Left</div>
+    <div class="pill">
+      <div id="cntdown" style="font-size:26px;font-weight:900;line-height:1;color:#22c55e">—</div>
+      <div style="font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#444;margin-top:2px">Days Left</div>
     </div>
   </div>
-  <div style="display:flex;overflow-x:auto" id="nav-tabs">
-    <button class="nav-btn" onclick="showTab('home')" id="tab-home"><span class="nav-icon">⬡</span><span class="nav-label">Home</span></button>
-    <button class="nav-btn" onclick="showTab('pace')" id="tab-pace"><span class="nav-icon">◎</span><span class="nav-label">Pace</span></button>
-    <button class="nav-btn" onclick="showTab('plan')" id="tab-plan"><span class="nav-icon">▤</span><span class="nav-label">Plan</span></button>
-    <button class="nav-btn" onclick="showTab('log')" id="tab-log"><span class="nav-icon">+</span><span class="nav-label">Log</span></button>
-    <button class="nav-btn" onclick="showTab('fuel')" id="tab-fuel"><span class="nav-icon">◈</span><span class="nav-label">Fuel</span></button>
-    <button class="nav-btn" onclick="showTab('raceday')" id="tab-raceday"><span class="nav-icon">⚑</span><span class="nav-label">Race Day</span></button>
-  </div>
+  <div class="tabnav" id="tabnav"></div>
 </div>
 
-<!-- CONTENT PANES -->
-<div id="pane-home" class="tab-content"></div>
-<div id="pane-pace" class="tab-content" style="display:none"></div>
-<div id="pane-plan" class="tab-content" style="display:none"></div>
-<div id="pane-log"  class="tab-content" style="display:none"></div>
-<div id="pane-fuel" class="tab-content" style="display:none"></div>
-<div id="pane-raceday" class="tab-content" style="display:none"></div>
+<div id="pane-home" class="pane active"></div>
+<div id="pane-pace" class="pane"></div>
+<div id="pane-plan" class="pane"></div>
+<div id="pane-log"  class="pane"></div>
+<div id="pane-fuel" class="pane"></div>
+<div id="pane-race" class="pane"></div>
 
-<!-- BOTTOM NAV -->
-<div style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#050505;border-top:1px solid #1a1a1a;display:flex;z-index:200">
-  <button class="nav-btn" onclick="showTab('home')"><span class="nav-icon muted" id="bn-home">⬡</span><span class="nav-label muted" id="bl-home">Home</span></button>
-  <button class="nav-btn" onclick="showTab('pace')"><span class="nav-icon muted" id="bn-pace">◎</span><span class="nav-label muted" id="bl-pace">Pace</span></button>
-  <button class="nav-btn" onclick="showTab('plan')"><span class="nav-icon muted" id="bn-plan">▤</span><span class="nav-label muted" id="bl-plan">Plan</span></button>
-  <button class="nav-btn" onclick="showTab('log')"><span class="nav-icon muted" id="bn-log">+</span><span class="nav-label muted" id="bl-log">Log</span></button>
-  <button class="nav-btn" onclick="showTab('fuel')"><span class="nav-icon muted" id="bn-fuel">◈</span><span class="nav-label muted" id="bl-fuel">Fuel</span></button>
-  <button class="nav-btn" onclick="showTab('raceday')"><span class="nav-icon muted" id="bn-raceday">⚑</span><span class="nav-label muted" id="bl-raceday">Race Day</span></button>
-</div>
+<div class="botnav" id="botnav"></div>
 
 <script>
-// ── Constants ────────────────────────────────────────────
-const RACE_DATE = new Date("2026-04-19T07:00:00");
-const HM = 13.1089;
-const GREEN="#22c55e", YELLOW="#eab308", WHITE="#f5f5f5", LABEL="#6b6b6b", MUTED="#3f3f3f";
-
-// ── State (localStorage backed) ─────────────────────────
-let state = {
-  runs: [],
-  foods: [],
-  done: {},
-  goalPace: "",
-  goalFinish: "",
-  activeWeek: 0,
-  paceMode: "goal",
-  recentPace: "",
-  recentDist: "6",
-  splitDist: "Half",
-  splitPace: "",
-};
-
-function loadState(){
-  try{ const s=localStorage.getItem("jodiRuns"); if(s) state=JSON.parse(s); }catch(e){}
-}
-function saveState(){ try{ localStorage.setItem("jodiRuns",JSON.stringify(state)); }catch(e){} }
-
-// ── Pace math ─────────────────────────────────────────────
-function parsePace(str){
-  if(!str) return null;
-  const p=str.trim().split(":");
-  if(p.length===2&&!isNaN(p[0])&&!isNaN(p[1])) return +p[0]+ +p[1]/60;
-  if(p.length===1&&!isNaN(p[0])) return +p[0];
-  return null;
-}
-function parseFinish(str){
-  if(!str) return null;
-  const p=str.trim().split(":");
-  if(p.length===3) return +p[0]*60+ +p[1]+ +p[2]/60;
-  if(p.length===2) return +p[0]+ +p[1]/60;
-  return null;
-}
-function fmtPace(d){
-  if(!d||isNaN(d)||d<=0) return "—";
-  const m=Math.floor(d), s=Math.round((d-m)*60);
-  return `${m}:${String(s).padStart(2,"0")}`;
-}
-function fmtFinish(mins){
-  if(!mins||isNaN(mins)||mins<=0) return "—";
-  const h=Math.floor(mins/60), m=Math.floor(mins%60), s=Math.round((mins%1)*60);
-  return h>0?`${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`:`${m}:${String(s).padStart(2,"0")}`;
-}
-function p2f(p){ return p?p*HM:null; }
-function f2p(f){ return f?f/HM:null; }
-function riegel(pace,dist){ return (!pace||!dist)?null:(pace*60*dist*Math.pow(HM/dist,1.06))/60; }
-function zones(p){
-  if(!p) return null;
-  return {
-    "Recovery":      {lo:p*1.40,hi:p*1.55,color:"#555566"},
-    "Easy / Zone 2": {lo:p*1.20,hi:p*1.35,color:GREEN},
-    "Long Run":      {lo:p*1.10,hi:p*1.20,color:"#16a34a"},
-    "Tempo":         {lo:p*0.95,hi:p*1.02,color:YELLOW},
-    "Race Pace":     {lo:p*0.98,hi:p*1.02,color:WHITE},
-    "Intervals":     {lo:p*0.87,hi:p*0.93,color:"#4ade80"},
-  };
-}
-function activePace(){
-  const gp=parsePace(state.goalPace);
-  if(gp) return gp;
-  const gf=parseFinish(state.goalFinish);
-  return gf?f2p(gf):null;
-}
-function activeFinish(){ const ap=activePace(); return ap?p2f(ap):null; }
-function getDaysLeft(){ return Math.max(0,Math.ceil((RACE_DATE-new Date())/86400000)); }
-function totalMiles(){ return state.runs.reduce((s,r)=>s+(+r.distance||0),0); }
-
-// ── Data ─────────────────────────────────────────────────
-const PLAN=[
-  {week:1,label:"Week 1 — Foundation",days:[
-    {day:"Mon",type:"Easy Run",dist:"4 mi",zone:"Easy / Zone 2",notes:"Zone 2, fully conversational"},
-    {day:"Tue",type:"Cross Train",dist:"30 min",zone:null,notes:"Cycling or swimming — low impact"},
-    {day:"Wed",type:"Tempo",dist:"5 mi",zone:"Tempo",notes:"1mi warm-up · 2mi tempo · 2mi cool-down"},
-    {day:"Thu",type:"Rest",dist:"—",zone:null,notes:"Stretch, foam roll, sleep well"},
-    {day:"Fri",type:"Easy Run",dist:"3 mi",zone:"Easy / Zone 2",notes:"Shake out the legs, stay loose"},
-    {day:"Sat",type:"Long Run",dist:"8 mi",zone:"Long Run",notes:"Easy pace — practice fueling every 45 min"},
-    {day:"Sun",type:"Rest / Yoga",dist:"—",zone:null,notes:"Full rest or gentle yoga"},
+// ── DATA ──────────────────────────────────────────────────────────
+var RACE = new Date("2026-04-19T07:00:00");
+var HM   = 13.1089;
+var TABS = [
+  {id:"home", icon:"⬡", label:"Home"},
+  {id:"pace", icon:"◎", label:"Pace"},
+  {id:"plan", icon:"▤", label:"Plan"},
+  {id:"log",  icon:"+", label:"Log"},
+  {id:"fuel", icon:"◈", label:"Fuel"},
+  {id:"race", icon:"⚑", label:"Race Day"},
+];
+var PLAN = [
+  {wk:1,label:"Week 1 — Foundation",days:[
+    {d:"Mon",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Zone 2, fully conversational pace"},
+    {d:"Tue",t:"Cross Train",mi:"30 min",z:null,n:"Cycling or swimming — low impact"},
+    {d:"Wed",t:"Tempo",mi:"5 mi",z:"Tempo",n:"1mi warm-up · 2mi tempo · 2mi cool-down"},
+    {d:"Thu",t:"Rest",mi:"—",z:null,n:"Stretch, foam roll, sleep well"},
+    {d:"Fri",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Shake out the legs, stay loose"},
+    {d:"Sat",t:"Long Run",mi:"8 mi",z:"Long Run",n:"Easy pace — practice fueling every 45 min"},
+    {d:"Sun",t:"Rest / Yoga",mi:"—",z:null,n:"Full rest or gentle yoga"},
   ]},
-  {week:2,label:"Week 2 — Build",days:[
-    {day:"Mon",type:"Easy Run",dist:"4 mi",zone:"Easy / Zone 2",notes:"Zone 2, keep heart rate low"},
-    {day:"Tue",type:"Strides",dist:"4 mi",zone:"Easy / Zone 2",notes:"End run with 6×20-sec strides"},
-    {day:"Wed",type:"Tempo",dist:"6 mi",zone:"Tempo",notes:"Miles 2–4 at goal half marathon pace"},
-    {day:"Thu",type:"Rest",dist:"—",zone:null,notes:"Rest — trust the process"},
-    {day:"Fri",type:"Easy Run",dist:"3 mi",zone:"Easy / Zone 2",notes:"Easy shakeout, nothing hard"},
-    {day:"Sat",type:"Long Run",dist:"9 mi",zone:"Long Run",notes:"Negative split — finish faster than you start"},
-    {day:"Sun",type:"Rest",dist:"—",zone:null,notes:"Foam roll + hydrate aggressively"},
+  {wk:2,label:"Week 2 — Build",days:[
+    {d:"Mon",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Zone 2, keep heart rate low"},
+    {d:"Tue",t:"Strides",mi:"4 mi",z:"Easy / Zone 2",n:"End run with 6×20-sec strides"},
+    {d:"Wed",t:"Tempo",mi:"6 mi",z:"Tempo",n:"Miles 2–4 at goal half marathon pace"},
+    {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest — trust the process"},
+    {d:"Fri",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Easy shakeout, nothing hard"},
+    {d:"Sat",t:"Long Run",mi:"9 mi",z:"Long Run",n:"Negative split — finish faster than you start"},
+    {d:"Sun",t:"Rest",mi:"—",z:null,n:"Foam roll + hydrate aggressively"},
   ]},
-  {week:3,label:"Week 3 — Push",days:[
-    {day:"Mon",type:"Easy Run",dist:"5 mi",zone:"Easy / Zone 2",notes:"Comfortable and controlled"},
-    {day:"Tue",type:"Intervals",dist:"5 mi",zone:"Intervals",notes:"4×1mi at 5K–10K effort with 90s rest"},
-    {day:"Wed",type:"Easy Run",dist:"4 mi",zone:"Easy / Zone 2",notes:"Recovery run after intervals"},
-    {day:"Thu",type:"Rest",dist:"—",zone:null,notes:"Rest or light walk"},
-    {day:"Fri",type:"Race Pace",dist:"4 mi",zone:"Race Pace",notes:"Middle 2mi at goal race pace"},
-    {day:"Sat",type:"Long Run",dist:"10 mi",zone:"Long Run",notes:"Biggest run — stay easy, fuel well"},
-    {day:"Sun",type:"Rest",dist:"—",zone:null,notes:"Full recovery — celebrate the long run!"},
+  {wk:3,label:"Week 3 — Push",days:[
+    {d:"Mon",t:"Easy Run",mi:"5 mi",z:"Easy / Zone 2",n:"Comfortable and controlled"},
+    {d:"Tue",t:"Intervals",mi:"5 mi",z:"Intervals",n:"4×1mi at 5K–10K effort with 90s rest"},
+    {d:"Wed",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Recovery run after intervals"},
+    {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest or light walk"},
+    {d:"Fri",t:"Race Pace",mi:"4 mi",z:"Race Pace",n:"Middle 2mi at goal race pace"},
+    {d:"Sat",t:"Long Run",mi:"10 mi",z:"Long Run",n:"Biggest run — stay easy, fuel well"},
+    {d:"Sun",t:"Rest",mi:"—",z:null,n:"Full recovery — celebrate the long run!"},
   ]},
-  {week:4,label:"Week 4 — Recovery",days:[
-    {day:"Mon",type:"Easy Run",dist:"4 mi",zone:"Easy / Zone 2",notes:"Pull back — let the body absorb training"},
-    {day:"Tue",type:"Cross Train",dist:"30 min",zone:null,notes:"Swim or bike, low effort"},
-    {day:"Wed",type:"Easy Run",dist:"4 mi",zone:"Easy / Zone 2",notes:"Conversational pace only"},
-    {day:"Thu",type:"Rest",dist:"—",zone:null,notes:"Rest day — your secret weapon"},
-    {day:"Fri",type:"Easy Run",dist:"3 mi",zone:"Easy / Zone 2",notes:"Keep legs fresh"},
-    {day:"Sat",type:"Long Run",dist:"8 mi",zone:"Long Run",notes:"Dial back from week 3, stay easy"},
-    {day:"Sun",type:"Rest",dist:"—",zone:null,notes:"Foam roll, stretch, sleep 8+ hrs"},
+  {wk:4,label:"Week 4 — Recovery",days:[
+    {d:"Mon",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Pull back — let the body absorb training"},
+    {d:"Tue",t:"Cross Train",mi:"30 min",z:null,n:"Swim or bike, low effort"},
+    {d:"Wed",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Conversational pace only"},
+    {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest day — your secret weapon"},
+    {d:"Fri",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Keep legs fresh"},
+    {d:"Sat",t:"Long Run",mi:"8 mi",z:"Long Run",n:"Dial back from week 3, stay easy"},
+    {d:"Sun",t:"Rest",mi:"—",z:null,n:"Foam roll, stretch, sleep 8+ hrs"},
   ]},
-  {week:5,label:"Week 5 — Peak",days:[
-    {day:"Mon",type:"Easy Run",dist:"5 mi",zone:"Easy / Zone 2",notes:"Feeling stronger now — stay easy"},
-    {day:"Tue",type:"Tempo",dist:"7 mi",zone:"Tempo",notes:"2mi warm-up · 3mi @ HM pace · 2mi cool-down"},
-    {day:"Wed",type:"Easy Run",dist:"4 mi",zone:"Easy / Zone 2",notes:"Easy recovery run"},
-    {day:"Thu",type:"Rest",dist:"—",zone:null,notes:"Full rest — you earned it"},
-    {day:"Fri",type:"Strides",dist:"4 mi",zone:"Easy / Zone 2",notes:"8×20-sec strides — feel sharp and fast"},
-    {day:"Sat",type:"Long Run",dist:"11 mi",zone:"Long Run",notes:"Final peak long run — last 2mi at race pace"},
-    {day:"Sun",type:"Rest",dist:"—",zone:null,notes:"Recovery Sunday — proud moment!"},
+  {wk:5,label:"Week 5 — Peak",days:[
+    {d:"Mon",t:"Easy Run",mi:"5 mi",z:"Easy / Zone 2",n:"Feeling stronger now — stay easy"},
+    {d:"Tue",t:"Tempo",mi:"7 mi",z:"Tempo",n:"2mi warm-up · 3mi at HM pace · 2mi cool-down"},
+    {d:"Wed",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Easy recovery run"},
+    {d:"Thu",t:"Rest",mi:"—",z:null,n:"Full rest — you earned it"},
+    {d:"Fri",t:"Strides",mi:"4 mi",z:"Easy / Zone 2",n:"8×20-sec strides — feel sharp and fast"},
+    {d:"Sat",t:"Long Run",mi:"11 mi",z:"Long Run",n:"Final peak long run — last 2mi at race pace"},
+    {d:"Sun",t:"Rest",mi:"—",z:null,n:"Recovery Sunday — proud moment!"},
   ]},
-  {week:6,label:"Week 6 — Taper",days:[
-    {day:"Mon",type:"Easy Run",dist:"4 mi",zone:"Easy / Zone 2",notes:"Taper starts — reduce volume, keep intensity"},
-    {day:"Tue",type:"Race Pace",dist:"5 mi",zone:"Race Pace",notes:"3mi at race pace in the middle"},
-    {day:"Wed",type:"Easy Run",dist:"3 mi",zone:"Easy / Zone 2",notes:"Very easy — trust your fitness"},
-    {day:"Thu",type:"Rest",dist:"—",zone:null,notes:"Rest — don't panic, this is intentional!"},
-    {day:"Fri",type:"Easy Run",dist:"3 mi",zone:"Easy / Zone 2",notes:"Light strides at end"},
-    {day:"Sat",type:"Long Run",dist:"8 mi",zone:"Long Run",notes:"Easy long run — do NOT race it"},
-    {day:"Sun",type:"Rest",dist:"—",zone:null,notes:"Deep stretch session"},
+  {wk:6,label:"Week 6 — Taper",days:[
+    {d:"Mon",t:"Easy Run",mi:"4 mi",z:"Easy / Zone 2",n:"Taper starts — reduce volume, keep intensity"},
+    {d:"Tue",t:"Race Pace",mi:"5 mi",z:"Race Pace",n:"3mi at race pace in the middle"},
+    {d:"Wed",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Very easy — trust your fitness"},
+    {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest — don't panic, this is intentional!"},
+    {d:"Fri",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Light strides at end"},
+    {d:"Sat",t:"Long Run",mi:"8 mi",z:"Long Run",n:"Easy long run — do NOT race it"},
+    {d:"Sun",t:"Rest",mi:"—",z:null,n:"Deep stretch session"},
   ]},
-  {week:7,label:"Week 7 — Race Week 🏁",days:[
-    {day:"Mon",type:"Easy Run",dist:"3 mi",zone:"Easy / Zone 2",notes:"Light and breezy — legs feeling good"},
-    {day:"Tue",type:"Strides",dist:"3 mi",zone:"Easy / Zone 2",notes:"4×20-sec strides — stay sharp"},
-    {day:"Wed",type:"Easy Run",dist:"2 mi",zone:"Easy / Zone 2",notes:"Super easy — just keep the engine warm"},
-    {day:"Thu",type:"Rest",dist:"—",zone:null,notes:"Rest! Legs up the wall. Sleep early."},
-    {day:"Fri",type:"Shakeout",dist:"2 mi",zone:"Recovery",notes:"Day before race — easy 20 min jog only"},
-    {day:"Sat",type:"🏆 RACE DAY!",dist:"13.1 mi",zone:null,notes:"Jersey City Half — You've got this, Jodi! 7:00 AM"},
-    {day:"Sun",type:"Celebrate! 🎉",dist:"—",zone:null,notes:"You did it! Walk, stretch, eat everything."},
+  {wk:7,label:"Week 7 — Race Week 🏁",days:[
+    {d:"Mon",t:"Easy Run",mi:"3 mi",z:"Easy / Zone 2",n:"Light and breezy — legs feeling good"},
+    {d:"Tue",t:"Strides",mi:"3 mi",z:"Easy / Zone 2",n:"4×20-sec strides — stay sharp"},
+    {d:"Wed",t:"Easy Run",mi:"2 mi",z:"Easy / Zone 2",n:"Super easy — just keep the engine warm"},
+    {d:"Thu",t:"Rest",mi:"—",z:null,n:"Rest! Legs up the wall. Sleep early."},
+    {d:"Fri",t:"Shakeout",mi:"2 mi",z:"Easy / Zone 2",n:"Day before race — easy 20 min jog only"},
+    {d:"Sat",t:"🏆 RACE DAY!",mi:"13.1 mi",z:null,n:"Jersey City Half — You've got this, Jodi! 7:00 AM"},
+    {d:"Sun",t:"Celebrate! 🎉",mi:"—",z:null,n:"You did it! Walk, stretch, eat everything."},
   ]},
 ];
-
-const NUTRITION=[
+var NUTR = [
   {title:"Daily Foundation",icon:"🌾",tips:["Complex carbs: oats, sweet potato, brown rice, whole wheat pasta","Lean protein every meal: eggs, chicken, Greek yogurt, tofu","Healthy fats: avocado, nuts, olive oil, salmon","8–10 glasses of water daily — more on run days","Don't skip breakfast — your body needs fuel to train"]},
   {title:"Pre-Run Fuel",icon:"⚡",tips:["2–3 hrs before: oatmeal + banana + honey or toast + eggs","1 hr before: banana or toast with thin nut butter","Avoid high-fiber, high-fat foods within 1–2 hrs of running","A small coffee 30–60 min before can help performance","Practice your race-day breakfast on every long run NOW"]},
-  {title:"During Long Runs",icon:"🍬",tips:["Fuel every 45 min with gels, chews, medjool dates, or banana pieces","Target 30–60g carbs per hour on runs over 75 min","Sip water every 15–20 min — don't wait until thirsty","Practice the exact gels you'll use on race day","Jersey City has water stops — learn the course aid station locations"]},
+  {title:"During Long Runs",icon:"🍬",tips:["Fuel every 45 min with gels, chews, medjool dates, or banana pieces","Target 30–60g carbs per hour on runs over 75 min","Sip water every 15–20 min — don't wait until thirsty","Practice the exact gels you will use on race day","Jersey City has water stops — learn the course aid station locations"]},
   {title:"Recovery Nutrition",icon:"🥗",tips:["Eat a 3:1 carb-to-protein snack within 30 min of finishing","Chocolate milk is a scientifically-backed recovery drink","Anti-inflammatory foods: blueberries, tart cherry, turmeric, ginger","Replenish electrolytes — coconut water or sports drink","Don't skip dinner after long runs — muscles rebuild overnight"]},
   {title:"Race Week Carb Load",icon:"🍝",tips:["3–4 days out: increase carbs to 60–70% of your diet","Pasta, rice, bread, potatoes — simple and familiar only","Reduce fiber and fat slightly — minimize GI surprises","Stay well-hydrated but don't flood your system","NEVER try a new food race week — stick to what your gut knows"]},
 ];
-
-const RACE_DAY=[
+var RDAY = [
   {time:"Night Before",icon:"🌙",tips:["Lay out every piece of gear — bib, shoes, socks, GPS watch, headphones","Pasta or rice dinner — familiar and simple","Charge everything: watch, earbuds, phone","Set two alarms. Be in bed by 9:30 PM."]},
-  {time:"Race Morning",icon:"☀️",tips:["Wake up 3 hrs before your wave start","Eat your tried-and-tested pre-race breakfast","Light 5-min jog + dynamic stretches (leg swings, hip circles, high knees)","Arrive at Newport Pkwy & Washington Blvd EARLY — bag check closes 6:27 AM","Budget extra time for porta-potty lines"]},
+  {time:"Race Morning",icon:"☀️",tips:["Wake up 3 hrs before your wave start","Eat your tried-and-tested pre-race breakfast","Light 5-min jog + dynamic stretches (leg swings, hip circles, high knees)","Arrive at Newport Pkwy and Washington Blvd EARLY — bag check closes 6:27 AM","Budget extra time for porta-potty lines"]},
   {time:"Course Strategy",icon:"🗺️",tips:["Flat and fast — one of the flattest half courses in the US","JC waterfront, Powerhouse Art District, Liberty State Park","Views of the Statue of Liberty and Ellis Island — soak it in!","A couple small overpasses — stay steady, don't surge","Crowded start for first 2–4 miles — be patient, don't weave"]},
   {time:"Pacing Strategy",icon:"⏱️",tips:["Miles 1–3: Run 10–15 sec/mile slower than goal — crowd will tempt you","Miles 4–9: Settle into your goal race pace","Miles 10–11: Check in — if feeling good, start picking it up","Miles 12–13.1: Empty the tank! Leave nothing on the course","Goal: negative split — second half slightly faster than first"]},
-  {time:"Carry With You",icon:"🎽",tips:["2 gels or chews: take one at mile 4, one at mile 8","Body Glide on thighs, underarms — do not skip this","GPS watch for pacing — don't rely on feel alone","Write your name on bib or shirt — crowd cheers for names!"]},
+  {time:"Carry With You",icon:"🎽",tips:["2 gels or chews: take one at mile 4, one at mile 8","Body Glide on thighs and underarms — do not skip this","GPS watch for pacing — don't rely on feel alone","Write your name on bib or shirt — crowd cheers for names!"]},
   {time:"Mental Game",icon:"🧠",tips:["Break into thirds: easy (1–4), race (5–9), everything (10–13)","When it hurts around mile 9–10, remember: the training is banked","Use crowd energy in the local neighborhoods","Pick a mantra before race day and repeat it when things get tough","Smile at the camera — it relaxes your face and body!"]},
 ];
+var GEAR = ["Racing shoes + socks (worn-in!)","Running outfit (pre-worn, not new!)","Bib number","GPS watch (charged)","Gels or chews (x2)","Body Glide / anti-chafe","Headphones (if using)","Phone + ID","Post-race snack","Change of clothes"];
+var DISTS = [{l:"5K",m:3.107},{l:"4 mi",m:4},{l:"5 mi",m:5},{l:"10K",m:6.214},{l:"8 mi",m:8},{l:"10 mi",m:10},{l:"Half",m:13.1089},{l:"Marathon",m:26.218}];
+var RUN_TYPES = ["Easy Run","Long Run","Tempo Run","Race Pace","Intervals","Strides","Shakeout","Cross Train","Rest"];
+var FEEL = ["💀 Rough","😫 Hard","😐 OK","😊 Good","🔥 Crushed It"];
+var MEALS = ["Breakfast","Pre-Run","Lunch","Post-Run","Dinner","Snack"];
+var ZONE_COLORS = {"Recovery":"#555","Easy / Zone 2":"#22c55e","Long Run":"#16a34a","Tempo":"#eab308","Race Pace":"#f5f5f5","Intervals":"#4ade80"};
 
-const DISTS=[{l:"5K",m:3.107},{l:"4 mi",m:4},{l:"5 mi",m:5},{l:"10K",m:6.214},{l:"8 mi",m:8},{l:"10 mi",m:10},{l:"Half",m:13.1089},{l:"Marathon",m:26.218}];
-const GEAR=["Racing shoes + socks (worn-in!)","Running outfit (pre-worn, not new!)","Bib number","GPS watch (charged)","Gels or chews (×2)","Body Glide / anti-chafe","Headphones (if using)","Phone + ID","Post-race snack","Change of clothes"];
-const RUN_TYPES=["Easy Run","Long Run","Tempo Run","Race Pace","Intervals","Strides","Shakeout","Cross Train","Rest"];
-const FEEL=["💀 Rough","😫 Hard","😐 OK","😊 Good","🔥 Crushed It"];
-const MEALS=["Breakfast","Pre-Run","Lunch","Post-Run","Dinner","Snack"];
+// ── STATE ─────────────────────────────────────────────────────────
+var S = {
+  tab:"home", week:0,
+  goalPace:"", goalFinish:"",
+  paceMode:"goal",
+  recentPace:"", recentDist:"6", customDist:"",
+  splitDist:"Half", splitPace:"",
+  nutExp:-1, raceExp:-1,
+  runs:[], foods:[], done:{},
+  runForm:{date:today(),type:"Easy Run",dist:"",dur:"",pace:"",feel:3,notes:""},
+  foodForm:{meal:"Breakfast",item:"",cal:""},
+};
+function loadS(){ try{ var x=localStorage.getItem("jodiS"); if(x){ var p=JSON.parse(x); ["runs","foods","done","goalPace","goalFinish","week"].forEach(function(k){ if(p[k]!==undefined) S[k]=p[k]; }); } }catch(e){} }
+function saveS(){ try{ localStorage.setItem("jodiS",JSON.stringify({runs:S.runs,foods:S.foods,done:S.done,goalPace:S.goalPace,goalFinish:S.goalFinish,week:S.week})); }catch(e){} }
 
-// ── Toast ─────────────────────────────────────────────────
+function today(){ return new Date().toISOString().split("T")[0]; }
+function daysLeft(){ return Math.max(0,Math.ceil((RACE-new Date())/86400000)); }
+function totalMi(){ return S.runs.reduce(function(a,r){ return a+(parseFloat(r.dist)||0); },0); }
+
+// ── MATH ──────────────────────────────────────────────────────────
+function parsePace(s){
+  if(!s) return null;
+  var p=s.trim().split(":");
+  if(p.length===2&&!isNaN(p[0])&&!isNaN(p[1])) return +p[0]+(+p[1]/60);
+  return null;
+}
+function parseFinish(s){
+  if(!s) return null;
+  var p=s.trim().split(":");
+  if(p.length===3) return (+p[0]*60)+(+p[1])+(+p[2]/60);
+  if(p.length===2) return (+p[0])+(+p[1]/60);
+  return null;
+}
+function fmtP(d){
+  if(!d||isNaN(d)||d<=0) return "—";
+  var m=Math.floor(d), s=Math.round((d-m)*60);
+  if(s===60){m++;s=0;}
+  return m+":"+(s<10?"0":"")+s;
+}
+function fmtF(mins){
+  if(!mins||isNaN(mins)||mins<=0) return "—";
+  var h=Math.floor(mins/60), m=Math.floor(mins%60), s=Math.round((mins*60)%60);
+  if(s===60){m++;s=0;} if(m===60){h++;m=0;}
+  return h>0? h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s : m+":"+(s<10?"0":"")+s;
+}
+function actP(){
+  var gp=parsePace(S.goalPace); if(gp) return gp;
+  var gf=parseFinish(S.goalFinish); return gf?gf/HM:null;
+}
+function actF(){ var p=actP(); return p?p*HM:null; }
+function riegel(pace,dist){ return (!pace||!dist||dist<=0)?null:(pace*60*dist*Math.pow(HM/dist,1.06))/60; }
+function zones(p){
+  if(!p) return null;
+  return [
+    {name:"Recovery",      lo:p*1.40, hi:p*1.55, color:"#555"},
+    {name:"Easy / Zone 2", lo:p*1.20, hi:p*1.35, color:"#22c55e"},
+    {name:"Long Run",      lo:p*1.10, hi:p*1.20, color:"#16a34a"},
+    {name:"Tempo",         lo:p*0.95, hi:p*1.02, color:"#eab308"},
+    {name:"Race Pace",     lo:p*0.98, hi:p*1.02, color:"#f5f5f5"},
+    {name:"Intervals",     lo:p*0.87, hi:p*0.93, color:"#4ade80"},
+  ];
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────
 function toast(msg){
-  const t=document.getElementById("toast");
-  t.textContent=msg; t.classList.add("show");
-  setTimeout(()=>t.classList.remove("show"),2200);
+  var t=document.getElementById("toast");
+  t.textContent=msg; t.className="show";
+  setTimeout(function(){ t.className=""; },2200);
 }
 
-// ── Tab switching ─────────────────────────────────────────
-let currentTab="home";
-function showTab(id){
-  ["home","pace","plan","log","fuel","raceday"].forEach(t=>{
-    document.getElementById("pane-"+t).style.display=t===id?"block":"none";
-    const active=t===id;
-    document.getElementById("bn-"+t).style.color=active?GREEN:MUTED;
-    document.getElementById("bl-"+t).style.color=active?GREEN:MUTED;
-    const th=document.getElementById("tab-"+t);
-    if(th){
-      th.querySelectorAll(".nav-icon,.nav-label").forEach(el=>el.style.color=active?GREEN:MUTED);
-    }
+// ── NAV ───────────────────────────────────────────────────────────
+function buildNav(){
+  var tn=document.getElementById("tabnav");
+  var bn=document.getElementById("botnav");
+  tn.innerHTML=""; bn.innerHTML="";
+  TABS.forEach(function(tab){
+    var on=S.tab===tab.id;
+    var col=on?"#22c55e":"#444";
+    // top nav
+    var b=document.createElement("button");
+    b.className="tnb"+(on?" on":"");
+    b.innerHTML='<span style="color:'+col+'">'+tab.icon+'</span><span style="color:'+col+'">'+tab.label+'</span>';
+    b.onclick=(function(id){ return function(){ go(id); }; })(tab.id);
+    tn.appendChild(b);
+    // bottom nav
+    var bb=document.createElement("button");
+    bb.className="bnb";
+    bb.style.color=col;
+    bb.innerHTML='<span>'+tab.icon+'</span><span>'+tab.label+'</span>';
+    bb.onclick=(function(id){ return function(){ go(id); }; })(tab.id);
+    bn.appendChild(bb);
   });
-  currentTab=id;
-  renderTab(id);
+}
+function go(id){
+  S.tab=id;
+  document.querySelectorAll(".pane").forEach(function(p){ p.classList.remove("active"); });
+  document.getElementById("pane-"+id).classList.add("active");
+  buildNav();
+  render(id);
 }
 
-function renderTab(id){
-  if(id==="home")    renderHome();
-  if(id==="pace")    renderPace();
-  if(id==="plan")    renderPlan();
-  if(id==="log")     renderLog();
-  if(id==="fuel")    renderFuel();
-  if(id==="raceday") renderRaceDay();
+// ── RENDER DISPATCH ───────────────────────────────────────────────
+function render(id){
+  if(id==="home") renderHome();
+  else if(id==="pace") renderPace();
+  else if(id==="plan") renderPlan();
+  else if(id==="log")  renderLog();
+  else if(id==="fuel") renderFuel();
+  else if(id==="race") renderRace();
 }
 
-// ── Helpers ───────────────────────────────────────────────
-function el(tag,attrs,inner){
-  const e=document.createElement(tag);
-  if(attrs) Object.entries(attrs).forEach(([k,v])=>{ if(k==="class") e.className=v; else if(k==="style") e.style.cssText=v; else e[k]=v; });
-  if(inner!=null) e.innerHTML=inner;
-  return e;
-}
-function inp(placeholder,val,onchange,type="text"){
-  const i=el("input",{type,placeholder});
-  i.value=val||"";
-  i.addEventListener("input",e=>onchange(e.target.value));
-  return i;
-}
-function sel(options,val,onchange){
-  const s=document.createElement("select");
-  options.forEach(o=>{ const opt=document.createElement("option"); opt.value=o; opt.textContent=o; if(o===val) opt.selected=true; s.appendChild(opt); });
-  s.addEventListener("change",e=>onchange(e.target.value));
-  return s;
-}
-
-// ── HOME ─────────────────────────────────────────────────
+// ── HOME ──────────────────────────────────────────────────────────
 function renderHome(){
-  const p=document.getElementById("pane-home"); p.innerHTML="";
-  const dl=getDaysLeft(), tm=totalMiles(), ap=activePace(), af=activeFinish();
-  const lp=state.runs.filter(r=>r.pace&&parsePace(r.pace));
-  const alp=lp.length?lp.reduce((s,r)=>s+parsePace(r.pace),0)/lp.length:null;
+  var p=document.getElementById("pane-home");
+  var dl=daysLeft(), tm=totalMi(), ap=actP(), af=actF();
+  var lp=S.runs.filter(function(r){ return r.pace&&parsePace(r.pace); });
+  var alp=lp.length? lp.reduce(function(a,r){ return a+parsePace(r.pace); },0)/lp.length :null;
 
-  // hero
-  const hero=el("div",{class:"hero"});
-  hero.innerHTML=`
-    <div class="label green" style="margin-bottom:5px">April 19, 2026 · 7:00 AM</div>
-    <div style="font-size:28px;font-weight:900;color:#f5f5f5;line-height:1.1">Jersey City</div>
-    <div style="font-size:28px;font-weight:900;color:#f5f5f5;line-height:1.1;margin-bottom:18px">Half Marathon</div>
-    <div style="display:flex;gap:20px">
-      <div><div style="font-size:24px;font-weight:900;color:${GREEN}">13.1</div><div class="label">Miles</div></div>
-      <div><div style="font-size:24px;font-weight:900;color:${GREEN}">${dl}</div><div class="label">Days Away</div></div>
-      <div><div style="font-size:24px;font-weight:900;color:${GREEN}">${tm.toFixed(1)}</div><div class="label">Logged mi</div></div>
-    </div>`;
-  p.appendChild(hero);
+  var tip="";
+  if(dl>35) tip='You are in the <strong style="color:#f5f5f5">build phase</strong> — consistency beats intensity. Keep easy days truly easy and protect your weekly long run above everything.';
+  else if(dl>21) tip='You are hitting <strong style="color:#f5f5f5">peak training</strong> — this is where fitness is made. Dial in race-day nutrition on long runs and practice your gel timing now.';
+  else if(dl>10) tip='<strong style="color:#f5f5f5">Taper time!</strong> Resist the urge to add miles. The work is banked — arrive at the start line rested, sharp, and confident.';
+  else tip='<strong style="color:#eab308">RACE WEEK! ⚡</strong> Keep legs moving, don\'t tire them. Sleep is priority #1. Lay out every piece of gear tonight. You are ready.';
 
-  // snapshot
+  var snapHtml="";
   if(ap){
-    const snap=el("div",{class:"card"});
-    snap.innerHTML=`<div class="label green" style="margin-bottom:10px">Race Snapshot</div>
-      <div class="grid2" style="margin-bottom:${alp?'10px':'0'}">
-        <div class="snap-card"><div style="font-size:20px;font-weight:900;color:${GREEN}">${fmtPace(ap)}/mi</div><div class="label" style="margin-top:4px">Goal Pace</div></div>
-        <div class="snap-card"><div style="font-size:20px;font-weight:900;color:${GREEN}">${fmtFinish(af)}</div><div class="label" style="margin-top:4px">Goal Finish</div></div>
-      </div>
-      ${alp?`<div style="background:#111;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;border:1px solid #1a1a1a"><div style="font-size:12px;color:${LABEL}">Avg from ${lp.length} logged run${lp.length>1?'s':''}</div><div style="font-size:15px;font-weight:900;color:#f5f5f5">${fmtPace(alp)}/mi</div></div>`:''}`;
-    p.appendChild(snap);
+    snapHtml='<div class="card">'
+      +'<div class="lbl g" style="margin-bottom:10px">Race Snapshot</div>'
+      +'<div class="g2" style="margin-bottom:'+(alp?'10px':'0')+'">'
+      +'<div class="snap"><div style="font-size:20px;font-weight:900;color:#22c55e">'+fmtP(ap)+'/mi</div><div class="lbl" style="margin-top:4px">Goal Pace</div></div>'
+      +'<div class="snap"><div style="font-size:20px;font-weight:900;color:#22c55e">'+fmtF(af)+'</div><div class="lbl" style="margin-top:4px">Goal Finish</div></div>'
+      +'</div>'
+      +(alp?'<div style="background:#111;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;border:1px solid #1e1e1e"><div style="font-size:12px;color:#555">Avg from '+lp.length+' logged run'+(lp.length>1?'s':'')+'</div><div style="font-size:15px;font-weight:900;color:#f5f5f5">'+fmtP(alp)+'/mi</div></div>':"")
+      +'</div>';
   }
 
-  // tip
-  const tip=el("div",{class:"card",style:"border-left:2px solid #22c55e"});
-  let tipText="";
-  if(dl>35) tipText=`You're in the <strong style="color:#f5f5f5">build phase</strong> — consistency beats intensity. Keep easy days truly easy and protect your weekly long run above everything else.`;
-  else if(dl>21) tipText=`You're hitting <strong style="color:#f5f5f5">peak training</strong> — this is where fitness is made. Dial in your race-day nutrition on long runs and practice your exact gel timing now.`;
-  else if(dl>10) tipText=`<strong style="color:#f5f5f5">Taper time!</strong> Resist the urge to add miles. The work is banked — arrive at that start line rested, sharp, and confident.`;
-  else tipText=`<strong style="color:${YELLOW}">RACE WEEK! ⚡</strong> Keep legs moving, don't tire them. Sleep is priority #1. Lay out every piece of gear tonight. You are ready.`;
-  tip.innerHTML=`<div class="label green" style="margin-bottom:8px">Today's Tip</div><p style="font-size:14px;line-height:1.7;color:#aaa">${tipText}</p>`;
-  p.appendChild(tip);
-
-  // stats
-  const stats=el("div",{style:"display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px"});
-  [["🏃‍♀️",state.runs.length,"Runs Logged"],["📅",Math.ceil(dl/7)+"w","Until Race"],["◎",tm.toFixed(0)+" mi","Total Miles"],["🥗",state.foods.length,"Meals Logged"]].forEach(([icon,val,lbl])=>{
-    stats.innerHTML+=`<div class="card" style="text-align:center;margin-bottom:0"><div style="font-size:20px;color:${GREEN}">${icon}</div><div style="font-size:22px;font-weight:900;margin-top:4px;color:#f5f5f5">${val}</div><div class="label" style="margin-top:2px">${lbl}</div></div>`;
-  });
-  p.appendChild(stats);
-
-  // course
-  const course=el("div",{class:"card"});
-  course.innerHTML=`<div class="label green" style="margin-bottom:12px">Know Your Course</div>
-    ${[["Newport Green Start","Flat, fast start through downtown Jersey City"],["Waterfront Miles","JC waterfront & Powerhouse Art District"],["Liberty State Park","Miles ~5–8: views of Statue of Liberty & Ellis Island"],["Local Neighborhoods","Bergen & Greenville — great crowd support!"],["Newport Finish","Back to Newport Green — one of the flattest finishes in the US"]].map(([t,d])=>`<div style="display:flex;gap:12px;margin-bottom:12px"><span style="color:${GREEN};font-size:10px;margin-top:3px;flex-shrink:0">▶</span><div><div style="font-size:13px;font-weight:800;color:#f5f5f5">${t}</div><div style="font-size:12px;color:${LABEL};margin-top:2px">${d}</div></div></div>`).join("")}`;
-  p.appendChild(course);
+  p.innerHTML=
+    '<div class="hero">'
+    +'<div class="lbl g" style="margin-bottom:5px">April 19, 2026 · 7:00 AM</div>'
+    +'<div style="font-size:28px;font-weight:900;color:#f5f5f5;line-height:1.1">Jersey City</div>'
+    +'<div style="font-size:28px;font-weight:900;color:#f5f5f5;line-height:1.1;margin-bottom:18px">Half Marathon</div>'
+    +'<div style="display:flex;gap:22px">'
+    +'<div><div style="font-size:24px;font-weight:900;color:#22c55e">13.1</div><div class="lbl">Miles</div></div>'
+    +'<div><div style="font-size:24px;font-weight:900;color:#22c55e">'+dl+'</div><div class="lbl">Days Away</div></div>'
+    +'<div><div style="font-size:24px;font-weight:900;color:#22c55e">'+tm.toFixed(1)+'</div><div class="lbl">Logged mi</div></div>'
+    +'</div></div>'
+    +snapHtml
+    +'<div class="card" style="border-left:2px solid #22c55e">'
+    +'<div class="lbl g" style="margin-bottom:8px">Today\'s Tip</div>'
+    +'<p style="font-size:14px;line-height:1.7;color:#999">'+tip+'</p>'
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">'
+    +'<div class="card" style="text-align:center;margin-bottom:0"><div style="font-size:20px">🏃‍♀️</div><div style="font-size:22px;font-weight:900;color:#f5f5f5;margin-top:4px">'+S.runs.length+'</div><div class="lbl" style="margin-top:2px">Runs Logged</div></div>'
+    +'<div class="card" style="text-align:center;margin-bottom:0"><div style="font-size:20px">📅</div><div style="font-size:22px;font-weight:900;color:#f5f5f5;margin-top:4px">'+Math.ceil(dl/7)+'w</div><div class="lbl" style="margin-top:2px">Until Race</div></div>'
+    +'<div class="card" style="text-align:center;margin-bottom:0"><div style="font-size:20px">◎</div><div style="font-size:22px;font-weight:900;color:#f5f5f5;margin-top:4px">'+tm.toFixed(0)+' mi</div><div class="lbl" style="margin-top:2px">Total Miles</div></div>'
+    +'<div class="card" style="text-align:center;margin-bottom:0"><div style="font-size:20px">🥗</div><div style="font-size:22px;font-weight:900;color:#f5f5f5;margin-top:4px">'+S.foods.length+'</div><div class="lbl" style="margin-top:2px">Meals Logged</div></div>'
+    +'</div>'
+    +'<div class="card">'
+    +'<div class="lbl g" style="margin-bottom:12px">Know Your Course</div>'
+    +[["Newport Green Start","Flat, fast start through downtown Jersey City"],
+      ["Waterfront Miles","JC waterfront and Powerhouse Art District"],
+      ["Liberty State Park","Miles 5–8: views of Statue of Liberty and Ellis Island"],
+      ["Local Neighborhoods","Bergen and Greenville — great crowd support!"],
+      ["Newport Finish","Back to Newport Green — one of the flattest finishes in the US"]
+    ].map(function(x){ return '<div style="display:flex;gap:12px;margin-bottom:10px"><span style="color:#22c55e;font-size:10px;margin-top:3px;flex-shrink:0">▶</span><div><div style="font-size:13px;font-weight:800;color:#f5f5f5">'+x[0]+'</div><div style="font-size:12px;color:#555;margin-top:2px">'+x[1]+'</div></div></div>'; }).join("")
+    +'</div>';
 }
 
-// ── PACE ─────────────────────────────────────────────────
+// ── PACE ──────────────────────────────────────────────────────────
 function renderPace(){
-  const p=document.getElementById("pane-pace"); p.innerHTML="";
-  p.innerHTML+=`<div class="label green" style="margin-bottom:4px">Pace Calculator</div><p style="font-size:12px;color:${LABEL};margin-bottom:16px;line-height:1.6">Grab your numbers from Nike Run Club, Apple Health, or Oura and enter them below.</p>`;
+  var p=document.getElementById("pane-pace");
+  p.innerHTML='<div class="lbl g" style="margin-bottom:4px">Pace Calculator</div>'
+    +'<p style="font-size:12px;color:#555;margin-bottom:16px;line-height:1.6">Enter your numbers from Nike Run Club, Apple Health, or Oura.</p>'
+    +'<div class="chips">'
+    +[["goal","Goal Pace"],["predict","Predict Finish"],["splits","Race Splits"]].map(function(m){
+      return '<button class="chip'+(S.paceMode===m[0]?" on":"")+'" onclick="S.paceMode=\''+m[0]+'\';renderPace()">'+m[1]+'</button>';
+    }).join("")+'</div>';
 
-  // mode chips
-  const modes=el("div",{style:"display:flex;gap:6px;margin-bottom:18px"});
-  [["goal","Goal Pace"],["predict","Predict Finish"],["splits","Race Splits"]].forEach(([m,l])=>{
-    const b=el("button",{class:`chip${state.paceMode===m?" active":""}`,style:"flex:1"},l);
-    b.onclick=()=>{ state.paceMode=m; saveState(); renderPace(); };
-    modes.appendChild(b);
-  });
-  p.appendChild(modes);
+  var ap=actP(), af=actF();
 
-  const ap=activePace(), af=activeFinish();
-
-  // ── GOAL MODE ──
-  if(state.paceMode==="goal"){
-    const card=el("div",{class:"card"});
-    card.innerHTML=`<div class="label green" style="margin-bottom:12px">Set Your Goal</div><div class="grid2">
-      <div><div class="label" style="margin-bottom:5px">Goal Pace (mm:ss)</div></div>
-      <div><div class="label" style="margin-bottom:5px">Goal Finish (h:mm:ss)</div></div>
-    </div>`;
-    const grid=card.querySelector(".grid2");
-    const paceI=inp("e.g. 10:30",state.goalPace,v=>{ state.goalPace=v; state.goalFinish=""; saveState(); renderPace(); });
-    const finI=inp("e.g. 2:18:00",state.goalFinish,v=>{ state.goalFinish=v; state.goalPace=""; saveState(); renderPace(); });
-    grid.children[0].appendChild(paceI);
-    if(state.goalPace&&parsePace(state.goalPace)) grid.children[0].innerHTML+=`<div style="font-size:11px;color:${GREEN};margin-top:4px">→ ${fmtFinish(p2f(parsePace(state.goalPace)))} finish</div>`;
-    grid.children[1].appendChild(finI);
-    if(state.goalFinish&&parseFinish(state.goalFinish)&&!state.goalPace) grid.children[1].innerHTML+=`<div style="font-size:11px;color:${GREEN};margin-top:4px">→ ${fmtPace(f2p(parseFinish(state.goalFinish)))}/mi</div>`;
-    card.innerHTML+=`<div style="font-size:11px;color:${LABEL};text-align:center;margin-top:8px">Fill in either — the other auto-calculates</div>`;
-    p.appendChild(card);
+  if(S.paceMode==="goal"){
+    p.innerHTML+='<div class="card">'
+      +'<div class="lbl g" style="margin-bottom:12px">Set Your Goal</div>'
+      +'<div class="g2" style="margin-bottom:10px">'
+      +'<div><div class="lbl" style="margin-bottom:5px">Goal Pace (mm:ss)</div>'
+      +'<input id="gpI" type="text" placeholder="e.g. 10:30" value="'+S.goalPace+'" oninput="S.goalPace=this.value;S.goalFinish=\'\';renderPace()">'
+      +(S.goalPace&&parsePace(S.goalPace)?'<div style="font-size:11px;color:#22c55e;margin-top:4px">→ '+fmtF((parsePace(S.goalPace))*HM)+' finish</div>':'')
+      +'</div>'
+      +'<div><div class="lbl" style="margin-bottom:5px">Goal Finish (h:mm:ss)</div>'
+      +'<input id="gfI" type="text" placeholder="e.g. 2:18:00" value="'+S.goalFinish+'" oninput="S.goalFinish=this.value;S.goalPace=\'\';renderPace()">'
+      +(S.goalFinish&&parseFinish(S.goalFinish)&&!S.goalPace?'<div style="font-size:11px;color:#22c55e;margin-top:4px">→ '+fmtP(parseFinish(S.goalFinish)/HM)+'/mi</div>':'')
+      +'</div></div>'
+      +'<div style="font-size:11px;color:#555;text-align:center">Fill in either — the other auto-calculates</div>'
+      +'</div>';
 
     if(ap){
-      const res=el("div",{class:"result-card"});
-      res.innerHTML=`<div class="label green" style="margin-bottom:10px">Your Race Plan</div>
-        <div style="display:flex;justify-content:center;gap:28px">
-          <div><div style="font-size:30px;font-weight:900;color:${GREEN}">${fmtPace(ap)}</div><div class="label" style="margin-top:4px">Per Mile</div></div>
-          <div style="width:1px;background:#1a1a1a"></div>
-          <div><div style="font-size:30px;font-weight:900;color:${GREEN}">${fmtFinish(af)}</div><div class="label" style="margin-top:4px">Finish Time</div></div>
-        </div>`;
-      p.appendChild(res);
-
-      const zcard=el("div",{class:"card"});
-      zcard.innerHTML=`<div class="label green" style="margin-bottom:12px">Training Zones</div>`;
-      const z=zones(ap);
-      Object.entries(z).forEach(([name,{lo,hi,color}])=>{
-        zcard.innerHTML+=`<div class="zone-row" style="--zc:${color}"><div style="font-size:13px;font-weight:800;color:${color}">${name}</div><div style="text-align:right"><div style="font-size:15px;font-weight:900;color:#f5f5f5">${fmtPace(lo)}</div><div style="font-size:11px;color:${LABEL}">to ${fmtPace(hi)}/mi</div></div></div>`;
-      });
-      p.appendChild(zcard);
+      p.innerHTML+='<div class="result">'
+        +'<div class="lbl g" style="margin-bottom:10px">Your Race Plan</div>'
+        +'<div style="display:flex;justify-content:center;gap:28px">'
+        +'<div><div style="font-size:30px;font-weight:900;color:#22c55e">'+fmtP(ap)+'</div><div class="lbl" style="margin-top:4px">Per Mile</div></div>'
+        +'<div style="width:1px;background:#222"></div>'
+        +'<div><div style="font-size:30px;font-weight:900;color:#22c55e">'+fmtF(af)+'</div><div class="lbl" style="margin-top:4px">Finish Time</div></div>'
+        +'</div></div>';
+      var z=zones(ap);
+      p.innerHTML+='<div class="card"><div class="lbl g" style="margin-bottom:12px">Training Zones</div>'
+        +z.map(function(zz){ return '<div class="zone-row" style="--zc:'+zz.color+'"><div style="font-size:13px;font-weight:800;color:'+zz.color+'">'+zz.name+'</div><div style="text-align:right"><div style="font-size:15px;font-weight:900;color:#f5f5f5">'+fmtP(zz.lo)+'</div><div style="font-size:11px;color:#555">to '+fmtP(zz.hi)+'/mi</div></div></div>'; }).join("")
+        +'</div>';
+    } else {
+      p.innerHTML+='<div style="text-align:center;color:#333;font-size:13px;padding:30px 0">Enter your goal pace or finish time above ☝️</div>';
     }
-    if(!ap) p.innerHTML+=`<div style="text-align:center;color:${MUTED};font-size:13px;padding:30px 0">Enter your goal pace or finish time above ☝️</div>`;
   }
 
-  // ── PREDICT MODE ──
-  if(state.paceMode==="predict"){
-    const card=el("div",{class:"card"});
-    card.innerHTML=`<div class="label green" style="margin-bottom:4px">Predict from a Recent Run</div><p style="font-size:12px;color:${LABEL};margin-bottom:14px;line-height:1.5">Uses the Riegel formula — the same math coaches use worldwide. Grab your avg pace from Nike Run Club or Apple Health.</p><div class="label" style="margin-bottom:5px">Your Recent Avg Pace (mm:ss/mi)</div>`;
-    const pi=inp("e.g. 11:00",state.recentPace,v=>{ state.recentPace=v; saveState(); renderPace(); });
-    card.appendChild(pi);
-    card.innerHTML+=`<div class="label" style="margin-top:12px;margin-bottom:8px">Distance you ran at that pace</div>`;
-    const chips=el("div",{class:"chips"});
-    ["3","4","5","6","8","10","custom"].forEach(d=>{
-      const b=el("button",{class:`chip${state.recentDist===d?" active":""}` },d==="custom"?"Other":d+" mi");
-      b.onclick=()=>{ state.recentDist=d; saveState(); renderPace(); };
-      chips.appendChild(b);
-    });
-    card.appendChild(chips);
-    if(state.recentDist==="custom"){
-      const ci=inp("Distance in miles",state.customDist||"",v=>{ state.customDist=v; saveState(); renderPace(); },"number");
-      card.appendChild(ci);
-    }
-    p.appendChild(card);
+  if(S.paceMode==="predict"){
+    p.innerHTML+='<div class="card">'
+      +'<div class="lbl g" style="margin-bottom:4px">Predict from a Recent Run</div>'
+      +'<p style="font-size:12px;color:#555;margin-bottom:14px;line-height:1.5">Uses the Riegel formula — the same math coaches use worldwide.</p>'
+      +'<div class="lbl" style="margin-bottom:5px">Your Recent Avg Pace (mm:ss/mi)</div>'
+      +'<input type="text" placeholder="e.g. 11:00" value="'+S.recentPace+'" oninput="S.recentPace=this.value;renderPace()" style="margin-bottom:12px">'
+      +'<div class="lbl" style="margin-bottom:8px">Distance you ran</div>'
+      +'<div class="chips">'
+      +["3","4","5","6","8","10","custom"].map(function(d){ return '<button class="chip'+(S.recentDist===d?" on":"")+'" onclick="S.recentDist=\''+d+'\';renderPace()">'+(d==="custom"?"Other":d+" mi")+'</button>'; }).join("")
+      +'</div>'
+      +(S.recentDist==="custom"?'<input type="number" placeholder="Miles" value="'+(S.customDist||"")+'" oninput="S.customDist=this.value;renderPace()">':'')
+      +'</div>';
 
-    const rd=state.recentDist==="custom"?+(state.customDist||0):+state.recentDist;
-    const pred=riegel(parsePace(state.recentPace),rd);
+    var rd=S.recentDist==="custom"?parseFloat(S.customDist||0):parseFloat(S.recentDist);
+    var pred=riegel(parsePace(S.recentPace),rd);
     if(pred){
-      const predCard=el("div",{class:"result-card"});
-      let cmpHtml="";
-      if(ap){
-        const diff=pred-p2f(ap);
-        cmpHtml=diff<0
-          ?`<div style="background:#0c0c0c;border-radius:10px;padding:10px;text-align:center;border:1px solid #1a1a1a;margin-top:12px"><span style="font-size:13px;font-weight:700;color:#4ade80">✅ ${fmtFinish(-diff)} ahead of your goal!</span></div>`
-          :`<div style="background:#0c0c0c;border-radius:10px;padding:10px;text-align:center;border:1px solid #1a1a1a;margin-top:12px"><span style="font-size:13px;font-weight:700;color:${YELLOW}">⚡ ${fmtFinish(diff)} behind goal — keep pushing!</span></div>`;
-      }
-      predCard.innerHTML=`<div class="label green" style="margin-bottom:10px">Predicted Half Marathon</div>
-        <div style="display:flex;justify-content:space-around;text-align:center;margin-bottom:12px">
-          <div><div style="font-size:30px;font-weight:900;color:${GREEN}">${fmtFinish(pred)}</div><div class="label" style="margin-top:4px">Finish Time</div></div>
-          <div style="width:1px;background:#1a1a1a"></div>
-          <div><div style="font-size:30px;font-weight:900;color:${GREEN}">${fmtPace(f2p(pred))}</div><div class="label" style="margin-top:4px">Per Mile</div></div>
-        </div>${cmpHtml}<div style="font-size:11px;color:${LABEL};text-align:center;margin-top:8px">Riegel endurance formula</div>`;
-      p.appendChild(predCard);
-
-      const zcard=el("div",{class:"card"});
-      zcard.innerHTML=`<div class="label green" style="margin-bottom:10px">Zones from Predicted Pace</div>`;
-      Object.entries(zones(f2p(pred))).forEach(([name,{lo,hi,color}])=>{
-        zcard.innerHTML+=`<div class="zone-row" style="--zc:${color};margin-bottom:6px"><div style="font-size:12px;font-weight:800;color:${color}">${name}</div><div style="font-size:13px;font-weight:900;color:#f5f5f5">${fmtPace(lo)}–${fmtPace(hi)}</div></div>`;
-      });
-      p.appendChild(zcard);
+      var diff=pred-(af||0);
+      var cmp=af?(diff<0?'<div style="font-size:13px;font-weight:700;color:#4ade80">✅ '+fmtF(-diff)+' ahead of your goal!</div>':'<div style="font-size:13px;font-weight:700;color:#eab308">⚡ '+fmtF(diff)+' behind goal — keep pushing!</div>'):"";
+      p.innerHTML+='<div class="result">'
+        +'<div class="lbl g" style="margin-bottom:10px">Predicted Half Marathon</div>'
+        +'<div style="display:flex;justify-content:space-around;text-align:center;margin-bottom:12px">'
+        +'<div><div style="font-size:30px;font-weight:900;color:#22c55e">'+fmtF(pred)+'</div><div class="lbl" style="margin-top:4px">Finish</div></div>'
+        +'<div style="width:1px;background:#222"></div>'
+        +'<div><div style="font-size:30px;font-weight:900;color:#22c55e">'+fmtP(pred/HM)+'</div><div class="lbl" style="margin-top:4px">Per Mile</div></div>'
+        +'</div>'+cmp
+        +'<div style="font-size:11px;color:#555;margin-top:8px">Riegel endurance formula</div>'
+        +'</div>';
+      var pz=zones(pred/HM);
+      p.innerHTML+='<div class="card"><div class="lbl g" style="margin-bottom:10px">Zones from Predicted Pace</div>'
+        +pz.map(function(zz){ return '<div class="zone-row" style="--zc:'+zz.color+';margin-bottom:6px"><div style="font-size:12px;font-weight:800;color:'+zz.color+'">'+zz.name+'</div><div style="font-size:13px;font-weight:900;color:#f5f5f5">'+fmtP(zz.lo)+'–'+fmtP(zz.hi)+'</div></div>'; }).join("")+'</div>';
     } else {
-      p.innerHTML+=`<div style="text-align:center;color:${MUTED};font-size:13px;padding:30px 0">Enter your recent pace and distance above ☝️</div>`;
+      p.innerHTML+='<div style="text-align:center;color:#333;font-size:13px;padding:30px 0">Enter your recent pace and distance above ☝️</div>';
     }
   }
 
-  // ── SPLITS MODE ──
-  if(state.paceMode==="splits"){
-    const card=el("div",{class:"card"});
-    card.innerHTML=`<div class="label green" style="margin-bottom:10px">Split Calculator</div><div class="label" style="margin-bottom:5px">Pace (mm:ss/mi)</div>`;
-    const placeholder=ap?`${fmtPace(ap)} (your goal)`:"e.g. 10:30";
-    const spi=inp(placeholder,state.splitPace,v=>{ state.splitPace=v; saveState(); renderPace(); });
-    card.appendChild(spi);
-    if(!state.splitPace&&ap) card.innerHTML+=`<div style="font-size:11px;color:${LABEL};margin-top:4px">Blank = uses your goal: ${fmtPace(ap)}/mi</div>`;
-    card.innerHTML+=`<div class="label" style="margin-top:12px;margin-bottom:8px">Distance</div>`;
-    const dc=el("div",{class:"chips"});
-    DISTS.forEach(d=>{
-      const b=el("button",{class:`chip${state.splitDist===d.l?" active":""}`},d.l);
-      b.onclick=()=>{ state.splitDist=d.l; saveState(); renderPace(); };
-      dc.appendChild(b);
-    });
-    card.appendChild(dc);
-    p.appendChild(card);
+  if(S.paceMode==="splits"){
+    p.innerHTML+='<div class="card">'
+      +'<div class="lbl g" style="margin-bottom:10px">Split Calculator</div>'
+      +'<div class="lbl" style="margin-bottom:5px">Pace (mm:ss/mi)</div>'
+      +'<input type="text" placeholder="'+(ap?fmtP(ap)+' (your goal)':"e.g. 10:30")+'" value="'+S.splitPace+'" oninput="S.splitPace=this.value;renderPace()" style="margin-bottom:'+((!S.splitPace&&ap)?'4px':'12px')+'">'
+      +(!S.splitPace&&ap?'<div style="font-size:11px;color:#555;margin-bottom:12px">Blank = uses your goal: '+fmtP(ap)+'/mi</div>':'')
+      +'<div class="lbl" style="margin-bottom:8px">Distance</div>'
+      +'<div class="chips">'
+      +DISTS.map(function(d){ return '<button class="chip'+(S.splitDist===d.l?" on":"")+'" onclick="S.splitDist=\''+d.l+'\';renderPace()">'+d.l+'</button>'; }).join("")
+      +'</div></div>';
 
-    const sp=parsePace(state.splitPace)||ap;
-    const sdObj=DISTS.find(d=>d.l===state.splitDist)||DISTS[6];
+    var sp=parsePace(S.splitPace)||ap;
+    var sd=DISTS.find(function(d){ return d.l===S.splitDist; })||DISTS[6];
     if(sp){
-      const scard=el("div",{class:"card"});
-      scard.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <div><div class="label green">Mile Splits</div><div style="font-size:12px;color:${LABEL};margin-top:2px">${sdObj.l} · ${fmtPace(sp)}/mi</div></div>
-        <div style="text-align:right"><div style="font-size:20px;font-weight:900;color:${GREEN}">${fmtFinish(sp*sdObj.m)}</div><div style="font-size:10px;color:${LABEL}">Finish</div></div>
-      </div>`;
-      const grid=el("div",{class:"grid4"});
-      const miles=[];
-      for(let i=1;i<=Math.floor(sdObj.m);i++) miles.push({label:String(i),dist:i});
-      if(sdObj.m%1>0.05) miles.push({label:sdObj.l,dist:sdObj.m});
-      miles.forEach((m,i)=>{
-        const isF=i===miles.length-1&&sdObj.m%1>0.05;
-        grid.innerHTML+=`<div class="split-cell${isF?" finish":""}"><div class="split-label">mi ${m.label}</div><div class="split-val">${fmtFinish(sp*m.dist)}</div></div>`;
-      });
-      scard.appendChild(grid);
-      scard.innerHTML+=`<div style="background:#111;border-radius:12px;padding:12px;margin-top:14px;border:1px solid #1a1a1a">
-        <div class="label green" style="margin-bottom:10px">Negative Split Strategy</div>
-        <div class="negsplit">
-          <div class="ns-first"><div style="font-size:16px;font-weight:900;color:#f5f5f5">${fmtPace(sp*1.02)}/mi</div><div style="font-size:10px;color:${LABEL};font-weight:700;margin-top:4px">FIRST HALF<br>2% conservative</div></div>
-          <div class="ns-second"><div style="font-size:16px;font-weight:900;color:${GREEN}">${fmtPace(sp*0.98)}/mi</div><div style="font-size:10px;color:${LABEL};font-weight:700;margin-top:4px">SECOND HALF<br>2% faster</div></div>
-        </div>
-      </div>`;
-      p.appendChild(scard);
+      var miles=[];
+      for(var i=1;i<=Math.floor(sd.m);i++) miles.push({label:""+i,dist:i});
+      if(sd.m%1>0.05) miles.push({label:sd.l,dist:sd.m});
+      p.innerHTML+='<div class="card">'
+        +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'
+        +'<div><div class="lbl g">Mile Splits</div><div style="font-size:12px;color:#555;margin-top:2px">'+sd.l+' · '+fmtP(sp)+'/mi</div></div>'
+        +'<div style="text-align:right"><div style="font-size:20px;font-weight:900;color:#22c55e">'+fmtF(sp*sd.m)+'</div><div style="font-size:10px;color:#555">Finish</div></div>'
+        +'</div>'
+        +'<div class="g4" style="margin-bottom:14px">'
+        +miles.map(function(m,idx){
+          var isF=idx===miles.length-1&&sd.m%1>0.05;
+          return '<div class="split-cell'+(isF?" fin":"")+'"><div style="font-size:9px;color:'+(isF?"#22c55e":"#555")+';font-weight:900;text-transform:uppercase">mi '+m.label+'</div><div style="font-size:12px;font-weight:900;margin-top:3px;color:'+(isF?"#22c55e":"#f5f5f5")+'">'+fmtF(sp*m.dist)+'</div></div>';
+        }).join("")
+        +'</div>'
+        +'<div style="background:#111;border-radius:12px;padding:12px;border:1px solid #1e1e1e">'
+        +'<div class="lbl g" style="margin-bottom:10px">Negative Split Strategy</div>'
+        +'<div class="g2">'
+        +'<div style="text-align:center;padding:10px;background:rgba(255,255,255,.02);border-radius:8px;border:1px solid #1e1e1e"><div style="font-size:16px;font-weight:900;color:#f5f5f5">'+fmtP(sp*1.02)+'/mi</div><div style="font-size:10px;color:#555;font-weight:700;margin-top:4px">FIRST HALF<br>2% conservative</div></div>'
+        +'<div style="text-align:center;padding:10px;background:rgba(34,197,94,.05);border-radius:8px;border:1px solid #15803d"><div style="font-size:16px;font-weight:900;color:#22c55e">'+fmtP(sp*0.98)+'/mi</div><div style="font-size:10px;color:#555;font-weight:700;margin-top:4px">SECOND HALF<br>2% faster</div></div>'
+        +'</div></div></div>';
     } else {
-      p.innerHTML+=`<div style="text-align:center;color:${MUTED};font-size:13px;padding:30px 0">Enter a pace above to see your splits ☝️</div>`;
+      p.innerHTML+='<div style="text-align:center;color:#333;font-size:13px;padding:30px 0">Enter a pace above to see your splits ☝️</div>';
     }
   }
 
-  // avg from log
-  const lp=state.runs.filter(r=>r.pace&&parsePace(r.pace));
-  const alp=lp.length?lp.reduce((s,r)=>s+parsePace(r.pace),0)/lp.length:null;
-  if(alp){
-    p.innerHTML+=`<div class="card" style="margin-top:14px"><div class="label green" style="margin-bottom:8px">From Your Run Log</div>
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div><div style="font-size:12px;color:${LABEL}">Avg across ${lp.length} run${lp.length>1?"s":""}</div><div style="font-size:22px;font-weight:900;color:${GREEN};margin-top:2px">${fmtPace(alp)}/mi</div></div>
-        <div style="text-align:right"><div style="font-size:11px;color:${LABEL}">Projected finish</div><div style="font-size:16px;font-weight:900;color:#f5f5f5;margin-top:2px">${fmtFinish(alp*HM)}</div></div>
-      </div></div>`;
+  // log avg
+  var lp2=S.runs.filter(function(r){ return r.pace&&parsePace(r.pace); });
+  if(lp2.length){
+    var alp2=lp2.reduce(function(a,r){ return a+parsePace(r.pace); },0)/lp2.length;
+    p.innerHTML+='<div class="card" style="margin-top:14px"><div class="lbl g" style="margin-bottom:8px">From Your Run Log</div>'
+      +'<div style="display:flex;justify-content:space-between;align-items:center">'
+      +'<div><div style="font-size:12px;color:#555">Avg across '+lp2.length+' run'+(lp2.length>1?'s':'')+'</div><div style="font-size:22px;font-weight:900;color:#22c55e;margin-top:2px">'+fmtP(alp2)+'/mi</div></div>'
+      +'<div style="text-align:right"><div style="font-size:11px;color:#555">Projected finish</div><div style="font-size:16px;font-weight:900;color:#f5f5f5;margin-top:2px">'+fmtF(alp2*HM)+'</div></div>'
+      +'</div></div>';
   }
 }
 
-// ── PLAN ─────────────────────────────────────────────────
+// ── PLAN ──────────────────────────────────────────────────────────
 function renderPlan(){
-  const p=document.getElementById("pane-plan"); p.innerHTML="";
-  p.innerHTML+=`<div class="label green" style="margin-bottom:14px">Jodi's 7-Week Training Plan</div>`;
+  var p=document.getElementById("pane-plan");
+  p.innerHTML='<div class="lbl g" style="margin-bottom:14px">Jodi\'s 7-Week Training Plan</div>'
+    +'<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px" class="chips">'
+    +PLAN.map(function(w,i){
+      var dc=w.days.filter(function(_,di){ return S.done[i+"-"+di]; }).length;
+      return '<button class="chip'+(S.week===i?" on":"")+'" onclick="S.week='+i+';saveS();renderPlan()">Wk '+w.wk+(dc===7?" ✓":dc>0?" "+dc+"/7":"")+'</button>';
+    }).join("")+'</div>';
 
-  // week chips
-  const wc=el("div",{style:"display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px"});
-  PLAN.forEach((w,i)=>{
-    const dc=w.days.filter((_,di)=>state.done[`${i}-${di}`]).length;
-    const b=el("button",{class:`chip${state.activeWeek===i?" active":""}`},`Wk ${w.week} ${dc===7?"✓":dc>0?`${dc}/7`:""}`);
-    b.onclick=()=>{ state.activeWeek=i; saveState(); renderPlan(); };
-    wc.appendChild(b);
-  });
-  p.appendChild(wc);
+  var w=PLAN[S.week];
+  var dc=w.days.filter(function(_,di){ return S.done[S.week+"-"+di]; }).length;
+  var ap=actP(), z=zones(ap);
 
-  const w=PLAN[state.activeWeek];
-  const dc=w.days.filter((_,di)=>state.done[`${state.activeWeek}-${di}`]).length;
-  const ap=activePace();
-  const z=zones(ap);
+  p.innerHTML+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'
+    +'<div style="font-size:15px;font-weight:900;color:#f5f5f5">'+w.label+'</div>'
+    +'<div style="font-size:12px;font-weight:800;color:#22c55e">'+dc+'/'+w.days.length+' done</div>'
+    +'</div>'
+    +'<div class="pbar-wrap"><div class="pbar" style="width:'+(dc/w.days.length*100)+'%"></div></div>';
 
-  p.innerHTML+=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:15px;font-weight:900;color:#f5f5f5">${w.label}</div><div style="font-size:12px;font-weight:800;color:${GREEN}">${dc}/${w.days.length} done</div></div>`;
-  p.innerHTML+=`<div class="progress-bar"><div class="progress-fill" style="width:${(dc/w.days.length)*100}%"></div></div>`;
-
-  w.days.forEach((day,di)=>{
-    const k=`${state.activeWeek}-${di}`;
-    const isDone=!!state.done[k];
-    const isRace=day.type.includes("RACE");
-    const row=el("div",{class:`workout-row${isDone?" done":""}`});
-
-    let zHint="";
-    if(z&&day.zone&&z[day.zone]){
-      const {lo,hi,color}=z[day.zone];
-      zHint=`<div style="font-size:11px;font-weight:700;margin-top:6px;color:${color}">◎ ${day.zone}: ${fmtPace(lo)}–${fmtPace(hi)}/mi</div>`;
+  w.days.forEach(function(day,di){
+    var k=S.week+"-"+di, isDone=!!S.done[k], isRace=day.t.indexOf("RACE")>-1;
+    var zHint="";
+    if(z&&day.z){
+      var zz=z.find(function(x){ return x.name===day.z; });
+      if(zz) zHint='<div style="font-size:11px;font-weight:700;margin-top:6px;color:'+zz.color+'">◎ '+zz.name+': '+fmtP(zz.lo)+'–'+fmtP(zz.hi)+'/mi</div>';
     }
-
-    row.innerHTML=`
-      <div class="checkbox${isDone?" checked":"}">${isDone?"✓":""}</div>
-      <div style="flex:1">
-        <div style="display:flex;justify-content:space-between">
-          <div style="font-size:11px;color:${LABEL};font-weight:800;text-transform:uppercase;letter-spacing:1px">${day.day}</div>
-          <div style="font-size:13px;font-weight:900;color:${isRace?GREEN:"#f5f5f5"}">${day.dist}</div>
-        </div>
-        <div style="font-size:14px;font-weight:900;margin-top:2px;color:${isRace?GREEN:"#f5f5f5"}">${day.type}</div>
-        <div style="font-size:12px;color:${LABEL};margin-top:3px">${day.notes}</div>
-        ${zHint}
-      </div>`;
-    row.onclick=()=>{
-      state.done[k]=!state.done[k];
-      saveState();
-      if(state.done[k]) toast("Done! 💪");
-      renderPlan();
-    };
-    p.appendChild(row);
+    p.innerHTML+='<div class="wrow'+(isDone?" done":"")+'" onclick="toggleDone(\''+k+'\')">'
+      +'<div class="chk'+(isDone?" on":"")+'">'+(isDone?"✓":"")+'</div>'
+      +'<div style="flex:1">'
+      +'<div style="display:flex;justify-content:space-between">'
+      +'<div style="font-size:11px;color:#555;font-weight:800;text-transform:uppercase;letter-spacing:1px">'+day.d+'</div>'
+      +'<div style="font-size:13px;font-weight:900;color:'+(isRace?"#22c55e":"#f5f5f5")+'">'+day.mi+'</div>'
+      +'</div>'
+      +'<div style="font-size:14px;font-weight:900;margin-top:2px;color:'+(isRace?"#22c55e":"#f5f5f5")+'">'+day.t+'</div>'
+      +'<div style="font-size:12px;color:#555;margin-top:3px">'+day.n+'</div>'
+      +zHint
+      +'</div></div>';
   });
 }
+function toggleDone(k){
+  S.done[k]=!S.done[k];
+  saveS();
+  if(S.done[k]) toast("Done! 💪");
+  renderPlan();
+}
 
-// ── LOG ──────────────────────────────────────────────────
-let runDraft={date:new Date().toISOString().split("T")[0],type:"Easy Run",distance:"",duration:"",pace:"",feel:"3",notes:""};
-
+// ── LOG ───────────────────────────────────────────────────────────
 function renderLog(){
-  const p=document.getElementById("pane-log"); p.innerHTML="";
-  p.innerHTML+=`<div class="label green" style="margin-bottom:16px">Log a Run</div>`;
-  const card=el("div",{class:"card"});
+  var p=document.getElementById("pane-log");
+  p.innerHTML='<div class="lbl g" style="margin-bottom:16px">Log a Run</div>'
+    +'<div class="card">'
+    +'<div class="g2" style="margin-bottom:10px">'
+    +'<div><div class="lbl" style="margin-bottom:5px">Date</div><input type="date" id="rDate" value="'+(S.runForm.date||today())+'" onchange="S.runForm.date=this.value"></div>'
+    +'<div><div class="lbl" style="margin-bottom:5px">Type</div><select id="rType" onchange="S.runForm.type=this.value">'
+    +RUN_TYPES.map(function(t){ return '<option'+(S.runForm.type===t?" selected":"")+'>'+t+'</option>'; }).join("")
+    +'</select></div></div>'
+    +'<div class="g3" style="margin-bottom:10px">'
+    +'<div><div class="lbl" style="margin-bottom:5px">Dist (mi)</div><input type="text" placeholder="4.5" id="rDist" value="'+(S.runForm.dist||"")+'" oninput="S.runForm.dist=this.value"></div>'
+    +'<div><div class="lbl" style="margin-bottom:5px">Duration</div><input type="text" placeholder="45:00" id="rDur" value="'+(S.runForm.dur||"")+'" oninput="S.runForm.dur=this.value"></div>'
+    +'<div><div class="lbl" style="margin-bottom:5px">Avg Pace</div><input type="text" placeholder="10:30" id="rPace" value="'+(S.runForm.pace||"")+'" oninput="S.runForm.pace=this.value"></div>'
+    +'</div>'
+    +'<div style="margin-bottom:10px">'
+    +'<div class="lbl" style="margin-bottom:8px">Feel? <span style="color:#22c55e">'+FEEL[(S.runForm.feel||3)-1]+'</span></div>'
+    +'<input type="range" min="1" max="5" value="'+(S.runForm.feel||3)+'" oninput="S.runForm.feel=+this.value;renderLog()" style="width:100%">'
+    +'<div style="display:flex;justify-content:space-between;font-size:11px;color:#555;margin-top:2px"><span>💀 Rough</span><span>🔥 Crushed</span></div>'
+    +'</div>'
+    +'<div style="margin-bottom:12px"><div class="lbl" style="margin-bottom:5px">Notes</div>'
+    +'<textarea placeholder="Wins, struggles, how the legs felt..." oninput="S.runForm.notes=this.value">'+(S.runForm.notes||"")+'</textarea></div>'
 
-  // date + type
-  const g2=el("div",{class:"grid2",style:"margin-bottom:10px"});
-  const dateW=el("div"); dateW.innerHTML=`<div class="label" style="margin-bottom:5px">Date</div>`;
-  const dateI=el("input",{type:"date"}); dateI.value=runDraft.date; dateI.onchange=e=>runDraft.date=e.target.value;
-  dateW.appendChild(dateI); g2.appendChild(dateW);
-  const typeW=el("div"); typeW.innerHTML=`<div class="label" style="margin-bottom:5px">Type</div>`;
-  const typeS=sel(RUN_TYPES,runDraft.type,v=>runDraft.type=v); typeW.appendChild(typeS); g2.appendChild(typeW);
-  card.appendChild(g2);
+```
++'<button class="btn" onclick="logRun()">+ Log This Run</button>'
++'</div>';
+```
 
-  // dist/dur/pace
-  const g3=el("div",{class:"grid3",style:"margin-bottom:10px"});
-  [["Dist (mi)","distance","4.5","text"],["Duration","duration","45:00","text"],["Avg Pace","pace","10:30","text"]].forEach(([lbl,key,ph])=>{
-    const w=el("div"); w.innerHTML=`<div class="label" style="margin-bottom:5px">${lbl}</div>`;
-    const i=inp(ph,runDraft[key],v=>runDraft[key]=v); w.appendChild(i); g3.appendChild(w);
-  });
-  card.appendChild(g3);
-
-  // feel
-  const feelDiv=el("div",{style:"margin-bottom:10px"});
-  feelDiv.innerHTML=`<div class="label" style="margin-bottom:8px">Feel? <span id="feel-label" style="color:${GREEN}">${FEEL[+runDraft.feel-1]}</span></div>`;
-  const range=el("input",{type:"range",style:"width:100%;accent-color:#22c55e"});
-  range.min=1; range.max=5; range.value=runDraft.feel;
-  range.oninput=e=>{ runDraft.feel=e.target.value; document.getElementById("feel-label").textContent=FEEL[+e.target.value-1]; };
-  feelDiv.appendChild(range);
-  feelDiv.innerHTML+=`<div style="display:flex;justify-content:space-between;font-size:11px;color:${LABEL};margin-top:2px"><span>💀 Rough</span><span>🔥 Crushed</span></div>`;
-  card.appendChild(feelDiv);
-
-  // notes
-  const notesDiv=el("div",{style:"margin-bottom:12px"});
-  notesDiv.innerHTML=`<div class="label" style="margin-bottom:5px">Notes</div>`;
-  const ta=el("textarea",{placeholder:"Wins, struggles, how the legs felt…"}); ta.value=runDraft.notes||""; ta.oninput=e=>runDraft.notes=e.target.value;
-  notesDiv.appendChild(ta); card.appendChild(notesDiv);
-
-  const saveBtn=el("button",{class:"btn-green"},"+ Log This Run");
-  saveBtn.onclick=()=>{
-    if(!runDraft.distance){toast("Add a distance first!"); return;}
-    state.runs.unshift({...runDraft,id:Date.now()});
-    runDraft={date:new Date().toISOString().split("T")[0],type:"Easy Run",distance:"",duration:"",pace:"",feel:"3",notes:""};
-    saveState(); toast("Run logged! 🏃‍♀️"); renderLog();
-  };
-  card.appendChild(saveBtn);
-  p.appendChild(card);
-
-  if(state.runs.length){
-    p.innerHTML+=`<div class="label" style="margin-bottom:10px">Run History</div>`;
-    state.runs.forEach(r=>{
-      p.innerHTML+=`<div class="run-row">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start">
-          <div><div style="font-size:14px;font-weight:900;color:#f5f5f5">${r.type}</div><div style="font-size:11px;color:${LABEL};margin-top:2px">${r.date}</div></div>
-          <div style="text-align:right"><div style="font-size:18px;font-weight:900;color:${GREEN}">${r.distance} mi</div>${r.pace?`<div style="font-size:11px;color:${LABEL}">${r.pace}/mi</div>`:""}</div>
-        </div>
-        ${r.notes?`<div style="font-size:12px;color:${LABEL};margin-top:6px">${r.notes}</div>`:""}
-        <div style="font-size:12px;margin-top:5px;color:${LABEL}">${FEEL[+r.feel-1]||""}</div>
-      </div>`;
-    });
-  } else {
-    p.innerHTML+=`<div style="text-align:center;color:${MUTED};font-size:13px;padding:30px 0">No runs logged yet — crush your first one! 🏃‍♀️</div>`;
-  }
+if(S.runs.length){
+p.innerHTML+=’<div class="lbl" style="margin-bottom:10px">Run History</div>’;
+S.runs.forEach(function(r){
+p.innerHTML+=’<div class="run-row">’
++’<div style="display:flex;justify-content:space-between;align-items:flex-start">’
++’<div><div style="font-size:14px;font-weight:900;color:#f5f5f5">’+r.type+’</div><div style="font-size:11px;color:#555;margin-top:2px">’+r.date+’</div></div>’
++’<div style="text-align:right"><div style="font-size:18px;font-weight:900;color:#22c55e">’+r.dist+’ mi</div>’+(r.pace?’<div style="font-size:11px;color:#555">’+r.pace+’/mi</div>’:’’)+’</div>’
++’</div>’
++(r.notes?’<div style="font-size:12px;color:#555;margin-top:6px">’+r.notes+’</div>’:’’)
++’<div style="font-size:12px;margin-top:5px;color:#555">’+FEEL[(r.feel||3)-1]+’</div>’
++’</div>’;
+});
+} else {
+p.innerHTML+=’<div style="text-align:center;color:#333;font-size:13px;padding:30px 0">No runs logged yet — crush your first one! 🏃‍♀️</div>’;
+}
+}
+function logRun(){
+if(!S.runForm.dist){ toast(“Add a distance first!”); return; }
+S.runs.unshift({id:Date.now(),date:S.runForm.date||today(),type:S.runForm.type,dist:S.runForm.dist,dur:S.runForm.dur,pace:S.runForm.pace,feel:S.runForm.feel,notes:S.runForm.notes});
+S.runForm={date:today(),type:“Easy Run”,dist:””,dur:””,pace:””,feel:3,notes:””};
+saveS(); toast(“Run logged! 🏃‍♀️”); renderLog();
 }
 
-// ── FUEL ─────────────────────────────────────────────────
-let foodDraft={meal:"Breakfast",item:"",calories:""};
-let expNut=null;
-
+// ── FUEL ──────────────────────────────────────────────────────────
 function renderFuel(){
-  const p=document.getElementById("pane-fuel"); p.innerHTML="";
-  p.innerHTML+=`<div class="label green" style="margin-bottom:14px">Race Fuel & Nutrition</div>`;
-  NUTRITION.forEach((n,i)=>{
-    const card=el("div",{class:"card",style:"padding:0;overflow:hidden"});
-    const btn=el("button",{class:"expand-btn"});
-    btn.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">${n.icon}</span><span style="font-size:14px;font-weight:800;color:#f5f5f5">${n.title}</span></div><span style="color:${GREEN};font-weight:900;font-size:18px">${expNut===i?"−":"+"}</span>`;
-    btn.onclick=()=>{ expNut=expNut===i?null:i; renderFuel(); };
-    card.appendChild(btn);
-    if(expNut===i){
-      const body=el("div",{style:"padding:0 14px 14px"});
-      n.tips.forEach(tip=>{ body.innerHTML+=`<div style="display:flex;gap:8px;margin-bottom:8px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:${GREEN};margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:#999;line-height:1.6">${tip}</div></div>`; });
-      card.appendChild(body);
-    }
-    p.appendChild(card);
-  });
+var p=document.getElementById(“pane-fuel”);
+p.innerHTML=’<div class="lbl g" style="margin-bottom:14px">Race Fuel and Nutrition</div>’;
+NUTR.forEach(function(n,i){
+p.innerHTML+=’<div class="card" style="padding:0;overflow:hidden">’
++’<button class="expbtn" onclick="S.nutExp=S.nutExp==='+i+'?-1:'+i+';renderFuel()">’
++’<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">’+n.icon+’</span><span style="font-size:14px;font-weight:800;color:#f5f5f5">’+n.title+’</span></div>’
++’<span style="color:#22c55e;font-weight:900;font-size:18px">’+(S.nutExp===i?“−”:”+”)+’</span>’
++’</button>’
++(S.nutExp===i?’<div style="padding:0 14px 14px">’+n.tips.map(function(tip){ return ‘<div style="display:flex;gap:8px;margin-bottom:8px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:#22c55e;margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:#777;line-height:1.6">’+tip+’</div></div>’; }).join(””)+’</div>’:””)
++’</div>’;
+});
 
-  p.innerHTML+=`<div class="label green" style="margin:18px 0 12px">Log Today's Food</div>`;
-  const fcard=el("div",{class:"card"});
-  const fg2=el("div",{class:"grid2",style:"margin-bottom:10px"});
-  const mealW=el("div"); mealW.innerHTML=`<div class="label" style="margin-bottom:5px">Meal</div>`;
-  const mealS=sel(MEALS,foodDraft.meal,v=>foodDraft.meal=v); mealW.appendChild(mealS); fg2.appendChild(mealW);
-  const calW=el("div"); calW.innerHTML=`<div class="label" style="margin-bottom:5px">Calories (opt.)</div>`;
-  const calI=inp("350",foodDraft.calories,v=>foodDraft.calories=v,"number"); calW.appendChild(calI); fg2.appendChild(calW);
-  fcard.appendChild(fg2);
-  const iDiv=el("div",{style:"margin-bottom:12px"}); iDiv.innerHTML=`<div class="label" style="margin-bottom:5px">What did you eat?</div>`;
-  const itemI=inp("e.g. Oatmeal with banana and honey",foodDraft.item,v=>foodDraft.item=v); iDiv.appendChild(itemI); fcard.appendChild(iDiv);
-  const fb=el("button",{class:"btn-green"},"+ Log Food");
-  fb.onclick=()=>{
-    if(!foodDraft.item){toast("Add what you ate!"); return;}
-    state.foods.unshift({...foodDraft,id:Date.now(),time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});
-    foodDraft={meal:"Breakfast",item:"",calories:""};
-    saveState(); toast("Fueled up! 🥗"); renderFuel();
-  };
-  fcard.appendChild(fb); p.appendChild(fcard);
+p.innerHTML+=’<div class="lbl g" style="margin:18px 0 12px">Log Today's Food</div>’
++’<div class="card">’
++’<div class="g2" style="margin-bottom:10px">’
++’<div><div class="lbl" style="margin-bottom:5px">Meal</div><select onchange="S.foodForm.meal=this.value">’
++MEALS.map(function(m){ return ‘<option’+(S.foodForm.meal===m?” selected”:””)+’>’+m+’</option>’; }).join(””)+’</select></div>’
++’<div><div class="lbl" style="margin-bottom:5px">Calories (opt.)</div><input type=“number” placeholder=“350” value=”’+(S.foodForm.cal||””)+’” oninput=“S.foodForm.cal=this.value”></div>’
++’</div>’
++’<div style="margin-bottom:12px"><div class="lbl" style="margin-bottom:5px">What did you eat?</div>’
++’<input type=“text” placeholder=“e.g. Oatmeal with banana and honey” value=”’+(S.foodForm.item||””)+’” oninput=“S.foodForm.item=this.value”></div>’
++’<button class="btn" onclick="logFood()">+ Log Food</button>’
++’</div>’;
 
-  if(state.foods.length){
-    p.innerHTML+=`<div class="label" style="margin-bottom:10px">Today's Log</div>`;
-    state.foods.forEach(f=>{
-      p.innerHTML+=`<div class="food-row"><div><div style="font-size:11px;color:${GREEN};font-weight:800;text-transform:uppercase;letter-spacing:1px">${f.meal}</div><div style="font-size:13px;font-weight:700;color:#f5f5f5;margin-top:2px">${f.item}</div></div><div style="text-align:right">${f.calories?`<div style="font-size:14px;font-weight:900;color:#f5f5f5">${f.calories} cal</div>`:""}<div style="font-size:11px;color:${LABEL}">${f.time}</div></div></div>`;
-    });
-    const total=state.foods.filter(f=>f.calories).reduce((s,f)=>s+(+f.calories||0),0);
-    p.innerHTML+=`<div class="card" style="text-align:center;border-color:#15803d"><div style="font-size:22px;font-weight:900;color:${GREEN}">${total} cal</div><div class="label" style="margin-top:2px">Total Logged Today</div></div>`;
-  }
+if(S.foods.length){
+p.innerHTML+=’<div class="lbl" style="margin-bottom:10px">Today's Log</div>’;
+S.foods.forEach(function(f){
+p.innerHTML+=’<div class="food-row"><div><div style="font-size:11px;color:#22c55e;font-weight:800;text-transform:uppercase;letter-spacing:1px">’+f.meal+’</div><div style="font-size:13px;font-weight:700;color:#f5f5f5;margin-top:2px">’+f.item+’</div></div><div style="text-align:right">’+(f.cal?’<div style="font-size:14px;font-weight:900;color:#f5f5f5">’+f.cal+’ cal</div>’:’’)+’<div style="font-size:11px;color:#555">’+f.time+’</div></div></div>’;
+});
+var total=S.foods.reduce(function(a,f){ return a+(parseInt(f.cal)||0); },0);
+if(total) p.innerHTML+=’<div class="card" style="text-align:center;border-color:#15803d"><div style="font-size:22px;font-weight:900;color:#22c55e">’+total+’ cal</div><div class="lbl" style="margin-top:2px">Total Logged Today</div></div>’;
+}
+}
+function logFood(){
+if(!S.foodForm.item){ toast(“Add what you ate!”); return; }
+S.foods.unshift({id:Date.now(),meal:S.foodForm.meal,item:S.foodForm.item,cal:S.foodForm.cal,time:new Date().toLocaleTimeString([],{hour:“2-digit”,minute:“2-digit”})});
+S.foodForm={meal:“Breakfast”,item:””,cal:””};
+saveS(); toast(“Fueled up! 🥗”); renderFuel();
 }
 
-// ── RACE DAY ─────────────────────────────────────────────
-let expRace=null;
+// ── RACE DAY ──────────────────────────────────────────────────────
+function renderRace(){
+var p=document.getElementById(“pane-race”);
+var ap=actP(), af=actF();
+p.innerHTML=’<div class="card" style="text-align:center;border-color:#15803d;margin-bottom:16px;box-shadow:0 0 28px rgba(34,197,94,.07)">’
++’<div style="font-size:28px;margin-bottom:8px">🏁</div>’
++’<div style="font-size:22px;font-weight:900;color:#f5f5f5">April 19, 2026</div>’
++’<div style="font-size:14px;color:#22c55e;font-weight:800;margin-top:2px">Jersey City Half Marathon</div>’
++’<div style="font-size:13px;color:#555;margin-top:4px">Newport Pkwy and Washington Blvd · 7:00 AM</div>’
++(ap?’<div style="background:#111;border-radius:12px;padding:10px;margin-top:12px;border:1px solid #1e1e1e"><div style="font-size:12px;color:#555">Jodi's projected finish</div><div style="font-size:26px;font-weight:900;color:#22c55e">’+fmtF(af)+’</div><div style="font-size:12px;color:#555">at ‘+fmtP(ap)+’/mi</div></div>’:””)
++’<div style="margin-top:12px;font-size:13px;color:#666;line-height:1.6">One of the flattest half courses in the US — views of the Statue of Liberty and Ellis Island.</div>’
++’</div>’;
 
-function renderRaceDay(){
-  const p=document.getElementById("pane-raceday"); p.innerHTML="";
-  const ap=activePace(), af=activeFinish();
+RDAY.forEach(function(s,i){
+p.innerHTML+=’<div class="card" style="padding:0;overflow:hidden">’
++’<button class="expbtn" onclick="S.raceExp=S.raceExp==='+i+'?-1:'+i+';renderRace()">’
++’<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">’+s.icon+’</span><span style="font-size:14px;font-weight:900;color:#f5f5f5">’+s.time+’</span></div>’
++’<span style="color:#22c55e;font-weight:900;font-size:18px">’+(S.raceExp===i?“−”:”+”)+’</span>’
++’</button>’
++(S.raceExp===i?’<div style="padding:0 14px 14px">’+s.tips.map(function(tip){ return ‘<div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:#22c55e;margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:#777;line-height:1.6">’+tip+’</div></div>’; }).join(””)+’</div>’:””)
++’</div>’;
+});
 
-  const hero=el("div",{class:"card",style:"text-align:center;border-color:#15803d;margin-bottom:16px;box-shadow:0 0 30px rgba(34,197,94,0.07)"});
-  hero.innerHTML=`<div style="font-size:28px;margin-bottom:8px">🏁</div>
-    <div style="font-size:22px;font-weight:900;color:#f5f5f5">April 19, 2026</div>
-    <div style="font-size:14px;color:${GREEN};font-weight:800;margin-top:2px">Jersey City Half Marathon</div>
-    <div style="font-size:13px;color:${LABEL};margin-top:4px">Newport Pkwy & Washington Blvd · 7:00 AM</div>
-    ${ap?`<div style="background:#111;border-radius:12px;padding:10px;margin-top:12px;border:1px solid #1a1a1a"><div style="font-size:12px;color:${LABEL}">Jodi's projected finish</div><div style="font-size:26px;font-weight:900;color:${GREEN}">${fmtFinish(af)}</div><div style="font-size:12px;color:${LABEL}">at ${fmtPace(ap)}/mi</div></div>`:""}
-    <div style="margin-top:12px;font-size:13px;color:#888;line-height:1.6">One of the flattest half courses in the US — views of the Statue of Liberty and Ellis Island.</div>`;
-  p.appendChild(hero);
-
-  RACE_DAY.forEach((s,i)=>{
-    const card=el("div",{class:"card",style:"padding:0;overflow:hidden"});
-    const btn=el("button",{class:"expand-btn"});
-    btn.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><span style="font-size:20px">${s.icon}</span><span style="font-size:14px;font-weight:900;color:#f5f5f5">${s.time}</span></div><span style="color:${GREEN};font-weight:900;font-size:18px">${expRace===i?"−":"+"}</span>`;
-    btn.onclick=()=>{ expRace=expRace===i?null:i; renderRaceDay(); };
-    card.appendChild(btn);
-    if(expRace===i){
-      const body=el("div",{style:"padding:0 14px 14px"});
-      s.tips.forEach(tip=>{ body.innerHTML+=`<div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start"><div style="width:5px;height:5px;border-radius:50%;background:${GREEN};margin-top:5px;flex-shrink:0"></div><div style="font-size:13px;color:#999;line-height:1.6">${tip}</div></div>`; });
-      card.appendChild(body);
-    }
-    p.appendChild(card);
-  });
-
-  // gear checklist
-  const gcard=el("div",{class:"card"});
-  gcard.innerHTML=`<div class="label green" style="margin-bottom:12px">Gear Bag Checklist</div>`;
-  GEAR.forEach((item,i)=>{
-    const k=`gear-${i}`;
-    const row=el("div",{class:"gear-row"});
-    const chk=el("div",{class:`gear-check${state.done[k]?" checked":""}`}); if(state.done[k]) chk.textContent="✓";
-    const lbl=el("div",{style:`font-size:13px;color:${state.done[k]?LABEL:"#e0e0e0"};text-decoration:${state.done[k]?"line-through":"none"}`},item);
-    row.appendChild(chk); row.appendChild(lbl);
-    row.onclick=()=>{ state.done[k]=!state.done[k]; saveState(); renderRaceDay(); };
-    gcard.appendChild(row);
-  });
-  p.appendChild(gcard);
-
-  // hype card
-  const hype=el("div",{class:"hype"});
-  hype.innerHTML=`<div style="font-size:26px;margin-bottom:10px">⚡</div>
-    <div style="font-size:16px;font-weight:900;line-height:1.5;color:#f5f5f5">"You don't rise to the level of your goals. You fall to the level of your training."</div>
-    <div style="font-size:13px;color:${YELLOW};margin-top:12px;font-weight:800;letter-spacing:0.5px">The training is done, Jodi. Go get it. 🗽</div>`;
-  p.appendChild(hype);
+p.innerHTML+=’<div class="card"><div class="lbl g" style="margin-bottom:12px">Gear Bag Checklist</div>’
++GEAR.map(function(item,i){
+var k=“gear-”+i, done=!!S.done[k];
+return ‘<div class="gear-row" onclick="toggleGear(\''+k+'\')">’
++’<div class=“gchk’+(done?” on”:””)+’”>’+(done?“✓”:””)+’</div>’
++’<div style=“font-size:13px;color:’+(done?”#444”:”#e0e0e0”)+’;text-decoration:’+(done?“line-through”:“none”)+’”>’+item+’</div>’
++’</div>’;
+}).join(””)+’</div>’
++’<div class="hype">’
++’<div style="font-size:26px;margin-bottom:10px">⚡</div>’
++’<div style="font-size:16px;font-weight:900;line-height:1.5;color:#f5f5f5">“You don't rise to the level of your goals. You fall to the level of your training.”</div>’
++’<div style="font-size:13px;color:#eab308;margin-top:12px;font-weight:800;letter-spacing:.5px">The training is done, Jodi. Go get it. 🗽</div>’
++’</div>’;
+}
+function toggleGear(k){
+S.done[k]=!S.done[k];
+saveS(); renderRace();
 }
 
-// ── Init ─────────────────────────────────────────────────
-loadState();
-document.getElementById("countdown").textContent=getDaysLeft();
-setInterval(()=>{ document.getElementById("countdown").textContent=getDaysLeft(); },60000);
-showTab("home");
+// ── INIT ──────────────────────────────────────────────────────────
+loadS();
+document.getElementById(“cntdown”).textContent=daysLeft();
+setInterval(function(){ document.getElementById(“cntdown”).textContent=daysLeft(); },60000);
+buildNav();
+render(“home”);
 </script>
+
 </body>
 </html>
